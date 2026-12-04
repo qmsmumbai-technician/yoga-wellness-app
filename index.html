@@ -186,7 +186,8 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tile.body small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
 .bsafe{margin:12px 16px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#7c2d12}
 .bsafe b{display:block;margin-bottom:3px}
-.ghead{display:flex;align-items:center;gap:10px;padding:18px 16px 8px;font-weight:700;color:var(--indigo);font-size:17px}
+.ghead{display:flex;align-items:center;gap:10px;padding:20px 16px 10px;font-weight:700;color:var(--indigo);font-size:17px}
+.ghead span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--saffron)}
 .ghead i{font-style:normal;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px}
 .pcard{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:0 16px 9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
 .pcard .n{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2ff;color:var(--indigo);display:grid;place-items:center;font-size:13px;font-weight:700}
@@ -816,9 +817,9 @@ function renderBody(){
   let h=`<div class="bsafe"><b>⚠️ ${T('safetyNote')}</b>${T('bodySafe')}</div>`;
   GROUPS.forEach(g=>{
     const ps=PROBS.filter(p=>p[1]===g.k);
-    h+=`<div class="ghead"><i style="background:${g.bg}">${g.ic}</i>${g.n[L]||g.n.en}</div>`;
+    h+=`<div class="ghead"><i style="background:${g.bg}">${g.ic}</i><span>${g.n[L]||g.n.en}</span></div>`;
     h+=ps.map(p=>{const as=parseAs(p[3]);const av=as.filter(a=>a.id);
-      return `<button class="pcard" onclick="openProb(${p[0]})"><span class="n">${p[0]}</span><div class="t"><b>${p[2][L]||p[2].en}</b><div class="th">${av.slice(0,4).map(a=>`<img src="${thumb(a.id)}" alt="">`).join('')}<span>${as.length} ${T('asanasN')}</span></div></div>›</button>`}).join('');
+      return `<button class="pcard" onclick="openProb(${p[0]})"><div class="t"><b>${p[2][L]||p[2].en}</b><div class="th">${av.slice(0,4).map(a=>`<img src="${thumb(a.id)}" alt="">`).join('')}<span>${as.length} ${T('asanasN')}</span></div></div>›</button>`}).join('');
   });
   $('bodylist').innerHTML=h;
 }
