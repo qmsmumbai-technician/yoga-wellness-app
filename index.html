@@ -181,6 +181,27 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .hcard p{font-size:15px;line-height:1.5}
 .hcard.warn{background:#fff1f1;border-color:#fecaca}.hcard.warn .hi{background:#fee2e2}.hcard.warn h3{color:#b91c1c}
 .hnum{font-size:12px;color:var(--muted);font-weight:700}
+
+.tile.body{grid-column:span 2;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:14px;min-height:0;background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-color:#a7f3d0}
+.tile.body small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
+.bsafe{margin:12px 16px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#7c2d12}
+.bsafe b{display:block;margin-bottom:3px}
+.ghead{display:flex;align-items:center;gap:10px;padding:18px 16px 8px;font-weight:700;color:var(--indigo);font-size:17px}
+.ghead i{font-style:normal;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.pcard{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:0 16px 9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.pcard .n{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2ff;color:var(--indigo);display:grid;place-items:center;font-size:13px;font-weight:700}
+.pcard .t{flex:1;min-width:0}.pcard b{font-size:15.5px;display:block}
+.pcard .th{display:flex;margin-top:6px}.pcard .th img{width:30px;height:34px;object-fit:cover;border-radius:7px;margin-right:4px;border:1px solid var(--line)}
+.pcard .th span{font-size:12px;color:var(--muted);align-self:center;margin-left:2px}
+.ritem{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;text-align:left}
+.ritem img{width:56px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.ritem .ph2{width:56px;height:64px;border-radius:10px;flex:none;background:#f3f4f6;display:grid;place-items:center;font-size:24px}
+.ritem.off{opacity:.65}
+.ritem b{color:var(--indigo);font-size:15.5px;display:block}
+.chwarn{margin:12px 16px 0;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.gfor{margin:12px 16px 0;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.gfor span{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
+.gfor button{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:20px;padding:5px 11px;font-size:13px}
 </style>
 </head>
 <body>
@@ -269,6 +290,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
     <button class="pill" id="favbtn" onclick="toggleFav()">♡</button>
   </div></div>
   <div class="dimg" id="dimg"></div>
+  <div class="gfor" id="gfor"></div>
   <button class="addm" id="addmbtn" onclick="toggleMorning()"></button>
   <div id="dtext"></div>
   <div class="card">
@@ -339,6 +361,23 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
   <div class="disc" style="padding-bottom:20px">Abode Digital Technology · Making Life Easier</div>
 </section>
 
+
+<!-- YOGA FOR MY BODY -->
+<section id="body" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <div style="flex:1"><h2 data-t="bodyTile"></h2><div style="opacity:.85;font-size:14px" data-t="bodySub"></div></div>
+  </div></div>
+  <div id="bodylist"></div>
+</section>
+<section id="problem" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('body')">‹</button>
+    <div style="flex:1;min-width:0"><h2 id="prname"></h2><div id="prgroup" style="opacity:.85;font-size:14px"></div></div>
+  </div></div>
+  <div id="prbody"></div>
+</section>
+
 <!-- simple placeholder screens -->
 <section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="stats" id="stats"></div></section>
 <section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
@@ -400,6 +439,16 @@ lastDone:{en:'Last practice',hi:'पिछला अभ्यास',gu:'છે�
 streak:{en:'Days in a row',hi:'लगातार दिन',gu:'સતત દિવસ',mr:'सलग दिवस',pa:'ਲਗਾਤਾਰ ਦਿਨ'},
 helpBtn:{en:'Understand App',hi:'ऐप समझें',gu:'એપ સમજો',mr:'ॲप समजून घ्या',pa:'ਐਪ ਸਮਝੋ'},
 helpTitle:{en:'Understand the App',hi:'ऐप को समझें',gu:'એપને સમજો',mr:'ॲप समजून घ्या',pa:'ਐਪ ਨੂੰ ਸਮਝੋ'},
+bodyTile:{en:'Yoga for My Body',hi:'मेरे शरीर के लिए योग',gu:'મારા શરીર માટે યોગ',mr:'माझ्या शरीरासाठी योग',pa:'ਮੇਰੇ ਸਰੀਰ ਲਈ ਯੋਗ'},
+bodySub:{en:'Choose a problem, get the asanas',hi:'समस्या चुनें, आसन पाएँ',gu:'સમસ્યા પસંદ કરો, આસન મેળવો',mr:'समस्या निवडा, आसने मिळवा',pa:'ਸਮੱਸਿਆ ਚੁਣੋ, ਆਸਣ ਪਾਓ'},
+recAsanas:{en:'Recommended asanas',hi:'सुझाए गए आसन',gu:'સૂચવેલા આસન',mr:'सुचवलेली आसने',pa:'ਸੁਝਾਏ ਆਸਣ'},
+addAll:{en:'+ Add all to Morning Yoga',hi:'+ सभी को सुबह के योग में जोड़ें',gu:'+ બધા સવારના યોગમાં ઉમેરો',mr:'+ सर्व सकाळच्या योगात जोडा',pa:'+ ਸਾਰੇ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ'},
+addedN:{en:'asanas added to Morning Yoga',hi:'आसन सुबह के योग में जोड़े गए',gu:'આસન સવારના યોગમાં ઉમેરાયા',mr:'आसने सकाळच्या योगात जोडली',pa:'ਆਸਣ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੇ ਗਏ'},
+soonTag:{en:'Coming soon',hi:'जल्द आ रहा है',gu:'જલ્દી આવશે',mr:'लवकरच',pa:'ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ'},
+goodFor:{en:'Good for:',hi:'इनमें लाभकारी:',gu:'આમાં ઉપયોગી:',mr:'यासाठी उपयुक्त:',pa:'ਇਸ ਲਈ ਲਾਭਦਾਇਕ:'},
+safetyNote:{en:'Safety note',hi:'सुरक्षा सूचना',gu:'સલામતી સૂચના',mr:'सुरक्षा सूचना',pa:'ਸੁਰੱਖਿਆ ਸੂਚਨਾ'},
+bodySafe:{en:'These are general wellness suggestions, not treatments or cures. People with severe pain, recent injuries, slipped discs, or significant joint problems should seek medical advice before practising. Pregnancy requires appropriate modifications and qualified guidance. Never force a stretch or continue a pose that causes pain, numbness or dizziness.',hi:'ये सामान्य वेलनेस सुझाव हैं, इलाज नहीं। गंभीर दर्द, हाल की चोट, स्लिप डिस्क या जोड़ों की गंभीर समस्या हो तो अभ्यास से पहले डॉक्टर की सलाह लें। गर्भावस्था में उचित बदलाव और योग्य मार्गदर्शन ज़रूरी है। कभी भी ज़बरदस्ती खिंचाव न करें, और दर्द, सुन्नपन या चक्कर आने पर आसन तुरंत रोक दें।',gu:'આ સામાન્ય વેલનેસ સૂચનો છે, સારવાર નથી. ગંભીર દુખાવો, તાજેતરની ઈજા, સ્લિપ ડિસ્ક કે સાંધાની ગંભીર તકલીફ હોય તો અભ્યાસ પહેલાં ડૉક્ટરની સલાહ લો. ગર્ભાવસ્થામાં યોગ્ય ફેરફાર અને લાયક માર્ગદર્શન જરૂરી છે. ક્યારેય જબરદસ્તી ખેંચાણ ન કરો, અને દુખાવો, ખાલી ચડવી કે ચક્કર આવે તો આસન તરત બંધ કરો.',mr:'या सामान्य वेलनेस सूचना आहेत, उपचार नाहीत. तीव्र वेदना, अलीकडील दुखापत, स्लिप डिस्क किंवा सांध्यांचा गंभीर त्रास असल्यास सरावापूर्वी डॉक्टरांचा सल्ला घ्या. गर्भावस्थेत योग्य बदल आणि पात्र मार्गदर्शन आवश्यक आहे. कधीही जबरदस्तीने ताण देऊ नका, आणि वेदना, बधिरपणा किंवा चक्कर आल्यास आसन लगेच थांबवा.',pa:"ਇਹ ਆਮ ਵੈਲਨੈੱਸ ਸੁਝਾਅ ਹਨ, ਇਲਾਜ ਨਹੀਂ। ਗੰਭੀਰ ਦਰਦ, ਹਾਲੀਆ ਸੱਟ, ਸਲਿੱਪ ਡਿਸਕ ਜਾਂ ਜੋੜਾਂ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਅਭਿਆਸ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ। ਗਰਭ-ਅਵਸਥਾ ਵਿੱਚ ਢੁਕਵੇਂ ਬਦਲਾਅ ਅਤੇ ਯੋਗ ਮਾਰਗਦਰਸ਼ਨ ਜ਼ਰੂਰੀ ਹੈ। ਕਦੇ ਵੀ ਜ਼ਬਰਦਸਤੀ ਖਿੱਚ ਨਾ ਕਰੋ, ਅਤੇ ਦਰਦ, ਸੁੰਨਪਨ ਜਾਂ ਚੱਕਰ ਆਉਣ 'ਤੇ ਆਸਣ ਤੁਰੰਤ ਰੋਕ ਦਿਓ।"},
+chestWarn:{en:'If you have chest pain or tightness, see a doctor immediately.',hi:'छाती में दर्द या जकड़न हो तो तुरंत डॉक्टर को दिखाएँ।',gu:'છાતીમાં દુખાવો કે જકડન હોય તો તરત ડૉક્ટરને બતાવો.',mr:'छातीत दुखत असेल किंवा जखडल्यासारखे वाटत असेल तर लगेच डॉक्टरांना दाखवा.',pa:'ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਜਾਂ ਜਕੜਨ ਹੋਵੇ ਤਾਂ ਤੁਰੰਤ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਓ।'},
 namaste:{en:'Namaste 🙏',hi:'नमस्ते 🙏',gu:'નમસ્તે 🙏',mr:'नमस्कार 🙏',pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ 🙏'},
 todayLbl:{en:"Today's practice",hi:'आज का अभ्यास',gu:'આજનો અભ્યાસ',mr:'आजचा सराव',pa:'ਅੱਜ ਦਾ ਅਭਿਆਸ'},
 morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવારનો યોગ',mr:'सकाळचा योग',pa:'ਸਵੇਰ ਦਾ ਯੋਗ'},
@@ -530,12 +579,12 @@ function applyText(){
   $('langbadge').textContent=LANGS.find(x=>x.id===L).name;
   $('setlang').textContent=LANGS.find(x=>x.id===L).name;
   $('heroimg').src=FULL.a01.img[L];
-  renderTiles();renderChips();renderList();renderFavs();renderToday();renderMorning();renderStats();renderHelp();
+  renderTiles();renderChips();renderList();renderFavs();renderToday();renderMorning();renderStats();renderHelp();renderBody();if(curProb)openProb(curProb,true);
   if(cur)openAsana(cur,true);
 }
 
 /* ---------- navigation ---------- */
-const NAVSCREENS=['home','library','progress','favs','settings','detail','morning','picker','mdone'];
+const NAVSCREENS=['home','library','progress','favs','settings','detail','morning','picker','mdone','help','body','problem'];
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
@@ -560,7 +609,7 @@ $('langgo').onclick=()=>{
 
 /* ---------- home ---------- */
 function renderTiles(){
-  $('tiles').innerHTML=TILES.map(t=>`<button class="tile" onclick="${t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
+  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button>`+TILES.map(t=>`<button class="tile" onclick="${t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
 }
 
 /* ---------- library ---------- */
@@ -598,7 +647,7 @@ function openAsana(id,stay){
     $('dimg').innerHTML=`<div class="thumbbig"><img src="img/${id}.jpg" alt=""><div class="soon">${T('fullSoon')}</div></div>`;
     $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
   }
-  tTotal=f?f.secs:30;renderAddBtn();
+  tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();
   if(!stay){tReset();go('detail')}
 }
 function toggleFav(){
@@ -715,6 +764,86 @@ function renderStats(){
 }
 
 
+
+/* ---------- yoga for my body (Ajay's catalogue: 20 problems) ---------- */
+const GROUPS=[
+ {k:'g1',ic:'🦴',bg:'#e0e7ff',n:{en:'Back & Spine Care',hi:'पीठ और रीढ़ की देखभाल',gu:'પીઠ અને કરોડરજ્જુની સંભાળ',mr:'पाठ आणि मणक्याची काळजी',pa:'ਪਿੱਠ ਅਤੇ ਰੀੜ੍ਹ ਦੀ ਦੇਖਭਾਲ'}},
+ {k:'g2',ic:'🦵',bg:'#ffedd5',n:{en:'Joint & Muscle Care',hi:'जोड़ों और मांसपेशियों की देखभाल',gu:'સાંધા અને સ્નાયુઓની સંભાળ',mr:'सांधे आणि स्नायूंची काळजी',pa:'ਜੋੜਾਂ ਅਤੇ ਮਾਸਪੇਸ਼ੀਆਂ ਦੀ ਦੇਖਭਾਲ'}},
+ {k:'g3',ic:'🍃',bg:'#dcfce7',n:{en:'Digestive Wellness',hi:'पाचन स्वास्थ्य',gu:'પાચન સ્વાસ્થ્ય',mr:'पचन आरोग्य',pa:'ਪਾਚਨ ਸਿਹਤ'}},
+ {k:'g4',ic:'🧠',bg:'#ede9fe',n:{en:'Mental Wellness',hi:'मानसिक स्वास्थ्य',gu:'માનસિક સ્વાસ્થ્ય',mr:'मानसिक आरोग्य',pa:'ਮਾਨਸਿਕ ਸਿਹਤ'}},
+ {k:'g5',ic:'💪',bg:'#fef9c3',n:{en:'Fitness & Flexibility',hi:'फिटनेस और लचीलापन',gu:'ફિટનેસ અને લવચીકતા',mr:'फिटनेस आणि लवचिकता',pa:'ਫਿਟਨੈੱਸ ਅਤੇ ਲਚਕ'}}];
+// [no, group, names, asanas as in Ajay's file]
+const PROBS=[
+[1,'g1',{en:'Lower back stiffness',hi:'कमर के निचले हिस्से में अकड़न',gu:'કમરના નીચલા ભાગમાં જકડન',mr:'कंबरेच्या खालच्या भागात आखडलेपणा',pa:'ਕਮਰ ਦੇ ਹੇਠਲੇ ਹਿੱਸੇ ਵਿੱਚ ਅਕੜਨ'},'Bhujangasana; Marjaryasana; Balasana; Setu Bandhasana'],
+[2,'g1',{en:'Upper back stiffness',hi:'पीठ के ऊपरी हिस्से में अकड़न',gu:'પીઠના ઉપરના ભાગમાં જકડન',mr:'पाठीच्या वरच्या भागात आखडलेपणा',pa:'ਪਿੱਠ ਦੇ ਉੱਪਰਲੇ ਹਿੱਸੇ ਵਿੱਚ ਅਕੜਨ'},'Marjaryasana; Bitilasana; Balasana; Gomukhasana'],
+[3,'g1',{en:'Neck stiffness',hi:'गर्दन में अकड़न',gu:'ગરદનમાં જકડન',mr:'मान आखडणे',pa:'ਗਰਦਨ ਵਿੱਚ ਅਕੜਨ'},'Gentle neck movements; Marjaryasana; Balasana'],
+[4,'g2',{en:'Shoulder stiffness',hi:'कंधों में अकड़न',gu:'ખભામાં જકડન',mr:'खांदे आखडणे',pa:'ਮੋਢਿਆਂ ਵਿੱਚ ਅਕੜਨ'},'Gomukhasana; Garudasana (arms); Balasana'],
+[5,'g2',{en:'Knee discomfort',hi:'घुटनों में तकलीफ़',gu:'ઘૂંટણમાં તકલીફ',mr:'गुडघ्यांचा त्रास',pa:'ਗੋਡਿਆਂ ਵਿੱਚ ਤਕਲੀਫ਼'},'Supta Padangusthasana (modified); Tadasana; gentle supported Virasana'],
+[6,'g2',{en:'Hip tightness',hi:'कूल्हों में जकड़न',gu:'થાપામાં જકડન',mr:'नितंबांचा ताठरपणा',pa:'ਕੁੱਲ੍ਹਿਆਂ ਵਿੱਚ ਜਕੜਨ'},'Baddha Konasana; Malasana (supported); Anjaneyasana'],
+[7,'g2',{en:'Tight hamstrings',hi:'जांघ की पिछली मांसपेशियों में खिंचाव',gu:'સાથળના પાછળના સ્નાયુઓમાં ખેંચાણ',mr:'मांडीच्या मागच्या स्नायूंचा ताठरपणा',pa:'ਪੱਟ ਦੀਆਂ ਪਿਛਲੀਆਂ ਮਾਸਪੇਸ਼ੀਆਂ ਵਿੱਚ ਖਿੱਚ'},'Paschimottanasana (modified); Janu Sirsasana; Supta Padangusthasana'],
+[8,'g5',{en:'Poor flexibility',hi:'कम लचीलापन',gu:'ઓછી લવચીકતા',mr:'कमी लवचिकता',pa:'ਘੱਟ ਲਚਕ'},'Trikonasana; Paschimottanasana; Baddha Konasana; Vrikshasana'],
+[9,'g1',{en:'Poor posture',hi:'गलत मुद्रा (पोश्चर)',gu:'ખોટી મુદ્રા (પોશ્ચર)',mr:'चुकीची ठेवण (पोश्चर)',pa:'ਗਲਤ ਮੁਦਰਾ (ਪੋਸ਼ਚਰ)'},'Tadasana; Bhujangasana; Setu Bandhasana; Marjaryasana'],
+[10,'g5',{en:'Weak core muscles',hi:'पेट (कोर) की कमजोर मांसपेशियाँ',gu:'પેટ (કોર)ના નબળા સ્નાયુઓ',mr:'पोटाचे (कोर) कमकुवत स्नायू',pa:'ਪੇਟ (ਕੋਰ) ਦੀਆਂ ਕਮਜ਼ੋਰ ਮਾਸਪੇਸ਼ੀਆਂ'},'Phalakasana; Naukasana (modified); Marjaryasana'],
+[11,'g3',{en:'Digestive discomfort',hi:'पाचन में तकलीफ़',gu:'પાચનમાં તકલીફ',mr:'पचनाचा त्रास',pa:'ਪਾਚਨ ਵਿੱਚ ਤਕਲੀਫ਼'},'Vajrasana; Apanasana; gentle Ardha Matsyendrasana'],
+[12,'g3',{en:'Constipation',hi:'कब्ज़',gu:'કબજિયાત',mr:'बद्धकोष्ठता',pa:'ਕਬਜ਼'},'Pawanmuktasana; Apanasana; Malasana (supported)'],
+[13,'g4',{en:'Stress and tension',hi:'तनाव और खिंचाव',gu:'તણાવ અને ટેન્શન',mr:'ताण आणि तणाव',pa:'ਤਣਾਅ ਅਤੇ ਟੈਨਸ਼ਨ'},'Balasana; Shavasana; Sukhasana; Viparita Karani'],
+[14,'g4',{en:'Anxiety / mental restlessness',hi:'चिंता / मन की बेचैनी',gu:'ચિંતા / મનની બેચેની',mr:'चिंता / मनाची अस्वस्थता',pa:'ਚਿੰਤਾ / ਮਨ ਦੀ ਬੇਚੈਨੀ'},'Shavasana; Sukhasana; Balasana'],
+[15,'g4',{en:'Sleep difficulties',hi:'नींद में परेशानी',gu:'ઊંઘમાં તકલીફ',mr:'झोपेच्या तक्रारी',pa:'ਨੀਂਦ ਵਿੱਚ ਮੁਸ਼ਕਲ'},'Supta Baddha Konasana; Viparita Karani; Shavasana'],
+[16,'g5',{en:'Balance difficulties',hi:'संतुलन में कठिनाई',gu:'સંતુલનમાં મુશ્કેલી',mr:'तोल सांभाळण्यात अडचण',pa:'ਸੰਤੁਲਨ ਵਿੱਚ ਮੁਸ਼ਕਲ'},'Vrikshasana; Tadasana; Garudasana (modified)'],
+[17,'g1',{en:'Chest tightness',hi:'छाती में जकड़न',gu:'છાતીમાં જકડન',mr:'छातीत जखडलेपणा',pa:'ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ'},'Bhujangasana; Matsyasana (supported); Setu Bandhasana'],
+[18,'g1',{en:'General stiffness after sitting',hi:'देर तक बैठने के बाद अकड़न',gu:'લાંબો સમય બેઠા પછી જકડન',mr:'जास्त वेळ बसल्यानंतर आखडलेपणा',pa:'ਦੇਰ ਤੱਕ ਬੈਠਣ ਤੋਂ ਬਾਅਦ ਅਕੜਨ'},'Tadasana; Trikonasana; Marjaryasana; Adho Mukha Svanasana (modified)'],
+[19,'g2',{en:'Ankle stiffness',hi:'टखनों में अकड़न',gu:'પગની ઘૂંટીમાં જકડન',mr:'घोट्यांचा आखडलेपणा',pa:'ਗਿੱਟਿਆਂ ਵਿੱਚ ਅਕੜਨ'},'Tadasana; Malasana (supported); gentle ankle movements'],
+[20,'g4',{en:'General relaxation',hi:'सामान्य विश्राम',gu:'સામાન્ય આરામ',mr:'सामान्य विश्रांती',pa:'ਆਮ ਆਰਾਮ'},'Shavasana; Makarasana; Balasana']];
+const ANAME={bhujangasana:'a04',marjaryasana:'a14',bitilasana:'a14',balasana:'a13','setu bandhasana':'a06',tadasana:'a01','baddha konasana':'a17',anjaneyasana:'a18',paschimottanasana:'a07',trikonasana:'a03',vrikshasana:'a02',vajrasana:'a12','ardha matsyendrasana':'a16',pawanmuktasana:'a15',shavasana:'a10',sukhasana:'a11','adho mukha svanasana':'a05'};
+const QUAL={modified:{hi:'बदलाव के साथ',gu:'ફેરફાર સાથે',mr:'बदल करून',pa:'ਬਦਲਾਅ ਨਾਲ'},supported:{hi:'सहारे के साथ',gu:'ટેકા સાથે',mr:'आधार घेऊन',pa:'ਸਹਾਰੇ ਨਾਲ'},arms:{hi:'हाथ',gu:'હાથ',mr:'हात',pa:'ਬਾਹਾਂ'}};
+const GENTLE={hi:'हल्का',gu:'હળવું',mr:'हलके',pa:'ਹਲਕਾ'};
+const MOVES={'gentle neck movements':{en:'Gentle neck movements',hi:'गर्दन के हल्के व्यायाम',gu:'ગરદનની હળવી કસરત',mr:'मानेच्या हलक्या हालचाली',pa:'ਗਰਦਨ ਦੀਆਂ ਹਲਕੀਆਂ ਹਰਕਤਾਂ'},'gentle ankle movements':{en:'Gentle ankle movements',hi:'टखनों के हल्के व्यायाम',gu:'પગની ઘૂંટીની હળવી કસરત',mr:'घोट्यांच्या हलक्या हालचाली',pa:'ਗਿੱਟਿਆਂ ਦੀਆਂ ਹਲਕੀਆਂ ਹਰਕਤਾਂ'}};
+function parseAs(txt){
+  return txt.split(';').map(x=>x.trim()).map(raw=>{
+    const low=raw.toLowerCase();
+    if(MOVES[low])return {raw,id:null,label:MOVES[low][L]||MOVES[low].en};
+    const q=(raw.match(/\(([^)]+)\)/)||[])[1]||'';
+    let core=raw.replace(/\([^)]*\)/,'').replace(/^gentle\s+supported\s+|^gentle\s+/i,'').trim();
+    const gentle=/^gentle/i.test(raw), sup=/supported/i.test(raw)&&!q;
+    const id=ANAME[core.toLowerCase()]||null;
+    let label=core;
+    if(L!=='en'){const ex=[];if(gentle)ex.push(GENTLE[L]);if(sup)ex.push(QUAL.supported[L]);if(q&&QUAL[q.toLowerCase()])ex.push(QUAL[q.toLowerCase()][L]);if(ex.length)label+=` (${ex.join(', ')})`}
+    else label=raw.charAt(0).toUpperCase()+raw.slice(1);
+    return {raw,id,label};
+  });
+}
+function renderBody(){
+  let h=`<div class="bsafe"><b>⚠️ ${T('safetyNote')}</b>${T('bodySafe')}</div>`;
+  GROUPS.forEach(g=>{
+    const ps=PROBS.filter(p=>p[1]===g.k);
+    h+=`<div class="ghead"><i style="background:${g.bg}">${g.ic}</i>${g.n[L]||g.n.en}</div>`;
+    h+=ps.map(p=>{const as=parseAs(p[3]);const av=as.filter(a=>a.id);
+      return `<button class="pcard" onclick="openProb(${p[0]})"><span class="n">${p[0]}</span><div class="t"><b>${p[2][L]||p[2].en}</b><div class="th">${av.slice(0,4).map(a=>`<img src="${thumb(a.id)}" alt="">`).join('')}<span>${as.length} ${T('asanasN')}</span></div></div>›</button>`}).join('');
+  });
+  $('bodylist').innerHTML=h;
+}
+let curProb=null;
+function openProb(n,stay){
+  curProb=n;const p=PROBS.find(x=>x[0]===n),g=GROUPS.find(x=>x.k===p[1]);const as=parseAs(p[3]);
+  $('prname').textContent=p[2][L]||p[2].en;$('prgroup').textContent=g.ic+' '+(g.n[L]||g.n.en);
+  let h=n===17?`<div class="chwarn">❗ ${T('chestWarn')}</div>`:'';
+  h+=`<div class="sect">${T('recAsanas')}</div>`;
+  h+=as.map(a=>{if(a.id){const r=asn(a.id);return `<button class="ritem" onclick="openAsana('${a.id}')"><img src="${thumb(a.id)}" alt=""><div class="t" style="flex:1"><b>${a.label}</b><div class="loc">${L==='en'?r[2]:locName(r)} · ${dur(r[6])}</div></div>›</button>`}
+    return `<div class="ritem off"><div class="ph2">🧘</div><div style="flex:1"><b>${a.label}</b><span class="soon">${T('soonTag')}</span></div></div>`}).join('');
+  if(as.some(a=>a.id))h+=`<button class="big" style="width:calc(100% - 32px);margin:14px 16px 0" onclick="addAllProb(${n})">${T('addAll')}</button>`;
+  h+=`<div class="bsafe" style="margin-top:16px"><b>⚠️ ${T('safetyNote')}</b>${T('bodySafe')}</div>`;
+  $('prbody').innerHTML=h;if(!stay)go('problem');
+}
+function addAllProb(n){
+  const ids=[...new Set(parseAs(PROBS.find(x=>x[0]===n)[3]).map(a=>a.id).filter(Boolean))];let c=0;
+  ids.forEach(id=>{if(!MY.find(x=>x.id===id)){MY.push({id,secs:defSecs(id)});c++}});
+  saveMY();renderToday();renderMorning();toast(`${c} ${T('addedN')}`);
+}
+function renderGoodFor(){
+  if(!cur)return;const ps=PROBS.filter(p=>parseAs(p[3]).some(a=>a.id===cur));
+  $('gfor').innerHTML=ps.length?`<span>${T('goodFor')}</span>`+ps.map(p=>`<button onclick="openProb(${p[0]})">${p[2][L]||p[2].en}</button>`).join(''):'';
+}
+
 /* ---------- understand app ---------- */
 const HELP=[
 ['🌐',{en:'Choose your language',hi:'अपनी भाषा चुनें',gu:'તમારી ભાષા પસંદ કરો',mr:'तुमची भाषा निवडा',pa:'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ'},
@@ -723,6 +852,8 @@ const HELP=[
  {en:'Tap "Yoga Asanas" or the Asanas tab below. Search by name, or tap any asana to see its full picture, how to do it, breathing, safety points and a practice timer.',hi:'"योगासन" या नीचे "आसन" टैब दबाएँ। नाम से खोजें, या किसी भी आसन को दबाकर उसका पूरा चित्र, करने का तरीका, साँस, सावधानियाँ और अभ्यास टाइमर देखें।',gu:'"યોગાસન" અથવા નીચે "આસન" ટેબ દબાવો. નામથી શોધો, અથવા કોઈપણ આસન દબાવીને તેનું પૂરું ચિત્ર, કરવાની રીત, શ્વાસ, સાવચેતી અને અભ્યાસ ટાઈમર જુઓ.',mr:'"योगासने" किंवा खालील "आसने" टॅब दाबा. नावाने शोधा, किंवा कोणतेही आसन दाबून त्याचे पूर्ण चित्र, करण्याची पद्धत, श्वास, खबरदारी आणि सराव टायमर पाहा.',pa:'"ਯੋਗ ਆਸਣ" ਜਾਂ ਹੇਠਾਂ "ਆਸਣ" ਟੈਬ ਦਬਾਓ। ਨਾਮ ਨਾਲ ਲੱਭੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਆਸਣ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਪੂਰੀ ਤਸਵੀਰ, ਕਰਨ ਦਾ ਤਰੀਕਾ, ਸਾਹ, ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਅਭਿਆਸ ਟਾਈਮਰ ਵੇਖੋ।'}],
 ['🌅',{en:'Make your Morning Yoga',hi:'अपना सुबह का योग बनाएँ',gu:'તમારો સવારનો યોગ બનાવો',mr:'तुमचा सकाळचा योग तयार करा',pa:'ਆਪਣਾ ਸਵੇਰ ਦਾ ਯੋਗ ਬਣਾਓ'},
  {en:'Tap "+ Choose asanas" on the home card and tick the asanas you want. You can also tap "+ Add to Morning Yoga" on any asana screen. Use − / + to set the time, ▲ ▼ to change the order and ✕ to remove.',hi:'होम कार्ड पर "+ आसन चुनें" दबाएँ और अपने आसन पर टिक करें। किसी भी आसन की स्क्रीन पर "+ सुबह के योग में जोड़ें" भी दबा सकते हैं। समय के लिए − / +, क्रम बदलने के लिए ▲ ▼ और हटाने के लिए ✕ दबाएँ।',gu:'હોમ કાર્ડ પર "+ આસન પસંદ કરો" દબાવો અને તમારા આસન પર ટિક કરો. કોઈપણ આસનની સ્ક્રીન પર "+ સવારના યોગમાં ઉમેરો" પણ દબાવી શકો. સમય માટે − / +, ક્રમ બદલવા ▲ ▼ અને કાઢવા ✕ દબાવો.',mr:'होम कार्डवर "+ आसने निवडा" दाबा आणि हवी ती आसने टिक करा. कोणत्याही आसनाच्या स्क्रीनवर "+ सकाळच्या योगात जोडा" हेही दाबू शकता. वेळेसाठी − / +, क्रम बदलण्यासाठी ▲ ▼ आणि काढण्यासाठी ✕ दाबा.',pa:'ਹੋਮ ਕਾਰਡ \'ਤੇ "+ ਆਸਣ ਚੁਣੋ" ਦਬਾਓ ਅਤੇ ਆਪਣੇ ਆਸਣਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋ। ਕਿਸੇ ਵੀ ਆਸਣ ਦੀ ਸਕ੍ਰੀਨ \'ਤੇ "+ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ" ਵੀ ਦਬਾ ਸਕਦੇ ਹੋ। ਸਮੇਂ ਲਈ − / +, ਕ੍ਰਮ ਬਦਲਣ ਲਈ ▲ ▼ ਅਤੇ ਹਟਾਉਣ ਲਈ ✕ ਦਬਾਓ।'}],
+['🩺',{en:'Yoga for My Body',hi:'मेरे शरीर के लिए योग',gu:'મારા શરીર માટે યોગ',mr:'माझ्या शरीरासाठी योग',pa:'ਮੇਰੇ ਸਰੀਰ ਲਈ ਯੋਗ'},
+ {en:'Tap "Yoga for My Body" on the home screen, pick your problem and see the recommended asanas. Tap "+ Add all to Morning Yoga" to practise them together. On each asana screen, "Good for" shows which problems it may help.',hi:'होम स्क्रीन पर "मेरे शरीर के लिए योग" दबाएँ, अपनी समस्या चुनें और सुझाए गए आसन देखें। उन्हें एक साथ करने के लिए "+ सभी को सुबह के योग में जोड़ें" दबाएँ। हर आसन की स्क्रीन पर "इनमें लाभकारी" बताता है कि वह किन समस्याओं में मदद कर सकता है।',gu:'હોમ સ્ક્રીન પર "મારા શરીર માટે યોગ" દબાવો, તમારી સમસ્યા પસંદ કરો અને સૂચવેલા આસન જુઓ. તેમને સાથે કરવા "+ બધા સવારના યોગમાં ઉમેરો" દબાવો. દરેક આસનની સ્ક્રીન પર "આમાં ઉપયોગી" બતાવે છે કે તે કઈ સમસ્યાઓમાં મદદ કરી શકે.',mr:'होम स्क्रीनवर "माझ्या शरीरासाठी योग" दाबा, तुमची समस्या निवडा आणि सुचवलेली आसने पाहा. ती एकत्र करण्यासाठी "+ सर्व सकाळच्या योगात जोडा" दाबा. प्रत्येक आसनाच्या स्क्रीनवर "यासाठी उपयुक्त" हे ते कोणत्या समस्यांत मदत करू शकते ते दाखवते.',pa:'ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ "ਮੇਰੇ ਸਰੀਰ ਲਈ ਯੋਗ" ਦਬਾਓ, ਆਪਣੀ ਸਮੱਸਿਆ ਚੁਣੋ ਅਤੇ ਸੁਝਾਏ ਆਸਣ ਵੇਖੋ। ਉਹਨਾਂ ਨੂੰ ਇਕੱਠੇ ਕਰਨ ਲਈ "+ ਸਾਰੇ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ" ਦਬਾਓ। ਹਰ ਆਸਣ ਦੀ ਸਕ੍ਰੀਨ \'ਤੇ "ਇਸ ਲਈ ਲਾਭਦਾਇਕ" ਦੱਸਦਾ ਹੈ ਕਿ ਉਹ ਕਿਹੜੀਆਂ ਸਮੱਸਿਆਵਾਂ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ।'}],
 ['▶️',{en:'Practise with the player',hi:'प्लेयर के साथ अभ्यास करें',gu:'પ્લેયર સાથે અભ્યાસ કરો',mr:'प्लेयरसोबत सराव करा',pa:'ਪਲੇਅਰ ਨਾਲ ਅਭਿਆਸ ਕਰੋ'},
  {en:'Tap ▶ Start. Each asana shows its picture with a countdown. You get 10 seconds to get ready, and a bell and vibration tell you when to change. For one-side poses it tells you to switch side halfway. Use ⏸ to pause and ⏮ ⏭ to go back or skip.',hi:'▶ शुरू दबाएँ। हर आसन का चित्र उलटी गिनती के साथ दिखेगा। तैयार होने के लिए 10 सेकंड मिलेंगे, और बदलने का समय होने पर घंटी और वाइब्रेशन होगा। एक-एक तरफ़ वाले आसनों में बीच में तरफ़ बदलने को कहा जाएगा। रोकने के लिए ⏸ और पीछे या आगे जाने के लिए ⏮ ⏭ दबाएँ।',gu:'▶ શરૂ દબાવો. દરેક આસનનું ચિત્ર ઉલટી ગણતરી સાથે દેખાશે. તૈયાર થવા માટે 10 સેકન્ડ મળશે, અને બદલવાનો સમય થાય ત્યારે ઘંટડી અને વાઇબ્રેશન થશે. એક-એક બાજુવાળા આસનોમાં અડધા સમયે બાજુ બદલવાનું કહેશે. થોભવા ⏸ અને પાછળ કે આગળ જવા ⏮ ⏭ દબાવો.',mr:'▶ सुरू दाबा. प्रत्येक आसनाचे चित्र उलटी मोजणीसह दिसेल. तयार होण्यासाठी 10 सेकंद मिळतील, आणि बदलण्याची वेळ झाल्यावर घंटा व व्हायब्रेशन होईल. एका-एका बाजूच्या आसनांत मध्यावर बाजू बदलायला सांगितले जाईल. थांबवण्यासाठी ⏸ आणि मागे-पुढे जाण्यासाठी ⏮ ⏭ दाबा.',pa:'▶ ਸ਼ੁਰੂ ਦਬਾਓ। ਹਰ ਆਸਣ ਦੀ ਤਸਵੀਰ ਉਲਟੀ ਗਿਣਤੀ ਨਾਲ ਦਿਸੇਗੀ। ਤਿਆਰ ਹੋਣ ਲਈ 10 ਸਕਿੰਟ ਮਿਲਣਗੇ, ਅਤੇ ਬਦਲਣ ਦਾ ਸਮਾਂ ਹੋਣ \'ਤੇ ਘੰਟੀ ਅਤੇ ਵਾਈਬ੍ਰੇਸ਼ਨ ਹੋਵੇਗੀ। ਇੱਕ-ਇੱਕ ਪਾਸੇ ਵਾਲੇ ਆਸਣਾਂ ਵਿੱਚ ਅੱਧ ਵਿੱਚ ਪਾਸਾ ਬਦਲਣ ਲਈ ਕਿਹਾ ਜਾਵੇਗਾ। ਰੋਕਣ ਲਈ ⏸ ਅਤੇ ਪਿੱਛੇ ਜਾਂ ਅੱਗੇ ਜਾਣ ਲਈ ⏮ ⏭ ਦਬਾਓ।'}],
 ['📈',{en:'Track your progress',hi:'अपनी प्रगति देखें',gu:'તમારી પ્રગતિ જુઓ',mr:'तुमची प्रगती पाहा',pa:'ਆਪਣੀ ਤਰੱਕੀ ਵੇਖੋ'},
