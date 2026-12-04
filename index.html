@@ -173,6 +173,14 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
 .stat b{display:block;font-size:28px;color:var(--indigo)}
 .stat span{font-size:13px;color:var(--muted)}
+.tpills{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.pill.help{background:var(--saffron);color:#1f1300;font-weight:700}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:18px;margin:12px 16px 0;padding:14px 16px;display:flex;gap:14px}
+.hcard .hi{flex:none;width:46px;height:46px;border-radius:14px;background:#eef2ff;display:grid;place-items:center;font-size:24px}
+.hcard h3{font-size:16px;color:var(--indigo);margin-bottom:4px}
+.hcard p{font-size:15px;line-height:1.5}
+.hcard.warn{background:#fff1f1;border-color:#fecaca}.hcard.warn .hi{background:#fee2e2}.hcard.warn h3{color:#b91c1c}
+.hnum{font-size:12px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -231,7 +239,8 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
   <div class="top">
     <div class="row">
       <div><div style="opacity:.8;font-size:14px" data-t="namaste"></div><h2 data-t="app"></h2></div>
-      <button class="pill" onclick="go('language')">🌐 <span id="langbadge"></span></button>
+      <div class="tpills"><button class="pill" onclick="go('language')">🌐 <span id="langbadge"></span></button>
+      <button class="pill help" onclick="go('help')">❓ <span data-t="helpBtn"></span></button></div>
     </div>
   </div>
   <div class="today" id="todaycard"></div>
@@ -319,6 +328,17 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
   <button class="big" style="margin-top:28px" onclick="go('home')" data-t="finish"></button></div>
 </section>
 
+
+<!-- UNDERSTAND APP -->
+<section id="help" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <h2 style="flex:1" data-t="helpTitle"></h2>
+  </div></div>
+  <div id="helplist"></div>
+  <div class="disc" style="padding-bottom:20px">Abode Digital Technology · Making Life Easier</div>
+</section>
+
 <!-- simple placeholder screens -->
 <section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="stats" id="stats"></div></section>
 <section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
@@ -378,6 +398,8 @@ sessions:{en:'Sessions completed',hi:'पूरे किए सत्र',gu:'�
 minsTotal:{en:'Total minutes',hi:'कुल मिनट',gu:'કુલ મિનિટ',mr:'एकूण मिनिटे',pa:'ਕੁੱਲ ਮਿੰਟ'},
 lastDone:{en:'Last practice',hi:'पिछला अभ्यास',gu:'છેલ્લો અભ્યાસ',mr:'शेवटचा सराव',pa:'ਪਿਛਲਾ ਅਭਿਆਸ'},
 streak:{en:'Days in a row',hi:'लगातार दिन',gu:'સતત દિવસ',mr:'सलग दिवस',pa:'ਲਗਾਤਾਰ ਦਿਨ'},
+helpBtn:{en:'Understand App',hi:'ऐप समझें',gu:'એપ સમજો',mr:'ॲप समजून घ्या',pa:'ਐਪ ਸਮਝੋ'},
+helpTitle:{en:'Understand the App',hi:'ऐप को समझें',gu:'એપને સમજો',mr:'ॲप समजून घ्या',pa:'ਐਪ ਨੂੰ ਸਮਝੋ'},
 namaste:{en:'Namaste 🙏',hi:'नमस्ते 🙏',gu:'નમસ્તે 🙏',mr:'नमस्कार 🙏',pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ 🙏'},
 todayLbl:{en:"Today's practice",hi:'आज का अभ्यास',gu:'આજનો અભ્યાસ',mr:'आजचा सराव',pa:'ਅੱਜ ਦਾ ਅਭਿਆਸ'},
 morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવારનો યોગ',mr:'सकाळचा योग',pa:'ਸਵੇਰ ਦਾ ਯੋਗ'},
@@ -508,7 +530,7 @@ function applyText(){
   $('langbadge').textContent=LANGS.find(x=>x.id===L).name;
   $('setlang').textContent=LANGS.find(x=>x.id===L).name;
   $('heroimg').src=FULL.a01.img[L];
-  renderTiles();renderChips();renderList();renderFavs();renderToday();renderMorning();renderStats();
+  renderTiles();renderChips();renderList();renderFavs();renderToday();renderMorning();renderStats();renderHelp();
   if(cur)openAsana(cur,true);
 }
 
@@ -690,6 +712,32 @@ function renderStats(){
   for(;;){const k=dt.toISOString().slice(0,10);if(days.includes(k)){st++;dt.setDate(dt.getDate()-1)}else{if(st===0&&k===new Date().toISOString().slice(0,10)){dt.setDate(dt.getDate()-1);if(!days.includes(dt.toISOString().slice(0,10)))break;continue}break}}
   const last=S.length?S[S.length-1].d.split('-').reverse().join('-'):'–';
   $('stats').innerHTML=`<div class="stat"><b>${S.length}</b><span>${T('sessions')}</span></div><div class="stat"><b>${S.reduce((t,x)=>t+x.m,0)}</b><span>${T('minsTotal')}</span></div><div class="stat"><b>${st}</b><span>${T('streak')}</span></div><div class="stat"><b style="font-size:20px">${last}</b><span>${T('lastDone')}</span></div>`;
+}
+
+
+/* ---------- understand app ---------- */
+const HELP=[
+['🌐',{en:'Choose your language',hi:'अपनी भाषा चुनें',gu:'તમારી ભાષા પસંદ કરો',mr:'तुमची भाषा निवडा',pa:'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ'},
+ {en:'Tap the 🌐 button at the top right to change the language at any time. All screens and asana pictures change to that language.',hi:'भाषा बदलने के लिए ऊपर दाईं ओर 🌐 बटन दबाएँ। सभी स्क्रीन और आसन के चित्र उसी भाषा में बदल जाएँगे।',gu:'ભાષા બદલવા માટે ઉપર જમણી બાજુ 🌐 બટન દબાવો. બધી સ્ક્રીન અને આસનના ચિત્રો એ જ ભાષામાં બદલાઈ જશે.',mr:'भाषा बदलण्यासाठी वर उजवीकडे 🌐 बटण दाबा. सर्व स्क्रीन आणि आसनांची चित्रे त्याच भाषेत बदलतील.',pa:'ਭਾਸ਼ਾ ਬਦਲਣ ਲਈ ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ 🌐 ਬਟਨ ਦਬਾਓ। ਸਾਰੀਆਂ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਆਸਣਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਬਦਲ ਜਾਣਗੀਆਂ।'}],
+['🧘',{en:'Learn the asanas',hi:'आसन सीखें',gu:'આસન શીખો',mr:'आसने शिका',pa:'ਆਸਣ ਸਿੱਖੋ'},
+ {en:'Tap "Yoga Asanas" or the Asanas tab below. Search by name, or tap any asana to see its full picture, how to do it, breathing, safety points and a practice timer.',hi:'"योगासन" या नीचे "आसन" टैब दबाएँ। नाम से खोजें, या किसी भी आसन को दबाकर उसका पूरा चित्र, करने का तरीका, साँस, सावधानियाँ और अभ्यास टाइमर देखें।',gu:'"યોગાસન" અથવા નીચે "આસન" ટેબ દબાવો. નામથી શોધો, અથવા કોઈપણ આસન દબાવીને તેનું પૂરું ચિત્ર, કરવાની રીત, શ્વાસ, સાવચેતી અને અભ્યાસ ટાઈમર જુઓ.',mr:'"योगासने" किंवा खालील "आसने" टॅब दाबा. नावाने शोधा, किंवा कोणतेही आसन दाबून त्याचे पूर्ण चित्र, करण्याची पद्धत, श्वास, खबरदारी आणि सराव टायमर पाहा.',pa:'"ਯੋਗ ਆਸਣ" ਜਾਂ ਹੇਠਾਂ "ਆਸਣ" ਟੈਬ ਦਬਾਓ। ਨਾਮ ਨਾਲ ਲੱਭੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਆਸਣ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਪੂਰੀ ਤਸਵੀਰ, ਕਰਨ ਦਾ ਤਰੀਕਾ, ਸਾਹ, ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਅਭਿਆਸ ਟਾਈਮਰ ਵੇਖੋ।'}],
+['🌅',{en:'Make your Morning Yoga',hi:'अपना सुबह का योग बनाएँ',gu:'તમારો સવારનો યોગ બનાવો',mr:'तुमचा सकाळचा योग तयार करा',pa:'ਆਪਣਾ ਸਵੇਰ ਦਾ ਯੋਗ ਬਣਾਓ'},
+ {en:'Tap "+ Choose asanas" on the home card and tick the asanas you want. You can also tap "+ Add to Morning Yoga" on any asana screen. Use − / + to set the time, ▲ ▼ to change the order and ✕ to remove.',hi:'होम कार्ड पर "+ आसन चुनें" दबाएँ और अपने आसन पर टिक करें। किसी भी आसन की स्क्रीन पर "+ सुबह के योग में जोड़ें" भी दबा सकते हैं। समय के लिए − / +, क्रम बदलने के लिए ▲ ▼ और हटाने के लिए ✕ दबाएँ।',gu:'હોમ કાર્ડ પર "+ આસન પસંદ કરો" દબાવો અને તમારા આસન પર ટિક કરો. કોઈપણ આસનની સ્ક્રીન પર "+ સવારના યોગમાં ઉમેરો" પણ દબાવી શકો. સમય માટે − / +, ક્રમ બદલવા ▲ ▼ અને કાઢવા ✕ દબાવો.',mr:'होम कार्डवर "+ आसने निवडा" दाबा आणि हवी ती आसने टिक करा. कोणत्याही आसनाच्या स्क्रीनवर "+ सकाळच्या योगात जोडा" हेही दाबू शकता. वेळेसाठी − / +, क्रम बदलण्यासाठी ▲ ▼ आणि काढण्यासाठी ✕ दाबा.',pa:'ਹੋਮ ਕਾਰਡ \'ਤੇ "+ ਆਸਣ ਚੁਣੋ" ਦਬਾਓ ਅਤੇ ਆਪਣੇ ਆਸਣਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋ। ਕਿਸੇ ਵੀ ਆਸਣ ਦੀ ਸਕ੍ਰੀਨ \'ਤੇ "+ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ" ਵੀ ਦਬਾ ਸਕਦੇ ਹੋ। ਸਮੇਂ ਲਈ − / +, ਕ੍ਰਮ ਬਦਲਣ ਲਈ ▲ ▼ ਅਤੇ ਹਟਾਉਣ ਲਈ ✕ ਦਬਾਓ।'}],
+['▶️',{en:'Practise with the player',hi:'प्लेयर के साथ अभ्यास करें',gu:'પ્લેયર સાથે અભ્યાસ કરો',mr:'प्लेयरसोबत सराव करा',pa:'ਪਲੇਅਰ ਨਾਲ ਅਭਿਆਸ ਕਰੋ'},
+ {en:'Tap ▶ Start. Each asana shows its picture with a countdown. You get 10 seconds to get ready, and a bell and vibration tell you when to change. For one-side poses it tells you to switch side halfway. Use ⏸ to pause and ⏮ ⏭ to go back or skip.',hi:'▶ शुरू दबाएँ। हर आसन का चित्र उलटी गिनती के साथ दिखेगा। तैयार होने के लिए 10 सेकंड मिलेंगे, और बदलने का समय होने पर घंटी और वाइब्रेशन होगा। एक-एक तरफ़ वाले आसनों में बीच में तरफ़ बदलने को कहा जाएगा। रोकने के लिए ⏸ और पीछे या आगे जाने के लिए ⏮ ⏭ दबाएँ।',gu:'▶ શરૂ દબાવો. દરેક આસનનું ચિત્ર ઉલટી ગણતરી સાથે દેખાશે. તૈયાર થવા માટે 10 સેકન્ડ મળશે, અને બદલવાનો સમય થાય ત્યારે ઘંટડી અને વાઇબ્રેશન થશે. એક-એક બાજુવાળા આસનોમાં અડધા સમયે બાજુ બદલવાનું કહેશે. થોભવા ⏸ અને પાછળ કે આગળ જવા ⏮ ⏭ દબાવો.',mr:'▶ सुरू दाबा. प्रत्येक आसनाचे चित्र उलटी मोजणीसह दिसेल. तयार होण्यासाठी 10 सेकंद मिळतील, आणि बदलण्याची वेळ झाल्यावर घंटा व व्हायब्रेशन होईल. एका-एका बाजूच्या आसनांत मध्यावर बाजू बदलायला सांगितले जाईल. थांबवण्यासाठी ⏸ आणि मागे-पुढे जाण्यासाठी ⏮ ⏭ दाबा.',pa:'▶ ਸ਼ੁਰੂ ਦਬਾਓ। ਹਰ ਆਸਣ ਦੀ ਤਸਵੀਰ ਉਲਟੀ ਗਿਣਤੀ ਨਾਲ ਦਿਸੇਗੀ। ਤਿਆਰ ਹੋਣ ਲਈ 10 ਸਕਿੰਟ ਮਿਲਣਗੇ, ਅਤੇ ਬਦਲਣ ਦਾ ਸਮਾਂ ਹੋਣ \'ਤੇ ਘੰਟੀ ਅਤੇ ਵਾਈਬ੍ਰੇਸ਼ਨ ਹੋਵੇਗੀ। ਇੱਕ-ਇੱਕ ਪਾਸੇ ਵਾਲੇ ਆਸਣਾਂ ਵਿੱਚ ਅੱਧ ਵਿੱਚ ਪਾਸਾ ਬਦਲਣ ਲਈ ਕਿਹਾ ਜਾਵੇਗਾ। ਰੋਕਣ ਲਈ ⏸ ਅਤੇ ਪਿੱਛੇ ਜਾਂ ਅੱਗੇ ਜਾਣ ਲਈ ⏮ ⏭ ਦਬਾਓ।'}],
+['📈',{en:'Track your progress',hi:'अपनी प्रगति देखें',gu:'તમારી પ્રગતિ જુઓ',mr:'तुमची प्रगती पाहा',pa:'ਆਪਣੀ ਤਰੱਕੀ ਵੇਖੋ'},
+ {en:'The Progress tab shows sessions completed, total minutes, days in a row and your last practice date.',hi:'"प्रगति" टैब में पूरे किए सत्र, कुल मिनट, लगातार दिन और आपके पिछले अभ्यास की तारीख दिखती है।',gu:'"પ્રગતિ" ટેબમાં પૂર્ણ થયેલા સત્ર, કુલ મિનિટ, સતત દિવસ અને તમારા છેલ્લા અભ્યાસની તારીખ દેખાય છે.',mr:'"प्रगती" टॅबमध्ये पूर्ण झालेली सत्रे, एकूण मिनिटे, सलग दिवस आणि तुमच्या शेवटच्या सरावाची तारीख दिसते.',pa:'"ਤਰੱਕੀ" ਟੈਬ ਵਿੱਚ ਪੂਰੇ ਕੀਤੇ ਸੈਸ਼ਨ, ਕੁੱਲ ਮਿੰਟ, ਲਗਾਤਾਰ ਦਿਨ ਅਤੇ ਤੁਹਾਡੇ ਪਿਛਲੇ ਅਭਿਆਸ ਦੀ ਤਾਰੀਖ ਦਿਸਦੀ ਹੈ।'}],
+['♡',{en:'Save favourites',hi:'पसंदीदा सहेजें',gu:'મનપસંદ સાચવો',mr:'आवडते जतन करा',pa:'ਮਨਪਸੰਦ ਸੰਭਾਲੋ'},
+ {en:'Tap ♡ on any asana to save it. Find all your saved asanas in the Favourites tab.',hi:'किसी भी आसन पर ♡ दबाकर उसे सहेजें। सहेजे गए सभी आसन "पसंदीदा" टैब में मिलेंगे।',gu:'કોઈપણ આસન પર ♡ દબાવી તેને સાચવો. સાચવેલા બધા આસન "મનપસંદ" ટેબમાં મળશે.',mr:'कोणत्याही आसनावर ♡ दाबून ते जतन करा. जतन केलेली सर्व आसने "आवडते" टॅबमध्ये मिळतील.',pa:'ਕਿਸੇ ਵੀ ਆਸਣ \'ਤੇ ♡ ਦਬਾ ਕੇ ਉਸਨੂੰ ਸੰਭਾਲੋ। ਸੰਭਾਲੇ ਸਾਰੇ ਆਸਣ "ਮਨਪਸੰਦ" ਟੈਬ ਵਿੱਚ ਮਿਲਣਗੇ।'}],
+['🔒',{en:'Your data stays on your phone',hi:'आपका डेटा आपके फ़ोन में ही',gu:'તમારો ડેટા તમારા ફોનમાં જ',mr:'तुमचा डेटा तुमच्या फोनमध्येच',pa:'ਤੁਹਾਡਾ ਡਾਟਾ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ'},
+ {en:'No sign-up is needed. Your language, Morning Yoga list, favourites and progress are saved only on this phone.',hi:'साइन-अप की ज़रूरत नहीं। आपकी भाषा, सुबह का योग, पसंदीदा और प्रगति केवल इसी फ़ोन में सहेजे जाते हैं।',gu:'સાઇન-અપની જરૂર નથી. તમારી ભાષા, સવારનો યોગ, મનપસંદ અને પ્રગતિ ફક્ત આ ફોનમાં જ સચવાય છે.',mr:'साइन-अपची गरज नाही. तुमची भाषा, सकाळचा योग, आवडते आणि प्रगती फक्त याच फोनमध्ये जतन होते.',pa:'ਸਾਈਨ-ਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ। ਤੁਹਾਡੀ ਭਾਸ਼ਾ, ਸਵੇਰ ਦਾ ਯੋਗ, ਮਨਪਸੰਦ ਅਤੇ ਤਰੱਕੀ ਸਿਰਫ਼ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ।'}],
+['🔜',{en:'Coming soon',hi:'जल्द आ रहा है',gu:'જલ્દી આવી રહ્યું છે',mr:'लवकरच येत आहे',pa:'ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ'},
+ {en:'Pranayama, Meditation, Warm-up, Surya Namaskar, Yoga for Seniors, Sleep & Relaxation and more will be added in the next versions.',hi:'प्राणायाम, ध्यान, वार्म-अप, सूर्य नमस्कार, बुज़ुर्गों के लिए योग, नींद और विश्राम आदि अगले संस्करणों में जोड़े जाएँगे।',gu:'પ્રાણાયામ, ધ્યાન, વોર્મ-અપ, સૂર્ય નમસ્કાર, વડીલો માટે યોગ, ઊંઘ અને આરામ વગેરે આગલા વર્ઝનમાં ઉમેરાશે.',mr:'प्राणायाम, ध्यान, वॉर्म-अप, सूर्यनमस्कार, ज्येष्ठांसाठी योग, झोप आणि विश्रांती इत्यादी पुढील आवृत्त्यांमध्ये जोडले जातील.',pa:'ਪ੍ਰਾਣਾਯਾਮ, ਧਿਆਨ, ਵਾਰਮ-ਅੱਪ, ਸੂਰਜ ਨਮਸਕਾਰ, ਬਜ਼ੁਰਗਾਂ ਲਈ ਯੋਗ, ਨੀਂਦ ਅਤੇ ਆਰਾਮ ਆਦਿ ਅਗਲੇ ਵਰਜ਼ਨਾਂ ਵਿੱਚ ਜੋੜੇ ਜਾਣਗੇ।'}],
+['⚠️',{en:'Practise safely',hi:'सुरक्षित अभ्यास करें',gu:'સુરક્ષિત અભ્યાસ કરો',mr:'सुरक्षित सराव करा',pa:'ਸੁਰੱਖਿਅਤ ਅਭਿਆਸ ਕਰੋ'},
+ {en:'This app gives general wellness information, not medical advice. Go slowly, never force a pose, and stop if you feel pain or dizziness. If you have a health condition or are pregnant, ask your doctor first.',hi:'यह ऐप सामान्य वेलनेस जानकारी देता है, चिकित्सा सलाह नहीं। धीरे-धीरे करें, किसी आसन में ज़ोर न लगाएँ, और दर्द या चक्कर आए तो रुक जाएँ। कोई स्वास्थ्य समस्या हो या गर्भावस्था हो तो पहले डॉक्टर से पूछें।',gu:'આ એપ સામાન્ય વેલનેસ માહિતી આપે છે, તબીબી સલાહ નહીં. ધીમે ધીમે કરો, કોઈ આસનમાં જોર ન કરો, અને દુખાવો કે ચક્કર આવે તો અટકી જાઓ. કોઈ સ્વાસ્થ્ય સમસ્યા હોય કે ગર્ભાવસ્થા હોય તો પહેલાં ડૉક્ટરને પૂછો.',mr:'हे ॲप सामान्य वेलनेस माहिती देते, वैद्यकीय सल्ला नाही. हळूहळू करा, कोणत्याही आसनात जोर लावू नका, आणि वेदना किंवा चक्कर आल्यास थांबा. आरोग्याचा त्रास किंवा गर्भावस्था असल्यास आधी डॉक्टरांना विचारा.',pa:'ਇਹ ਐਪ ਆਮ ਵੈਲਨੈੱਸ ਜਾਣਕਾਰੀ ਦਿੰਦੀ ਹੈ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ। ਹੌਲੀ-ਹੌਲੀ ਕਰੋ, ਕਿਸੇ ਆਸਣ ਵਿੱਚ ਜ਼ੋਰ ਨਾ ਲਗਾਓ, ਅਤੇ ਦਰਦ ਜਾਂ ਚੱਕਰ ਆਵੇ ਤਾਂ ਰੁਕ ਜਾਓ। ਕੋਈ ਸਿਹਤ ਸਮੱਸਿਆ ਹੋਵੇ ਜਾਂ ਗਰਭ-ਅਵਸਥਾ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਨੂੰ ਪੁੱਛੋ।'}]
+];
+function renderHelp(){
+  $('helplist').innerHTML=HELP.map(([ic,t,b],i)=>`<div class="hcard ${ic==='⚠️'?'warn':''}"><div class="hi">${ic}</div><div><div class="hnum">${i+1} / ${HELP.length}</div><h3>${t[L]||t.en}</h3><p>${b[L]||b.en}</p></div></div>`).join('');
 }
 
 /* ---------- timer ---------- */
