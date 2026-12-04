@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e2a78">
+<title>Yoga &amp; Wellness</title>
+<meta name="description" content="Learn Yoga. Breathe Better. Meditate. Stay Healthy. Yoga asanas with pictures in English, Hindi, Gujarati, Marathi and Punjabi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yoga &amp; Wellness">
+<style>
+:root{--indigo:#1e2a78;--indigo2:#3442a8;--saffron:#f59e0b;--leaf:#16a34a;--cream:#fff8ec;--ink:#1f2937;--muted:#6b7280;--card:#fff;--line:#ece6da}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati","Noto Sans Gurmukhi",sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.45}
+.app{max-width:480px;margin:0 auto;min-height:100%;position:relative;background:var(--cream)}
+.screen{display:none;min-height:100vh;padding-bottom:84px}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+
+/* splash */
+#splash{background:radial-gradient(circle at 50% 38%,#3c4bc0 0,#1e2a78 60%,#141c55 100%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#splash.on{display:flex}
+.logo{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(245,158,11,.45))}
+#splash h1{font-size:34px;margin-top:22px;letter-spacing:.5px}
+#splash p{opacity:.85;margin-top:8px;font-size:15px;max-width:290px}
+.dots{display:flex;gap:6px;margin-top:34px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--saffron);animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.25}}
+
+/* top bar */
+.top{background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;padding:18px 18px 22px;border-radius:0 0 26px 26px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h2{font-size:21px}
+.pill{background:rgba(255,255,255,.16);border-radius:20px;padding:6px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.back{font-size:24px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16)}
+
+/* language */
+.langwrap{padding:26px 18px}
+.langhead{text-align:center;margin-bottom:20px}
+.langhead .logo{width:84px;height:84px}
+.langhead h2{color:var(--indigo);font-size:22px;margin-top:10px}
+.langhead p{color:var(--muted);font-size:14px;margin-top:4px}
+.lang{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.lang b{font-size:21px;color:var(--indigo);flex:1}
+.lang span{color:var(--muted);font-size:14px}
+.lang .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:15px}
+.lang.sel{border-color:var(--saffron);background:#fff4dc}
+.lang.sel .tick{background:var(--saffron);border-color:var(--saffron)}
+.big{display:block;width:100%;background:var(--saffron);color:#1f1300;font-weight:700;font-size:18px;border-radius:16px;padding:16px;box-shadow:0 6px 0 #c77c05;margin-top:10px}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #c77c05}
+
+/* welcome */
+.hero{background:linear-gradient(180deg,#dff3ff 0,#eafbe6 100%);border-radius:0 0 32px 32px;padding:24px 18px 10px;text-align:center;overflow:hidden}
+.hero img{height:300px;border-radius:18px;box-shadow:0 10px 30px rgba(30,42,120,.18)}
+.wbody{padding:22px 20px}
+.wbody h2{color:var(--indigo);font-size:25px;line-height:1.25}
+.wbody .tag{color:var(--leaf);font-weight:600;margin-top:6px}
+.points{margin:18px 0 8px}
+.points div{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:9px;border:1px solid var(--line)}
+.points em{font-style:normal;font-size:24px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff4dc;flex:none}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
+
+/* home */
+.today{margin:-14px 16px 0;background:#fff;border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(30,42,120,.12);position:relative}
+.today img{width:78px;height:88px;object-fit:cover;border-radius:14px;flex:none}
+.today small{color:var(--muted);font-size:13px}
+.today b{display:block;font-size:18px;color:var(--indigo)}
+.today .go{margin-top:6px;background:var(--leaf);color:#fff;border-radius:12px;padding:7px 16px;font-weight:600;font-size:15px}
+.sect{padding:20px 16px 6px;font-weight:700;color:var(--indigo);font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.tile{background:#fff;border-radius:18px;padding:14px 12px;text-align:left;border:1px solid var(--line);min-height:104px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.tile b{font-size:15.5px;line-height:1.25;margin-top:10px}
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:12px;min-height:0}
+.tile.wide b{margin:0}
+
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:none;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav.on{display:grid}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);padding:4px 0}
+.nav button i{font-style:normal;font-size:21px}
+.nav button.act{color:var(--indigo);font-weight:700}
+
+/* library */
+.search{margin:14px 16px 0;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.search input{border:0;outline:0;font:inherit;flex:1;background:none;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-size:14px}
+.chip.act{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.list{padding:8px 16px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:9px;margin-bottom:10px;border:1px solid var(--line);width:100%;text-align:left}
+.item img{width:66px;height:74px;object-fit:cover;border-radius:12px;flex:none;background:#e8f5e9}
+.item .t{flex:1;min-width:0}
+.item b{font-size:16px;color:var(--indigo);display:block}
+.item .loc{font-size:14.5px;color:var(--ink)}
+.item .meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.tagx{font-size:12px;border-radius:8px;padding:2px 8px;background:#eef2ff;color:var(--indigo2)}
+.tagx.easy{background:#e7f7ec;color:#15803d}.tagx.mod{background:#fff1db;color:#b45309}
+.num{font-size:12px;color:var(--muted);width:22px;text-align:center}
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+
+/* detail */
+.dimg{padding:14px 16px 0}
+.dimg img{width:100%;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:block}
+.dimg .thumbbig{background:linear-gradient(#dff3ff,#eafbe6);border-radius:18px;text-align:center;padding:20px}
+.dimg .thumbbig img{width:60%;box-shadow:none;margin:0 auto}
+.card{background:#fff;border-radius:18px;margin:12px 16px 0;padding:14px 16px;border:1px solid var(--line)}
+.card h3{font-size:15px;color:var(--indigo);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card.warn{background:#fff1f1;border-color:#fecaca}.card.warn h3{color:#b91c1c}
+.timer{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--indigo)}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tbtns button{background:var(--leaf);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600}
+.tbtns button.sec{background:#eef2ff;color:var(--indigo)}
+.disc{font-size:12.5px;color:var(--muted);text-align:center;padding:14px 22px 4px}
+.soon{display:inline-block;background:#fff4dc;color:#92400e;border-radius:10px;padding:4px 10px;font-size:13px;margin-top:6px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:88%;text-align:center}
+.toast.on{opacity:.94}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 1. SPLASH -->
+<section id="splash" class="screen on">
+  <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><radialGradient id="sun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="56" fill="url(#sun)"/>
+    <g fill="#1e2a78">
+      <circle cx="60" cy="33" r="8.5"/>
+      <path d="M49 45q11-5 22 0l4 26q-15 6-30 0z"/>
+      <path d="M50 49q-12 10-20 24l5 3q9-11 17-17z"/>
+      <path d="M70 49q12 10 20 24l-5 3q-9-11-17-17z"/>
+      <path d="M26 82q34-16 68 0q-4 9-34 9t-34-9z"/>
+    </g>
+    <g fill="#16a34a"><path d="M60 92q-9 6-20 5q8-9 20-5z"/><path d="M60 92q9 6 20 5q-8-9-20-5z"/></g>
+  </svg>
+  <h1 data-t="app"></h1>
+  <p data-t="tagline"></p>
+  <div class="dots"><i></i><i></i><i></i></div>
+</section>
+
+<!-- 2. LANGUAGE -->
+<section id="language" class="screen">
+  <div class="langwrap">
+    <div class="langhead">
+      <svg class="logo" viewBox="0 0 120 120"><use href="#none"/></svg>
+      <h2>Choose your language</h2>
+      <p>भाषा चुनें · ભાષા પસંદ કરો · भाषा निवडा · ਭਾਸ਼ਾ ਚੁਣੋ</p>
+    </div>
+    <div id="langlist"></div>
+    <button class="big" id="langgo" data-t="continue"></button>
+  </div>
+</section>
+
+<!-- 3. WELCOME -->
+<section id="welcome" class="screen">
+  <div class="hero"><img id="heroimg" alt=""></div>
+  <div class="wbody">
+    <h2 data-t="welcomeTitle"></h2>
+    <div class="tag" data-t="tagline"></div>
+    <div class="points">
+      <div><em>🧘</em><span data-t="pt1"></span></div>
+      <div><em>🌬️</em><span data-t="pt2"></span></div>
+      <div><em>📅</em><span data-t="pt3"></span></div>
+    </div>
+    <button class="big" onclick="go('home')" data-t="start"></button>
+    <div class="note" data-t="guestNote"></div>
+  </div>
+</section>
+
+<!-- 4. HOME -->
+<section id="home" class="screen">
+  <div class="top">
+    <div class="row">
+      <div><div style="opacity:.8;font-size:14px" data-t="namaste"></div><h2 data-t="app"></h2></div>
+      <button class="pill" onclick="go('language')">🌐 <span id="langbadge"></span></button>
+    </div>
+  </div>
+  <div class="today">
+    <img src="img/a01.jpg" alt="">
+    <div>
+      <small data-t="todayLbl"></small>
+      <b data-t="morning"></b>
+      <small data-t="morningSub"></small><br>
+      <button class="go" onclick="toast(T('soonMsg'))">▶ <span data-t="startBtn"></span></button>
+    </div>
+  </div>
+  <div class="sect" data-t="explore"></div>
+  <div class="grid" id="tiles"></div>
+  <div class="disc" data-t="disclaimer"></div>
+</section>
+
+<!-- 5. LIBRARY -->
+<section id="library" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <h2 style="flex:1" data-t="s1"></h2>
+    <span class="pill" id="countpill"></span>
+  </div></div>
+  <div class="search">🔍<input id="q" oninput="renderList()" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+</section>
+
+<!-- 6. ASANA DETAIL -->
+<section id="detail" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('library')">‹</button>
+    <div style="flex:1;min-width:0"><h2 id="dname"></h2><div id="dsub" style="opacity:.85;font-size:14px"></div></div>
+    <button class="pill" id="favbtn" onclick="toggleFav()">♡</button>
+  </div></div>
+  <div class="dimg" id="dimg"></div>
+  <div id="dtext"></div>
+  <div class="card">
+    <h3>⏱ <span data-t="practiceTimer"></span></h3>
+    <div class="timer">
+      <div class="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="40" stroke="#eef2ff" stroke-width="8" fill="none"/><circle id="arc" cx="46" cy="46" r="40" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0"/></svg><span id="tval">30</span></div>
+      <div class="tbtns">
+        <button id="tstart" onclick="tStart()" data-t="startBtn"></button>
+        <button class="sec" onclick="tReset()" data-t="reset"></button>
+      </div>
+    </div>
+  </div>
+  <div class="disc" data-t="disclaimer"></div>
+</section>
+
+<!-- simple placeholder screens -->
+<section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="empty">📈<br><span data-t="soonMsg"></span></div></section>
+<section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
+<section id="settings" class="screen"><div class="top"><h2 data-t="nav5"></h2></div>
+  <div class="list"><button class="item" onclick="go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button></div>
+</section>
+
+<nav class="nav" id="nav">
+  <button data-go="home"><i>🏠</i><span data-t="nav1"></span></button>
+  <button data-go="library"><i>🧘</i><span data-t="nav2"></span></button>
+  <button data-go="progress"><i>📈</i><span data-t="nav3"></span></button>
+  <button data-go="favs"><i>♡</i><span data-t="nav4"></span></button>
+  <button data-go="settings"><i>⚙️</i><span data-t="nav5"></span></button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ---------- languages & interface text ---------- */
+const LANGS=[
+ {id:'en',name:'English',sub:'English'},
+ {id:'hi',name:'हिन्दी',sub:'Hindi'},
+ {id:'gu',name:'ગુજરાતી',sub:'Gujarati'},
+ {id:'mr',name:'मराठी',sub:'Marathi'},
+ {id:'pa',name:'ਪੰਜਾਬੀ',sub:'Punjabi'}];
+
+const UI={
+app:{en:'Yoga & Wellness',hi:'योग और वेलनेस',gu:'યોગ અને વેલનેસ',mr:'योग आणि वेलनेस',pa:'ਯੋਗ ਅਤੇ ਵੈਲਨੈੱਸ'},
+tagline:{en:'Learn Yoga. Breathe Better. Meditate. Stay Healthy.',hi:'योग सीखें। बेहतर साँस लें। ध्यान करें। स्वस्थ रहें।',gu:'યોગ શીખો. સારી રીતે શ્વાસ લો. ધ્યાન કરો. સ્વસ્થ રહો.',mr:'योग शिका. चांगला श्वास घ्या. ध्यान करा. निरोगी राहा.',pa:'ਯੋਗ ਸਿੱਖੋ। ਬਿਹਤਰ ਸਾਹ ਲਓ। ਧਿਆਨ ਕਰੋ। ਤੰਦਰੁਸਤ ਰਹੋ।'},
+continue:{en:'Continue',hi:'आगे बढ़ें',gu:'આગળ વધો',mr:'पुढे जा',pa:'ਅੱਗੇ ਵਧੋ'},
+welcomeTitle:{en:'Your daily yoga companion',hi:'आपका रोज़ का योग साथी',gu:'તમારો રોજનો યોગ સાથી',mr:'तुमचा रोजचा योग सोबती',pa:'ਤੁਹਾਡਾ ਰੋਜ਼ਾਨਾ ਯੋਗ ਸਾਥੀ'},
+pt1:{en:'Step-by-step yoga poses with pictures',hi:'चित्रों के साथ आसन, कदम-दर-कदम',gu:'ચિત્રો સાથે આસન, પગલે પગલે',mr:'चित्रांसह आसने, टप्प्याटप्प्याने',pa:'ਤਸਵੀਰਾਂ ਨਾਲ ਆਸਣ, ਕਦਮ-ਦਰ-ਕਦਮ'},
+pt2:{en:'Breathing, meditation and relaxation',hi:'प्राणायाम, ध्यान और विश्राम',gu:'પ્રાણાયામ, ધ્યાન અને આરામ',mr:'प्राणायाम, ध्यान आणि विश्रांती',pa:'ਪ੍ਰਾਣਾਯਾਮ, ਧਿਆਨ ਅਤੇ ਆਰਾਮ'},
+pt3:{en:'Daily plans and practice tracker',hi:'रोज़ की योजना और अभ्यास का हिसाब',gu:'દૈનિક યોજના અને અભ્યાસની નોંધ',mr:'दैनंदिन योजना आणि सरावाची नोंद',pa:'ਰੋਜ਼ਾਨਾ ਯੋਜਨਾ ਅਤੇ ਅਭਿਆਸ ਦਾ ਹਿਸਾਬ'},
+start:{en:'Get Started',hi:'शुरू करें',gu:'શરૂ કરો',mr:'सुरू करा',pa:'ਸ਼ੁਰੂ ਕਰੋ'},
+guestNote:{en:'No sign-up needed to start.',hi:'शुरू करने के लिए साइन-अप ज़रूरी नहीं।',gu:'શરૂ કરવા સાઇન-અપ જરૂરી નથી.',mr:'सुरू करण्यासाठी साइन-अपची गरज नाही.',pa:'ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਸਾਈਨ-ਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ।'},
+namaste:{en:'Namaste 🙏',hi:'नमस्ते 🙏',gu:'નમસ્તે 🙏',mr:'नमस्कार 🙏',pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ 🙏'},
+todayLbl:{en:"Today's practice",hi:'आज का अभ्यास',gu:'આજનો અભ્યાસ',mr:'आजचा सराव',pa:'ਅੱਜ ਦਾ ਅਭਿਆਸ'},
+morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવારનો યોગ',mr:'सकाळचा योग',pa:'ਸਵੇਰ ਦਾ ਯੋਗ'},
+morningSub:{en:'15 min · Beginner',hi:'15 मिनट · शुरुआती',gu:'15 મિનિટ · શરૂઆત',mr:'15 मिनिटे · नवशिके',pa:'15 ਮਿੰਟ · ਸ਼ੁਰੂਆਤੀ'},
+startBtn:{en:'Start',hi:'शुरू',gu:'શરૂ',mr:'सुरू',pa:'ਸ਼ੁਰੂ'},
+pause:{en:'Pause',hi:'रोकें',gu:'થોભો',mr:'थांबा',pa:'ਰੋਕੋ'},
+reset:{en:'Reset',hi:'फिर से',gu:'ફરીથી',mr:'पुन्हा',pa:'ਮੁੜ'},
+explore:{en:'Explore',hi:'देखें',gu:'જુઓ',mr:'पाहा',pa:'ਵੇਖੋ'},
+s1:{en:'Yoga Asanas',hi:'योगासन',gu:'યોગાસન',mr:'योगासने',pa:'ਯੋਗ ਆਸਣ'},
+s2:{en:'Pranayama',hi:'प्राणायाम',gu:'પ્રાણાયામ',mr:'प्राणायाम',pa:'ਪ੍ਰਾਣਾਯਾਮ'},
+s3:{en:'Meditation',hi:'ध्यान',gu:'ધ્યાન',mr:'ध्यान',pa:'ਧਿਆਨ'},
+s4:{en:'Warm-up',hi:'वार्म-अप',gu:'વોર્મ-અપ',mr:'वॉर्म-अप',pa:'ਵਾਰਮ-ਅੱਪ'},
+s5:{en:'Surya Namaskar',hi:'सूर्य नमस्कार',gu:'સૂર્ય નમસ્કાર',mr:'सूर्यनमस्कार',pa:'ਸੂਰਜ ਨਮਸਕਾਰ'},
+s6:{en:'Yoga for Seniors',hi:'बुज़ुर्गों के लिए योग',gu:'વડીલો માટે યોગ',mr:'ज्येष्ठांसाठी योग',pa:'ਬਜ਼ੁਰਗਾਂ ਲਈ ਯੋਗ'},
+s7:{en:'Sleep & Relaxation',hi:'नींद और विश्राम',gu:'ઊંઘ અને આરામ',mr:'झोप आणि विश्रांती',pa:'ਨੀਂਦ ਅਤੇ ਆਰਾਮ'},
+s8:{en:'Healthy Lifestyle',hi:'स्वस्थ जीवनशैली',gu:'સ્વસ્થ જીવનશૈલી',mr:'निरोगी जीवनशैली',pa:'ਸਿਹਤਮੰਦ ਜੀਵਨ-ਸ਼ੈਲੀ'},
+s9:{en:'Daily Yoga Plans',hi:'रोज़ की योग योजना',gu:'દૈનિક યોગ યોજના',mr:'दैनंदिन योग योजना',pa:'ਰੋਜ਼ਾਨਾ ਯੋਗ ਯੋਜਨਾ'},
+s10:{en:'My Progress',hi:'मेरी प्रगति',gu:'મારી પ્રગતિ',mr:'माझी प्रगती',pa:'ਮੇਰੀ ਤਰੱਕੀ'},
+nav1:{en:'Home',hi:'होम',gu:'હોમ',mr:'होम',pa:'ਹੋਮ'},
+nav2:{en:'Asanas',hi:'आसन',gu:'આસન',mr:'आसने',pa:'ਆਸਣ'},
+nav3:{en:'Progress',hi:'प्रगति',gu:'પ્રગતિ',mr:'प्रगती',pa:'ਤਰੱਕੀ'},
+nav4:{en:'Favourites',hi:'पसंदीदा',gu:'મનપસંદ',mr:'आवडते',pa:'ਮਨਪਸੰਦ'},
+nav5:{en:'Settings',hi:'सेटिंग',gu:'સેટિંગ',mr:'सेटिंग',pa:'ਸੈਟਿੰਗ'},
+search:{en:'Search asana…',hi:'आसन खोजें…',gu:'આસન શોધો…',mr:'आसन शोधा…',pa:'ਆਸਣ ਲੱਭੋ…'},
+all:{en:'All',hi:'सभी',gu:'બધા',mr:'सर्व',pa:'ਸਾਰੇ'},
+beg:{en:'Beginner',hi:'शुरुआती',gu:'શરૂઆત',mr:'नवशिके',pa:'ਸ਼ੁਰੂਆਤੀ'},
+int:{en:'Intermediate',hi:'मध्यम',gu:'મધ્યમ',mr:'मध्यम',pa:'ਦਰਮਿਆਨਾ'},
+adv:{en:'Advanced',hi:'उन्नत',gu:'અદ્યતન',mr:'प्रगत',pa:'ਉੱਨਤ'},
+rel:{en:'Relaxation',hi:'विश्राम',gu:'આરામ',mr:'विश्रांती',pa:'ਆਰਾਮ'},
+easy:{en:'Easy',hi:'आसान',gu:'સરળ',mr:'सोपे',pa:'ਆਸਾਨ'},
+moderate:{en:'Moderate',hi:'मध्यम',gu:'મધ્યમ',mr:'मध्यम',pa:'ਦਰਮਿਆਨਾ'},
+intro:{en:'About this pose',hi:'इस आसन के बारे में',gu:'આ આસન વિશે',mr:'या आसनाबद्दल',pa:'ਇਸ ਆਸਣ ਬਾਰੇ'},
+breath:{en:'Breathing',hi:'साँस',gu:'શ્વાસ',mr:'श्वास',pa:'ਸਾਹ'},
+safety:{en:'Safety',hi:'सावधानी',gu:'સાવચેતી',mr:'खबरदारी',pa:'ਸਾਵਧਾਨੀ'},
+practiceTimer:{en:'Practice timer',hi:'अभ्यास टाइमर',gu:'અભ્યાસ ટાઈમર',mr:'सराव टायमर',pa:'ਅਭਿਆਸ ਟਾਈਮਰ'},
+fullSoon:{en:'Full picture and steps coming soon',hi:'पूरा चित्र और चरण जल्द आ रहे हैं',gu:'પૂરું ચિત્ર અને પગલાં જલ્દી આવશે',mr:'पूर्ण चित्र आणि पायऱ्या लवकरच',pa:'ਪੂਰੀ ਤਸਵੀਰ ਅਤੇ ਕਦਮ ਜਲਦੀ ਆ ਰਹੇ ਹਨ'},
+soonMsg:{en:'Coming in the next version',hi:'अगले संस्करण में आ रहा है',gu:'આગલા વર્ઝનમાં આવશે',mr:'पुढील आवृत्तीत येत आहे',pa:'ਅਗਲੇ ਵਰਜ਼ਨ ਵਿੱਚ ਆ ਰਿਹਾ ਹੈ'},
+noFav:{en:'Tap ♡ on any asana to save it here.',hi:'किसी भी आसन पर ♡ दबाकर यहाँ सहेजें।',gu:'કોઈપણ આસન પર ♡ દબાવી અહીં સાચવો.',mr:'कोणत्याही आसनावर ♡ दाबून इथे जतन करा.',pa:'ਕਿਸੇ ਵੀ ਆਸਣ ਤੇ ♡ ਦਬਾ ਕੇ ਇੱਥੇ ਸੰਭਾਲੋ।'},
+done:{en:'Well done! 🌿',hi:'बहुत बढ़िया! 🌿',gu:'ખૂબ સરસ! 🌿',mr:'छान केलेत! 🌿',pa:'ਬਹੁਤ ਵਧੀਆ! 🌿'},
+langLbl:{en:'Language',hi:'भाषा',gu:'ભાષા',mr:'भाषा',pa:'ਭਾਸ਼ਾ'},
+notFound:{en:'No asana found',hi:'कोई आसन नहीं मिला',gu:'કોઈ આસન મળ્યું નહીં',mr:'आसन सापडले नाही',pa:'ਕੋਈ ਆਸਣ ਨਹੀਂ ਮਿਲਿਆ'},
+disclaimer:{en:'General wellness information, not medical advice. Stop if you feel pain or dizziness.',hi:'यह सामान्य वेलनेस जानकारी है, चिकित्सा सलाह नहीं। दर्द या चक्कर आए तो रुक जाएँ।',gu:'આ સામાન્ય વેલનેસ માહિતી છે, તબીબી સલાહ નથી. દુખાવો કે ચક્કર આવે તો અટકી જાઓ.',mr:'ही सामान्य वेलनेस माहिती आहे, वैद्यकीय सल्ला नाही. वेदना किंवा चक्कर आल्यास थांबा.',pa:'ਇਹ ਆਮ ਵੈਲਨੈੱਸ ਜਾਣਕਾਰੀ ਹੈ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ। ਦਰਦ ਜਾਂ ਚੱਕਰ ਆਵੇ ਤਾਂ ਰੁਕ ਜਾਓ।'}
+};
+
+/* ---------- home tiles ---------- */
+const TILES=[
+ {k:'s1',ic:'🧘',bg:'#e0e7ff',to:'library'},
+ {k:'s2',ic:'🌬️',bg:'#dcfce7'},
+ {k:'s3',ic:'🕉️',bg:'#fef3c7'},
+ {k:'s4',ic:'🤸',bg:'#ffe4e6'},
+ {k:'s5',ic:'☀️',bg:'#ffedd5'},
+ {k:'s6',ic:'🪑',bg:'#e0f2fe'},
+ {k:'s7',ic:'🌙',bg:'#ede9fe'},
+ {k:'s8',ic:'🥗',bg:'#dcfce7'},
+ {k:'s9',ic:'📅',bg:'#fef9c3'},
+ {k:'s10',ic:'📈',bg:'#e0e7ff',to:'progress'}];
+
+/* ---------- beginner asanas (from the blueprint overview) ---------- */
+// [id, Sanskrit, English, hi/mr, gu, pa, duration en, difficulty]
+const A=[
+['a01','Tadasana','Mountain Pose','ताड़ासन','તાડાસન','ਤਾੜਾਸਨ','30 sec – 1 min','easy'],
+['a02','Vrikshasana','Tree Pose','वृक्षासन','વૃક્ષાસન','ਵ੍ਰਿਕਸ਼ਾਸਨ','30 sec each side','easy'],
+['a03','Trikonasana','Triangle Pose','त्रिकोणासन','ત્રિકોણાસન','ਤ੍ਰਿਕੋਣਾਸਨ','30 sec each side','easy'],
+['a04','Bhujangasana','Cobra Pose','भुजंगासन','ભુજંગાસન','ਭੁਜੰਗਾਸਨ','15 – 30 sec','easy'],
+['a05','Adho Mukha Svanasana','Downward Dog','अधोमुख श्वानासन','અધોમુખ શ્વાનાસન','ਅਧੋਮੁਖ ਸ਼ਵਾਨਾਸਨ','30 sec – 1 min','easy'],
+['a06','Setu Bandhasana','Bridge Pose','सेतु बंधासन','સેતુ બંધાસન','ਸੇਤੂ ਬੰਧਾਸਨ','30 sec – 1 min','easy'],
+['a07','Paschimottanasana','Seated Forward Bend','पश्चिमोत्तानासन','પશ્ચિમોત્તાનાસન','ਪਸ਼ਚਿਮੋੱਤਾਨਾਸਨ','30 sec – 1 min','easy'],
+['a08','Padmasana','Lotus Pose','पद्मासन','પદ્માસન','ਪਦਮਾਸਨ','1 – 5 min','easy'],
+['a09','Utkatasana','Chair Pose','उत्कटासन','ઉત્કટાસન','ਉਤਕਟਾਸਨ','15 – 30 sec','moderate'],
+['a10','Shavasana','Corpse Pose','शवासन','શવાસન','ਸ਼ਵਾਸਨ','3 – 5 min','easy'],
+['a11','Sukhasana','Easy Pose','सुखासन','સુખાસન','ਸੁਖਾਸਨ','2 – 5 min','easy'],
+['a12','Vajrasana','Thunderbolt Pose','वज्रासन','વજ્રાસન','ਵਜ੍ਰਾਸਨ','1 – 5 min','easy'],
+['a13','Balasana','Child Pose','बालासन','બાલાસન','ਬਾਲਾਸਨ','30 sec – 1 min','easy'],
+['a14','Marjariasana-Bitilasana','Cat-Cow Pose','मार्जरी-बिटिलासन','માર્જરી-બિટિલાસન','ਮਾਰਜਰੀ-ਬਿਟਿਲਾਸਨ','5 – 10 rounds','easy'],
+['a15','Pawanmuktasana','Wind Relieving Pose','पवनमुक्तासन','પવનમુક્તાસન','ਪਵਨਮੁਕਤਾਸਨ','30 sec – 1 min','easy'],
+['a16','Ardha Matsyendrasana','Half Spinal Twist','अर्ध मत्स्येन्द्रासन','અર્ધ મત્સ્યેન્દ્રાસન','ਅਰਧ ਮਤਸਯੇਂਦਰਾਸਨ','30 sec each side','moderate'],
+['a17','Baddha Konasana','Butterfly Pose','बद्ध कोणासन','બદ્ધ કોણાસન','ਬੱਧ ਕੋਣਾਸਨ','1 – 2 min','easy'],
+['a18','Anjaneyasana','Low Lunge Pose','अंजनेयासन','અંજનેયાસન','ਅੰਜਨੇਯਾਸਨ','30 sec each side','moderate'],
+['a19','Parvatasana','Mountain Variation','पर्वतासन','પર્વતાસન','ਪਰਵਤਾਸਨ','30 sec – 1 min','easy'],
+['a20','Nadi Shodhana','Alternate Nostril Breathing','नाड़ी शोधन प्राणायाम','નાડી શોધન પ્રાણાયામ','ਨਾੜੀ ਸ਼ੋਧਨ ਪ੍ਰਾਣਾਯਾਮ','5 – 10 rounds','easy']
+];
+
+/* full content so far (Tadasana: 5 language pictures; Vrikshasana: English + Hindi pictures) */
+const FULL={
+ a01:{img:{en:'img/tadasana_en.jpg',hi:'img/tadasana_hi.jpg',gu:'img/tadasana_gu.jpg',mr:'img/tadasana_mr.jpg',pa:'img/tadasana_pa.jpg'},secs:45,
+  intro:{en:'A basic standing pose that builds upright alignment, body awareness and balance.',hi:'एक बुनियादी खड़े होने का आसन जो सीधी मुद्रा, शरीर की जागरूकता और संतुलन बढ़ाता है।',gu:'ઊભા રહીને કરવાનું મૂળભૂત આસન, જે સીધી મુદ્રા, શરીરની જાગૃતિ અને સંતુલન વધારે છે.',mr:'उभे राहून करायचे मूलभूत आसन, जे सरळ स्थिती, शरीराची जाणीव आणि संतुलन वाढवते.',pa:'ਖੜ੍ਹੇ ਹੋ ਕੇ ਕਰਨ ਵਾਲਾ ਮੁੱਢਲਾ ਆਸਣ, ਜੋ ਸਿੱਧੀ ਮੁਦਰਾ, ਸਰੀਰ ਦੀ ਜਾਗਰੂਕਤਾ ਅਤੇ ਸੰਤੁਲਨ ਵਧਾਉਂਦਾ ਹੈ।'},
+  breath:{en:'Breathe naturally through the nose.',hi:'नाक से सहज रूप से साँस लें।',gu:'નાકથી સહજ રીતે શ્વાસ લો.',mr:'नाकाने सहज श्वास घ्या.',pa:'ਨੱਕ ਰਾਹੀਂ ਸਹਿਜ ਸਾਹ ਲਓ।'},
+  safety:{en:'Do not lock the knees. Use a wall for support if balance is uncertain.',hi:'घुटनों को लॉक न करें। संतुलन न बने तो दीवार का सहारा लें।',gu:'ઘૂંટણ લૉક ન કરો. સંતુલન ન રહે તો દીવાલનો ટેકો લો.',mr:'गुडघे लॉक करू नका. तोल जात असेल तर भिंतीचा आधार घ्या.',pa:'ਗੋਡਿਆਂ ਨੂੰ ਲੌਕ ਨਾ ਕਰੋ। ਸੰਤੁਲਨ ਨਾ ਬਣੇ ਤਾਂ ਕੰਧ ਦਾ ਸਹਾਰਾ ਲਓ।'}},
+ a02:{img:{en:'img/vrikshasana_en.jpg',hi:'img/vrikshasana_hi.jpg'},secs:30,
+  intro:{en:'A one-leg standing balance pose that builds focus and leg strength.',hi:'एक पैर पर खड़े होकर संतुलन का आसन, जो एकाग्रता और पैरों की ताकत बढ़ाता है।',gu:'એક પગ પર ઊભા રહીને સંતુલનનું આસન, જે એકાગ્રતા અને પગની તાકાત વધારે છે.',mr:'एका पायावर उभे राहून तोल साधण्याचे आसन, जे एकाग्रता आणि पायांची ताकद वाढवते.',pa:"ਇੱਕ ਪੈਰ 'ਤੇ ਖੜ੍ਹੇ ਹੋ ਕੇ ਸੰਤੁਲਨ ਦਾ ਆਸਣ, ਜੋ ਇਕਾਗਰਤਾ ਅਤੇ ਲੱਤਾਂ ਦੀ ਤਾਕਤ ਵਧਾਉਂਦਾ ਹੈ।"},
+  breath:{en:'Breathe slowly and steadily; keep the gaze on one point.',hi:'धीरे और स्थिर साँस लें; नज़र एक बिंदु पर रखें।',gu:'ધીમે અને સ્થિર શ્વાસ લો; નજર એક બિંદુ પર રાખો.',mr:'हळू आणि स्थिर श्वास घ्या; नजर एका बिंदूवर ठेवा.',pa:'ਹੌਲੀ ਅਤੇ ਸਥਿਰ ਸਾਹ ਲਓ; ਨਜ਼ਰ ਇੱਕ ਬਿੰਦੂ ਤੇ ਰੱਖੋ।'},
+  safety:{en:'Avoid with a recent leg or knee injury. Stand near a wall for support.',hi:'पैर या घुटने में हाल की चोट हो तो न करें। सहारे के लिए दीवार के पास खड़े हों।',gu:'પગ કે ઘૂંટણમાં તાજેતરની ઈજા હોય તો ન કરો. ટેકા માટે દીવાલ પાસે ઊભા રહો.',mr:'पाय किंवा गुडघ्याला अलीकडे दुखापत झाली असल्यास करू नका. आधारासाठी भिंतीजवळ उभे राहा.',pa:"ਲੱਤ ਜਾਂ ਗੋਡੇ 'ਤੇ ਹਾਲ ਹੀ ਵਿੱਚ ਸੱਟ ਲੱਗੀ ਹੋਵੇ ਤਾਂ ਨਾ ਕਰੋ। ਸਹਾਰੇ ਲਈ ਕੰਧ ਕੋਲ ਖੜ੍ਹੇ ਹੋਵੋ।"}}
+};
+
+/* ---------- state ---------- */
+let L='en', chip='all', cur=null, favs=[];
+try{L=localStorage.getItem('yw_lang')||'en';favs=JSON.parse(localStorage.getItem('yw_favs')||'[]')}catch(e){}
+const T=k=>(UI[k]&&(UI[k][L]||UI[k].en))||k;
+const locName=a=>L==='hi'||L==='mr'?a[3]:L==='gu'?a[4]:L==='pa'?a[5]:a[2];
+const $=id=>document.getElementById(id);
+const UNITS={hi:[['each side','हर तरफ़'],['sec','सेकंड'],['min','मिनट'],['rounds','राउंड']],gu:[['each side','દરેક બાજુ'],['sec','સેકન્ડ'],['min','મિનિટ'],['rounds','રાઉન્ડ']],mr:[['each side','प्रत्येक बाजू'],['sec','सेकंद'],['min','मिनिटे'],['rounds','फेऱ्या']],pa:[['each side','ਹਰ ਪਾਸੇ'],['sec','ਸਕਿੰਟ'],['min','ਮਿੰਟ'],['rounds','ਗੇੜ']]};
+const dur=d=>(UNITS[L]||[]).reduce((t,[a,b])=>t.replace(a,b),d);
+
+function applyText(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  $('q').placeholder=T('search');
+  $('langbadge').textContent=LANGS.find(x=>x.id===L).name;
+  $('setlang').textContent=LANGS.find(x=>x.id===L).name;
+  $('heroimg').src=FULL.a01.img[L];
+  renderTiles();renderChips();renderList();renderFavs();
+  if(cur)openAsana(cur,true);
+}
+
+/* ---------- navigation ---------- */
+const NAVSCREENS=['home','library','progress','favs','settings','detail'];
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+  $('nav').classList.toggle('on',NAVSCREENS.includes(id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
+  if(id!=='detail')tReset();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- language screen ---------- */
+let pick=L;
+function renderLangs(){
+  $('langlist').innerHTML=LANGS.map(x=>`<button class="lang ${x.id===pick?'sel':''}" onclick="pickLang('${x.id}')"><b>${x.name}</b><span>${x.sub}</span><div class="tick">✓</div></button>`).join('');
+}
+function pickLang(id){pick=id;L=id;applyText();renderLangs()}
+$('langgo').onclick=()=>{
+  try{localStorage.setItem('yw_lang',L);var seen=localStorage.getItem('yw_seen');localStorage.setItem('yw_seen','1')}catch(e){}
+  go(seen?'home':'welcome');
+};
+
+/* ---------- home ---------- */
+function renderTiles(){
+  $('tiles').innerHTML=TILES.map(t=>`<button class="tile" onclick="${t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
+}
+
+/* ---------- library ---------- */
+const CHIPS=['all','beg','int','adv','rel'];
+function renderChips(){
+  $('chips').innerHTML=CHIPS.map(c=>`<button class="chip ${c===chip?'act':''}" onclick="chip='${c}';renderChips();renderList()">${T(c)}</button>`).join('');
+}
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  let rows=(chip==='all'||chip==='beg')?A:[];
+  if(q)rows=rows.filter(a=>a.slice(1,6).join(' ').toLowerCase().includes(q));
+  $('countpill').textContent=rows.length;
+  if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'?T('notFound'):T('soonMsg')}</div>`;return}
+  $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}')">
+    <img src="img/${a[0]}.jpg" alt="" loading="lazy">
+    <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
+    <div class="meta"><span class="tagx">⏱ ${dur(a[6])}</span><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${FULL[a[0]]?'<span class="tagx">🖼️</span>':''}</div></div>
+    <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
+}
+
+/* ---------- detail ---------- */
+function openAsana(id,stay){
+  cur=id;const a=A.find(x=>x[0]===id),f=FULL[id];
+  $('dname').textContent=a[1];
+  $('dsub').textContent=(L==='en'?a[2]:locName(a)+' · '+a[2]);
+  $('favbtn').textContent=favs.includes(id)?'♥':'♡';
+  if(f){
+    const src=f.img[L]||f.img.en;
+    $('dimg').innerHTML=`<img src="${src}" alt="${a[1]}">`;
+    $('dtext').innerHTML=`
+      <div class="card"><h3>🧘 ${T('intro')}</h3><div>${f.intro[L]||f.intro.en}</div></div>
+      <div class="card"><h3>🌬️ ${T('breath')}</h3><div>${f.breath[L]||f.breath.en}</div></div>
+      <div class="card warn"><h3>⚠️ ${T('safety')}</h3><div>${f.safety[L]||f.safety.en}</div></div>`;
+  }else{
+    $('dimg').innerHTML=`<div class="thumbbig"><img src="img/${id}.jpg" alt=""><div class="soon">${T('fullSoon')}</div></div>`;
+    $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
+  }
+  tTotal=f?f.secs:30;
+  if(!stay){tReset();go('detail')}
+}
+function toggleFav(){
+  const i=favs.indexOf(cur);i<0?favs.push(cur):favs.splice(i,1);
+  try{localStorage.setItem('yw_favs',JSON.stringify(favs))}catch(e){}
+  $('favbtn').textContent=favs.includes(cur)?'♥':'♡';renderList();renderFavs();
+}
+function renderFavs(){
+  const rows=A.filter(a=>favs.includes(a[0]));
+  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}')"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div>♥</button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
+}
+
+/* ---------- timer ---------- */
+let tTotal=30,tLeft=30,tId=null;
+function tDraw(){$('tval').textContent=tLeft;$('arc').style.strokeDashoffset=251.3*(1-tLeft/tTotal)}
+function tStart(){
+  if(tId){clearInterval(tId);tId=null;$('tstart').textContent=T('startBtn');return}
+  if(tLeft<=0)tLeft=tTotal;
+  $('tstart').textContent=T('pause');
+  tId=setInterval(()=>{tLeft--;tDraw();if(tLeft<=0){clearInterval(tId);tId=null;$('tstart').textContent=T('startBtn');toast(T('done'));try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},1000);
+}
+function tReset(){clearInterval(tId);tId=null;tLeft=tTotal;tDraw();const b=$('tstart');if(b)b.textContent=T('startBtn')}
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- start ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+// reuse splash logo on language screen
+document.querySelector('.langhead .logo').outerHTML=document.querySelector('#splash .logo').outerHTML.replace('id="sun"','id="sun2"').replace('url(#sun)','url(#sun2)');
+pick=L;renderLangs();applyText();
+setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}go(saved?'home':'language')},1800);
+</script>
+</body>
+</html>
