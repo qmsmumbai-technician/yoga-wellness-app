@@ -126,6 +126,53 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 /* toast */
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:88%;text-align:center}
 .toast.on{opacity:.94}
+
+/* morning yoga */
+.today .go2{margin-top:6px;margin-left:6px;background:#eef2ff;color:var(--indigo);border-radius:12px;padding:7px 14px;font-weight:600;font-size:15px}
+.today .ph{width:78px;height:88px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:38px;background:linear-gradient(#fff4dc,#ffe8b0)}
+.mrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:10px}
+.mrow img{width:54px;height:62px;object-fit:cover;border-radius:10px;flex:none}
+.mrow .t{flex:1;min-width:0}.mrow b{font-size:15px;color:var(--indigo);display:block;line-height:1.2}
+.mrow .loc{font-size:13px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:6px;margin-top:5px}
+.stepper button{width:30px;height:30px;border-radius:9px;background:#eef2ff;color:var(--indigo);font-weight:700;font-size:18px}
+.stepper span{min-width:58px;text-align:center;font-weight:700;font-size:14px}
+.mv{display:flex;flex-direction:column;gap:4px}
+.mv button{width:32px;height:28px;border-radius:8px;background:#f3f4f6;font-size:13px}
+.mv button.x{background:#fee2e2;color:#b91c1c}
+.mtotal{margin:6px 16px 0;background:#fff4dc;border-radius:14px;padding:10px 14px;font-weight:700;color:#92400e;display:flex;justify-content:space-between}
+.pick{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;margin-bottom:9px;text-align:left}
+.pick.on{border-color:var(--leaf);background:#f0fdf4}
+.pick img{width:54px;height:62px;object-fit:cover;border-radius:10px}
+.pick .bx{margin-left:auto;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.pick.on .bx{background:var(--leaf);border-color:var(--leaf)}
+.sticky{position:sticky;bottom:84px;padding:10px 16px;background:linear-gradient(transparent,var(--cream) 30%)}
+.addm{display:block;width:calc(100% - 32px);margin:12px 16px 0;border-radius:14px;padding:13px;font-weight:700;font-size:16px;background:#fff4dc;color:#92400e;border:2px dashed #f59e0b}
+.addm.in{background:#f0fdf4;color:#15803d;border:2px solid #86efac}
+#player{background:#111827;color:#fff;padding-bottom:0}
+.pl-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.pl-top .x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px;color:#fff}
+.pl-bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.pl-bar i{display:block;height:100%;background:var(--saffron);width:0;transition:width .3s}
+.pl-n{font-size:14px;opacity:.85;min-width:44px;text-align:right}
+.pl-img{padding:0 14px;text-align:center}
+.pl-img img{max-width:100%;max-height:52vh;border-radius:16px;display:block;margin:0 auto}
+.pl-name{text-align:center;margin-top:10px;font-size:22px;font-weight:700}
+.pl-sub{text-align:center;opacity:.8;font-size:15px}
+.pl-ready{text-align:center;color:var(--saffron);font-weight:700;font-size:18px;min-height:26px;margin-top:4px}
+.pl-mid{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 14px}
+.pl-mid button{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
+.pl-mid .pp{width:68px;height:68px;background:var(--leaf);font-size:26px}
+.pl-ring{width:120px;height:120px;position:relative}
+.pl-ring svg{transform:rotate(-90deg)}
+.pl-ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800}
+.done-wrap{text-align:center;padding:60px 24px}
+.done-wrap .big1{font-size:72px}
+.done-wrap h2{margin-top:10px;font-size:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--indigo)}
+.stat span{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -187,15 +234,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <button class="pill" onclick="go('language')">🌐 <span id="langbadge"></span></button>
     </div>
   </div>
-  <div class="today">
-    <img src="img/a01.jpg" alt="">
-    <div>
-      <small data-t="todayLbl"></small>
-      <b data-t="morning"></b>
-      <small data-t="morningSub"></small><br>
-      <button class="go" onclick="toast(T('soonMsg'))">▶ <span data-t="startBtn"></span></button>
-    </div>
-  </div>
+  <div class="today" id="todaycard"></div>
   <div class="sect" data-t="explore"></div>
   <div class="grid" id="tiles"></div>
   <div class="disc" data-t="disclaimer"></div>
@@ -221,6 +260,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
     <button class="pill" id="favbtn" onclick="toggleFav()">♡</button>
   </div></div>
   <div class="dimg" id="dimg"></div>
+  <button class="addm" id="addmbtn" onclick="toggleMorning()"></button>
   <div id="dtext"></div>
   <div class="card">
     <h3>⏱ <span data-t="practiceTimer"></span></h3>
@@ -235,8 +275,52 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
   <div class="disc" data-t="disclaimer"></div>
 </section>
 
+
+<!-- MORNING YOGA LIST -->
+<section id="morning" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <h2 style="flex:1" data-t="myMorning"></h2>
+  </div></div>
+  <div id="mtotal"></div>
+  <div class="list" id="mlist"></div>
+  <button class="addm" onclick="openPicker()" data-t="choose"></button>
+  <div class="sticky" id="mstart"></div>
+</section>
+
+<!-- MORNING YOGA PICKER -->
+<section id="picker" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('morning')">‹</button>
+    <h2 style="flex:1" data-t="choose2"></h2>
+  </div></div>
+  <div class="list" id="plist"></div>
+  <div class="sticky"><button class="big" id="pdone" onclick="pickDone()"></button></div>
+</section>
+
+<!-- MORNING YOGA PLAYER -->
+<section id="player" class="screen">
+  <div class="pl-top"><button class="x" onclick="plExit()">✕</button><div class="pl-bar"><i id="plbar"></i></div><div class="pl-n" id="pln"></div></div>
+  <div class="pl-img" id="plimg"></div>
+  <div class="pl-name" id="plname"></div>
+  <div class="pl-sub" id="plsub"></div>
+  <div class="pl-ready" id="plready"></div>
+  <div class="pl-mid">
+    <button onclick="plStep(-1)">⏮</button>
+    <div class="pl-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="10" fill="none"/><circle id="plarc" cx="60" cy="60" r="52" stroke="#f59e0b" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><span id="plval"></span></div>
+    <button onclick="plStep(1)">⏭</button>
+  </div>
+  <div class="pl-mid" style="margin-top:0"><button class="pp" id="plpp" onclick="plPause()">⏸</button></div>
+</section>
+
+<!-- MORNING YOGA DONE -->
+<section id="mdone" class="screen">
+  <div class="done-wrap"><div class="big1">🌿</div><h2 data-t="wellDone"></h2><p id="mdonesub" style="color:var(--muted);margin-top:8px"></p>
+  <button class="big" style="margin-top:28px" onclick="go('home')" data-t="finish"></button></div>
+</section>
+
 <!-- simple placeholder screens -->
-<section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="empty">📈<br><span data-t="soonMsg"></span></div></section>
+<section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="stats" id="stats"></div></section>
 <section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
 <section id="settings" class="screen"><div class="top"><h2 data-t="nav5"></h2></div>
   <div class="list"><button class="item" onclick="go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button></div>
@@ -271,6 +355,29 @@ pt2:{en:'Breathing, meditation and relaxation',hi:'प्राणायाम, 
 pt3:{en:'Daily plans and practice tracker',hi:'रोज़ की योजना और अभ्यास का हिसाब',gu:'દૈનિક યોજના અને અભ્યાસની નોંધ',mr:'दैनंदिन योजना आणि सरावाची नोंद',pa:'ਰੋਜ਼ਾਨਾ ਯੋਜਨਾ ਅਤੇ ਅਭਿਆਸ ਦਾ ਹਿਸਾਬ'},
 start:{en:'Get Started',hi:'शुरू करें',gu:'શરૂ કરો',mr:'सुरू करा',pa:'ਸ਼ੁਰੂ ਕਰੋ'},
 guestNote:{en:'No sign-up needed to start.',hi:'शुरू करने के लिए साइन-अप ज़रूरी नहीं।',gu:'શરૂ કરવા સાઇન-અપ જરૂરી નથી.',mr:'सुरू करण्यासाठी साइन-अपची गरज नाही.',pa:'ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਸਾਈਨ-ਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ।'},
+myMorning:{en:'My Morning Yoga',hi:'मेरा सुबह का योग',gu:'મારો સવારનો યોગ',mr:'माझा सकाळचा योग',pa:'ਮੇਰਾ ਸਵੇਰ ਦਾ ਯੋਗ'},
+emptyMorning:{en:'No asanas yet. Choose the ones you want.',hi:'अभी कोई आसन नहीं। अपने आसन चुनें।',gu:'હજી કોઈ આસન નથી. તમારા આસન પસંદ કરો.',mr:'अजून आसने नाहीत. तुमची आसने निवडा.',pa:'ਹਾਲੇ ਕੋਈ ਆਸਣ ਨਹੀਂ। ਆਪਣੇ ਆਸਣ ਚੁਣੋ।'},
+choose:{en:'+ Choose asanas',hi:'+ आसन चुनें',gu:'+ આસન પસંદ કરો',mr:'+ आसने निवडा',pa:'+ ਆਸਣ ਚੁਣੋ'},
+choose2:{en:'Choose asanas',hi:'आसन चुनें',gu:'આસન પસંદ કરો',mr:'आसने निवडा',pa:'ਆਸਣ ਚੁਣੋ'},
+edit:{en:'Edit',hi:'बदलें',gu:'ફેરફાર',mr:'बदला',pa:'ਬਦਲੋ'},
+asanasN:{en:'asanas',hi:'आसन',gu:'આસન',mr:'आसने',pa:'ਆਸਣ'},
+minU:{en:'min',hi:'मिनट',gu:'મિનિટ',mr:'मिनिटे',pa:'ਮਿੰਟ'},
+secU:{en:'sec',hi:'सेकंड',gu:'સેકન્ડ',mr:'सेकंद',pa:'ਸਕਿੰਟ'},
+addMorning:{en:'+ Add to Morning Yoga',hi:'+ सुबह के योग में जोड़ें',gu:'+ સવારના યોગમાં ઉમેરો',mr:'+ सकाळच्या योगात जोडा',pa:'+ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ'},
+inMorning:{en:'✓ In Morning Yoga (tap to remove)',hi:'✓ सुबह के योग में है (हटाने के लिए दबाएँ)',gu:'✓ સવારના યોગમાં છે (કાઢવા દબાવો)',mr:'✓ सकाळच्या योगात आहे (काढण्यासाठी दाबा)',pa:'✓ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਹੈ (ਹਟਾਉਣ ਲਈ ਦਬਾਓ)'},
+added:{en:'Added to Morning Yoga',hi:'सुबह के योग में जोड़ा गया',gu:'સવારના યોગમાં ઉમેરાયું',mr:'सकाळच्या योगात जोडले',pa:'ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ'},
+removed:{en:'Removed from Morning Yoga',hi:'सुबह के योग से हटाया गया',gu:'સવારના યોગમાંથી કાઢ્યું',mr:'सकाळच्या योगातून काढले',pa:'ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚੋਂ ਹਟਾਇਆ'},
+doneBtn:{en:'Done',hi:'हो गया',gu:'થઈ ગયું',mr:'झाले',pa:'ਹੋ ਗਿਆ'},
+total:{en:'Total',hi:'कुल',gu:'કુલ',mr:'एकूण',pa:'ਕੁੱਲ'},
+getReady:{en:'Get ready',hi:'तैयार हो जाइए',gu:'તૈયાર થાઓ',mr:'तयार व्हा',pa:'ਤਿਆਰ ਹੋ ਜਾਓ'},
+switchSide:{en:'Switch side',hi:'दूसरी तरफ़ करें',gu:'બાજુ બદલો',mr:'बाजू बदला',pa:'ਪਾਸਾ ਬਦਲੋ'},
+eachSide:{en:'each side',hi:'हर तरफ़',gu:'દરેક બાજુ',mr:'प्रत्येक बाजू',pa:'ਹਰ ਪਾਸੇ'},
+wellDone:{en:'Well done! Morning Yoga complete.',hi:'शाबाश! सुबह का योग पूरा हुआ।',gu:'શાબાશ! સવારનો યોગ પૂરો થયો.',mr:'छान! सकाळचा योग पूर्ण झाला.',pa:'ਸ਼ਾਬਾਸ਼! ਸਵੇਰ ਦਾ ਯੋਗ ਪੂਰਾ ਹੋਇਆ।'},
+finish:{en:'Finish',hi:'समाप्त',gu:'પૂર્ણ',mr:'पूर्ण',pa:'ਸਮਾਪਤ'},
+sessions:{en:'Sessions completed',hi:'पूरे किए सत्र',gu:'પૂર્ણ થયેલા સત્ર',mr:'पूर्ण झालेली सत्रे',pa:'ਪੂਰੇ ਕੀਤੇ ਸੈਸ਼ਨ'},
+minsTotal:{en:'Total minutes',hi:'कुल मिनट',gu:'કુલ મિનિટ',mr:'एकूण मिनिटे',pa:'ਕੁੱਲ ਮਿੰਟ'},
+lastDone:{en:'Last practice',hi:'पिछला अभ्यास',gu:'છેલ્લો અભ્યાસ',mr:'शेवटचा सराव',pa:'ਪਿਛਲਾ ਅਭਿਆਸ'},
+streak:{en:'Days in a row',hi:'लगातार दिन',gu:'સતત દિવસ',mr:'सलग दिवस',pa:'ਲਗਾਤਾਰ ਦਿਨ'},
 namaste:{en:'Namaste 🙏',hi:'नमस्ते 🙏',gu:'નમસ્તે 🙏',mr:'नमस्कार 🙏',pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ 🙏'},
 todayLbl:{en:"Today's practice",hi:'आज का अभ्यास',gu:'આજનો અભ્યાસ',mr:'आजचा सराव',pa:'ਅੱਜ ਦਾ ਅਭਿਆਸ'},
 morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવારનો યોગ',mr:'सकाळचा योग',pa:'ਸਵੇਰ ਦਾ ਯੋਗ'},
@@ -401,18 +508,19 @@ function applyText(){
   $('langbadge').textContent=LANGS.find(x=>x.id===L).name;
   $('setlang').textContent=LANGS.find(x=>x.id===L).name;
   $('heroimg').src=FULL.a01.img[L];
-  renderTiles();renderChips();renderList();renderFavs();
+  renderTiles();renderChips();renderList();renderFavs();renderToday();renderMorning();renderStats();
   if(cur)openAsana(cur,true);
 }
 
 /* ---------- navigation ---------- */
-const NAVSCREENS=['home','library','progress','favs','settings','detail'];
+const NAVSCREENS=['home','library','progress','favs','settings','detail','morning','picker','mdone'];
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
   if(id!=='detail')tReset();
+  if(id==='progress')renderStats();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -468,7 +576,7 @@ function openAsana(id,stay){
     $('dimg').innerHTML=`<div class="thumbbig"><img src="img/${id}.jpg" alt=""><div class="soon">${T('fullSoon')}</div></div>`;
     $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
   }
-  tTotal=f?f.secs:30;
+  tTotal=f?f.secs:30;renderAddBtn();
   if(!stay){tReset();go('detail')}
 }
 function toggleFav(){
@@ -479,6 +587,109 @@ function toggleFav(){
 function renderFavs(){
   const rows=A.filter(a=>favs.includes(a[0]));
   $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}')"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div>♥</button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
+}
+
+
+/* ---------- morning yoga ---------- */
+let MY=[];try{MY=JSON.parse(localStorage.getItem('yw_morning')||'[]')}catch(e){}
+const saveMY=()=>{try{localStorage.setItem('yw_morning',JSON.stringify(MY))}catch(e){}};
+const asn=id=>A.find(x=>x[0]===id);
+const sided=id=>/each side/.test(asn(id)[6]);
+function defSecs(id){const b=FULL[id]?FULL[id].secs:30;return sided(id)?b*2:b}
+const thumb=id=>`img/${id}.jpg`;
+const fmt=sec=>sec>=60?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:`${sec} ${T('secU')}`;
+const totalSecs=()=>MY.reduce((t,x)=>t+x.secs,0)+Math.max(0,MY.length-1)*10;
+function renderToday(){
+  const c=$('todaycard');
+  if(!MY.length){
+    c.innerHTML=`<div class="ph">🌅</div><div><small data-t="todayLbl">${T('todayLbl')}</small><b>${T('myMorning')}</b><small>${T('emptyMorning')}</small><br><button class="go" onclick="go('morning')">${T('choose')}</button></div>`;
+  }else{
+    const m=Math.max(1,Math.round(totalSecs()/60));
+    c.innerHTML=`<img src="${thumb(MY[0].id)}" alt=""><div><small>${T('todayLbl')}</small><b>${T('myMorning')}</b><small>${MY.length} ${T('asanasN')} · ${m} ${T('minU')}</small><br><button class="go" onclick="plStart()">▶ ${T('startBtn')}</button><button class="go2" onclick="go('morning')">✎ ${T('edit')}</button></div>`;
+  }
+}
+function renderMorning(){
+  if(!MY.length){$('mtotal').innerHTML='';$('mlist').innerHTML=`<div class="empty">🌅<br>${T('emptyMorning')}</div>`;$('mstart').innerHTML='';return}
+  const m=Math.max(1,Math.round(totalSecs()/60));
+  $('mtotal').innerHTML=`<div class="mtotal"><span>${MY.length} ${T('asanasN')}</span><span>${T('total')} ≈ ${m} ${T('minU')}</span></div>`;
+  $('mlist').innerHTML=MY.map((x,i)=>{const a=asn(x.id);return `<div class="mrow"><img src="${thumb(x.id)}" alt="">
+    <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}</div>
+    <div class="stepper"><button onclick="mTime(${i},-5)">−</button><span>${fmt(x.secs)}</span><button onclick="mTime(${i},5)">+</button></div></div>
+    <div class="mv"><button onclick="mMove(${i},-1)">▲</button><button onclick="mMove(${i},1)">▼</button><button class="x" onclick="mDel(${i})">✕</button></div></div>`}).join('');
+  $('mstart').innerHTML=`<button class="big" onclick="plStart()">▶ ${T('startBtn')}</button>`;
+}
+function mTime(i,d){MY[i].secs=Math.min(600,Math.max(10,MY[i].secs+d));saveMY();renderMorning();renderToday()}
+function mMove(i,d){const j=i+d;if(j<0||j>=MY.length)return;[MY[i],MY[j]]=[MY[j],MY[i]];saveMY();renderMorning();renderToday()}
+function mDel(i){MY.splice(i,1);saveMY();renderMorning();renderToday()}
+let picked=[];
+function openPicker(){picked=MY.map(x=>x.id);renderPicker();go('picker')}
+function renderPicker(){
+  $('plist').innerHTML=A.map(a=>`<button class="pick ${picked.includes(a[0])?'on':''}" onclick="togPick('${a[0]}')"><img src="${thumb(a[0])}" alt=""><div><b style="color:var(--indigo)">${a[1]}</b><div style="font-size:13px;color:var(--muted)">${L==='en'?a[2]:locName(a)} · ${dur(a[6])}</div></div><span class="bx">✓</span></button>`).join('');
+  $('pdone').textContent=`${T('doneBtn')} (${picked.length})`;
+}
+function togPick(id){const i=picked.indexOf(id);i<0?picked.push(id):picked.splice(i,1);renderPicker()}
+function pickDone(){
+  MY=MY.filter(x=>picked.includes(x.id));
+  picked.forEach(id=>{if(!MY.find(x=>x.id===id))MY.push({id,secs:defSecs(id)})});
+  saveMY();renderMorning();renderToday();go('morning');
+}
+function renderAddBtn(){if(!cur)return;const b=$('addmbtn');const inn=!!MY.find(x=>x.id===cur);b.textContent=inn?T('inMorning'):T('addMorning');b.classList.toggle('in',inn)}
+function toggleMorning(){
+  const i=MY.findIndex(x=>x.id===cur);
+  if(i<0){MY.push({id:cur,secs:defSecs(cur)});toast(T('added'))}else{MY.splice(i,1);toast(T('removed'))}
+  saveMY();renderAddBtn();renderMorning();renderToday();
+}
+
+/* ---------- player ---------- */
+let P={i:0,left:0,ready:0,paused:false,id:null},actx=null,wake=null;
+function beep(f,ms){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+ms/1000);o.start();o.stop(actx.currentTime+ms/1000)}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function wakeOn(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function wakeOff(){try{wake&&wake.release();wake=null}catch(e){}}
+function plStart(){if(!MY.length){go('morning');return}P={i:0,left:MY[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(plTick,1000)}
+function plShow(){
+  const x=MY[P.i],a=asn(x.id),f=FULL[x.id];
+  $('plimg').innerHTML=`<img src="${f?(f.img[L]||f.img.en):thumb(x.id)}" alt="">`;
+  $('plname').textContent=a[1];$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
+  $('pln').textContent=`${P.i+1} / ${MY.length}`;$('plbar').style.width=(P.i/MY.length*100)+'%';
+  plDraw();
+}
+function plDraw(){
+  const x=MY[P.i];
+  if(P.ready>0){$('plready').textContent=`${T('getReady')}… ${P.ready}`;$('plval').textContent=P.ready;$('plarc').style.strokeDashoffset=0;$('plarc').style.stroke='#60a5fa'}
+  else{$('plready').textContent=P.half?T('switchSide'):'';$('plval').textContent=P.left;$('plarc').style.stroke='#f59e0b';$('plarc').style.strokeDashoffset=326.7*(1-P.left/x.secs)}
+  $('plpp').textContent=P.paused?'▶':'⏸';
+}
+function plTick(){
+  if(P.paused)return;
+  const x=MY[P.i];
+  if(P.ready>0){P.ready--;if(P.ready===0){beep(880,350);vib(200)}plDraw();return}
+  P.left--;
+  if(sided(x.id)&&P.left===Math.floor(x.secs/2)){P.half=true;beep(740,250);vib([120,80,120])}
+  if(P.left<=0){
+    beep(523,500);vib(400);
+    if(P.i>=MY.length-1){plFinish();return}
+    P.i++;P.left=MY[P.i].secs;P.ready=10;P.half=false;plShow();return;
+  }
+  plDraw();
+}
+function plPause(){P.paused=!P.paused;plDraw()}
+function plStep(d){const j=P.i+d;if(j<0)return;if(j>=MY.length){plFinish();return}P.i=j;P.left=MY[j].secs;P.ready=3;P.half=false;plShow()}
+function plExit(){clearInterval(P.id);wakeOff();go('morning')}
+function plFinish(){
+  clearInterval(P.id);wakeOff();beep(784,600);
+  const mins=Math.max(1,Math.round(totalSecs()/60));
+  let S=[];try{S=JSON.parse(localStorage.getItem('yw_sessions')||'[]')}catch(e){}
+  S.push({d:new Date().toISOString().slice(0,10),m:mins});try{localStorage.setItem('yw_sessions',JSON.stringify(S))}catch(e){}
+  $('mdonesub').textContent=`${MY.length} ${T('asanasN')} · ${mins} ${T('minU')}`;
+  renderStats();go('mdone');
+}
+function renderStats(){
+  let S=[];try{S=JSON.parse(localStorage.getItem('yw_sessions')||'[]')}catch(e){}
+  const days=[...new Set(S.map(x=>x.d))].sort();let st=0;const dt=new Date();
+  for(;;){const k=dt.toISOString().slice(0,10);if(days.includes(k)){st++;dt.setDate(dt.getDate()-1)}else{if(st===0&&k===new Date().toISOString().slice(0,10)){dt.setDate(dt.getDate()-1);if(!days.includes(dt.toISOString().slice(0,10)))break;continue}break}}
+  const last=S.length?S[S.length-1].d.split('-').reverse().join('-'):'–';
+  $('stats').innerHTML=`<div class="stat"><b>${S.length}</b><span>${T('sessions')}</span></div><div class="stat"><b>${S.reduce((t,x)=>t+x.m,0)}</b><span>${T('minsTotal')}</span></div><div class="stat"><b>${st}</b><span>${T('streak')}</span></div><div class="stat"><b style="font-size:20px">${last}</b><span>${T('lastDone')}</span></div>`;
 }
 
 /* ---------- timer ---------- */
