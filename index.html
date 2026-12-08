@@ -203,6 +203,10 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .gfor{margin:12px 16px 0;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .gfor span{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
 .gfor button{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:20px;padding:5px 11px;font-size:13px}
+.lvsw{display:flex;margin:12px 16px 0;background:#eef2ff;border-radius:14px;padding:4px;gap:4px}
+.lvsw button{flex:1;border-radius:11px;padding:10px;font-weight:700;font-size:15px;color:var(--indigo)}
+.lvsw button.on{background:var(--indigo);color:#fff}
+.tagx.int{background:#ede9fe;color:#6d28d9}
 </style>
 </head>
 <body>
@@ -290,6 +294,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
     <div style="flex:1;min-width:0"><h2 id="dname"></h2><div id="dsub" style="opacity:.85;font-size:14px"></div></div>
     <button class="pill" id="favbtn" onclick="toggleFav()">♡</button>
   </div></div>
+  <div id="lvsw"></div>
   <div class="dimg" id="dimg"></div>
   <div class="gfor" id="gfor"></div>
   <button class="addm" id="addmbtn" onclick="toggleMorning()"></button>
@@ -616,6 +621,17 @@ const FULL={
   safety:{en:'Practise on an empty stomach or 2–3 hours after a heavy meal. Always breathe slowly and gently; do not force the breath. Avoid with a severe cold or blocked nose. If you feel dizzy, uncomfortable or breathless, stop and rest. With a breathing problem, ask your doctor first.',hi:'खाली पेट या भारी भोजन के 2–3 घंटे बाद करें। हमेशा धीमी और हल्की सांस लें; ज़ोर न लगाएँ। तेज़ सर्दी या बंद नाक में न करें। चक्कर, असुविधा या सांस फूलने पर रुककर आराम करें। सांस की कोई समस्या हो तो पहले डॉक्टर से पूछें।',gu:'ખાલી પેટે અથવા ભારે ભોજનના 2–3 કલાક પછી કરો. હંમેશા ધીમા અને હળવા શ્વાસ લો; જોર ન કરો. વધારે શરદી કે બંધ નાકમાં ન કરો. ચક્કર, અસુવિધા કે શ્વાસ ચડે તો અટકીને આરામ કરો. શ્વાસની કોઈ તકલીફ હોય તો પહેલાં ડૉક્ટરને પૂછો.',mr:'रिकाम्या पोटी किंवा जड जेवणानंतर 2–3 तासांनी करा. नेहमी हळू आणि हलका श्वास घ्या; जोर लावू नका. तीव्र सर्दी किंवा नाक बंद असल्यास करू नका. चक्कर, अस्वस्थता किंवा धाप लागल्यास थांबून विश्रांती घ्या. श्वसनाचा त्रास असल्यास आधी डॉक्टरांना विचारा.',pa:'ਖਾਲੀ ਪੇਟ ਜਾਂ ਭਾਰੀ ਭੋਜਨ ਤੋਂ 2–3 ਘੰਟੇ ਬਾਅਦ ਕਰੋ। ਹਮੇਸ਼ਾ ਹੌਲੀ ਅਤੇ ਹਲਕਾ ਸਾਹ ਲਓ; ਜ਼ੋਰ ਨਾ ਲਗਾਓ। ਤੇਜ਼ ਜ਼ੁਕਾਮ ਜਾਂ ਬੰਦ ਨੱਕ ਵਿੱਚ ਨਾ ਕਰੋ। ਚੱਕਰ, ਬੇਆਰਾਮੀ ਜਾਂ ਸਾਹ ਫੁੱਲਣ ਤੇ ਰੁਕ ਕੇ ਆਰਾਮ ਕਰੋ। ਸਾਹ ਦੀ ਕੋਈ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਨੂੰ ਪੁੱਛੋ।'}}
 };
 
+
+/* ---------- intermediate level ---------- */
+const INTER={
+ a01:{img:{en:'img/tadasana_int_en.jpg',hi:'img/tadasana_int_hi.jpg',gu:'img/tadasana_int_gu.jpg',mr:'img/tadasana_int_mr.jpg',pa:'img/tadasana_int_pa.jpg'},secs:25,dur:'20 – 30 sec (2 – 3 times)',
+  intro:{en:'Intermediate Tadasana: arms stretched overhead with palms joined, and the heels lifted to balance on the toes. It builds balance, strength and body awareness.',hi:'मध्यम स्तर ताड़ासन: हथेलियाँ जोड़कर बाँहें सिर के ऊपर खींचें और एड़ियाँ उठाकर पंजों पर संतुलन बनाएँ। यह संतुलन, ताकत और शरीर की जागरूकता बढ़ाता है।',gu:'મધ્યમ સ્તર તાડાસન: હથેળીઓ જોડીને હાથ માથા ઉપર ખેંચો અને એડીઓ ઉઠાવીને પંજા પર સંતુલન રાખો. તે સંતુલન, તાકાત અને શરીરની જાગૃતિ વધારે છે.',mr:'मध्यम स्तर ताडासन: तळवे जोडून हात डोक्यावर ताणा आणि टाचा उचलून चवड्यांवर तोल सांभाळा. हे संतुलन, ताकद आणि शरीराची जाणीव वाढवते.',pa:"ਦਰਮਿਆਨਾ ਪੱਧਰ ਤਾੜਾਸਨ: ਹਥੇਲੀਆਂ ਜੋੜ ਕੇ ਬਾਹਾਂ ਸਿਰ ਦੇ ਉੱਪਰ ਖਿੱਚੋ ਅਤੇ ਅੱਡੀਆਂ ਚੁੱਕ ਕੇ ਪੰਜਿਆਂ 'ਤੇ ਸੰਤੁਲਨ ਬਣਾਓ। ਇਹ ਸੰਤੁਲਨ, ਤਾਕਤ ਅਤੇ ਸਰੀਰ ਦੀ ਜਾਗਰੂਕਤਾ ਵਧਾਉਂਦਾ ਹੈ।"},
+  breath:{en:'Inhale as you raise the arms and lift the heels; breathe deeply while holding; exhale as you slowly come down.',hi:'बाँहें उठाते और एड़ियाँ उठाते समय सांस लें; रुकते समय गहरी सांस लें; धीरे-धीरे नीचे आते समय सांस छोड़ें।',gu:'હાથ અને એડીઓ ઉઠાવતી વખતે શ્વાસ લો; રોકાઓ ત્યારે ઊંડા શ્વાસ લો; ધીમે ધીમે નીચે આવતી વખતે શ્વાસ છોડો.',mr:'हात आणि टाचा उचलताना श्वास घ्या; थांबल्यावर खोल श्वास घ्या; हळूहळू खाली येताना श्वास सोडा.',pa:'ਬਾਹਾਂ ਅਤੇ ਅੱਡੀਆਂ ਚੁੱਕਦੇ ਸਮੇਂ ਸਾਹ ਲਓ; ਰੁਕਣ ਵੇਲੇ ਡੂੰਘੇ ਸਾਹ ਲਓ; ਹੌਲੀ-ਹੌਲੀ ਹੇਠਾਂ ਆਉਂਦੇ ਸਮੇਂ ਸਾਹ ਛੱਡੋ।'},
+  safety:{en:'Practise near a wall if your balance is uncertain. Avoid lifting the heels with ankle, knee or back pain. Do not over-stretch or strain the shoulders. Stop if you feel dizzy or uncomfortable.',hi:'संतुलन में कठिनाई हो तो दीवार के पास करें। टखने, घुटने या कमर में दर्द हो तो एड़ियाँ न उठाएँ। कंधों को ज़्यादा न खींचें। चक्कर या असुविधा हो तो रुक जाएँ।',gu:'સંતુલનમાં તકલીફ હોય તો દીવાલ પાસે કરો. ઘૂંટી, ઘૂંટણ કે કમરમાં દુખાવો હોય તો એડીઓ ન ઉઠાવો. ખભાને વધારે ન ખેંચો. ચક્કર કે અસુવિધા થાય તો અટકી જાઓ.',mr:'तोल सांभाळता येत नसल्यास भिंतीजवळ करा. घोटा, गुडघा किंवा कंबरदुखी असल्यास टाचा उचलू नका. खांद्यांवर जास्त ताण देऊ नका. चक्कर किंवा अस्वस्थता वाटल्यास थांबा.',pa:'ਸੰਤੁਲਨ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੋਵੇ ਤਾਂ ਕੰਧ ਕੋਲ ਕਰੋ। ਗਿੱਟੇ, ਗੋਡੇ ਜਾਂ ਕਮਰ ਵਿੱਚ ਦਰਦ ਹੋਵੇ ਤਾਂ ਅੱਡੀਆਂ ਨਾ ਚੁੱਕੋ। ਮੋਢਿਆਂ ਨੂੰ ਜ਼ਿਆਦਾ ਨਾ ਖਿੱਚੋ। ਚੱਕਰ ਜਾਂ ਬੇਆਰਾਮੀ ਹੋਵੇ ਤਾਂ ਰੁਕ ਜਾਓ।'}}
+};
+let lvl='b';
+const cont=(id,lv)=>(lv==='i'&&INTER[id])?INTER[id]:FULL[id];
+
 /* ---------- state ---------- */
 let L='en', chip='all', cur=null, favs=[];
 try{L=localStorage.getItem('yw_lang')||'en';favs=JSON.parse(localStorage.getItem('yw_favs')||'[]')}catch(e){}
@@ -672,20 +688,23 @@ function renderChips(){
 }
 function renderList(){
   const q=$('q').value.trim().toLowerCase();
-  let rows=(chip==='all'||chip==='beg')?A:[];
+  const intMode=chip==='int';
+  let rows=(chip==='all'||chip==='beg')?A:intMode?A.filter(a=>INTER[a[0]]):[];
   if(q)rows=rows.filter(a=>a.slice(1,6).join(' ').toLowerCase().includes(q));
   $('countpill').textContent=rows.length;
-  if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'?T('notFound'):T('soonMsg')}</div>`;return}
-  $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}')">
+  if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'||(intMode&&q)?T('notFound'):T('soonMsg')}</div>`;return}
+  $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}',false,'${intMode?'i':'b'}')">
     <img src="img/${a[0]}.jpg" alt="" loading="lazy">
     <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
-    <div class="meta"><span class="tagx">⏱ ${dur(a[6])}</span><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${FULL[a[0]]?'<span class="tagx">🖼️</span>':''}</div></div>
+    <div class="meta"><span class="tagx">⏱ ${dur(intMode?INTER[a[0]].dur:a[6])}</span>${intMode?`<span class="tagx int">${T('int')}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>`}${!intMode&&INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}</div></div>
     <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
 }
 
 /* ---------- detail ---------- */
-function openAsana(id,stay){
-  cur=id;const a=A.find(x=>x[0]===id),f=FULL[id];
+function openAsana(id,stay,lv){
+  if(lv)lvl=lv;else if(!stay)lvl='b';if(!INTER[id])lvl='b';
+  cur=id;const a=A.find(x=>x[0]===id),f=cont(id,lvl);
+  $('lvsw').innerHTML=INTER[id]?`<div class="lvsw"><button class="${lvl==='b'?'on':''}" onclick="openAsana(cur,true,'b')">${T('beg')}</button><button class="${lvl==='i'?'on':''}" onclick="openAsana(cur,true,'i')">${T('int')}</button></div>`:'';
   $('dname').textContent=a[1];
   $('dsub').textContent=(L==='en'?a[2]:locName(a)+' · '+a[2]);
   $('favbtn').textContent=favs.includes(id)?'♥':'♡';
@@ -701,6 +720,7 @@ function openAsana(id,stay){
     $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
   }
   tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();
+  if(stay)tReset();
   if(!stay){tReset();go('detail')}
 }
 function toggleFav(){
@@ -719,7 +739,7 @@ let MY=[];try{MY=JSON.parse(localStorage.getItem('yw_morning')||'[]')}catch(e){}
 const saveMY=()=>{try{localStorage.setItem('yw_morning',JSON.stringify(MY))}catch(e){}};
 const asn=id=>A.find(x=>x[0]===id);
 const sided=id=>/each side/.test(asn(id)[6]);
-function defSecs(id){const b=FULL[id]?FULL[id].secs:30;return sided(id)?b*2:b}
+function defSecs(id,lv){const c=cont(id,lv);const b=c?c.secs:30;return sided(id)?b*2:b}
 const thumb=id=>`img/${id}.jpg`;
 const fmt=sec=>sec>=60?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:`${sec} ${T('secU')}`;
 const totalSecs=()=>MY.reduce((t,x)=>t+x.secs,0)+Math.max(0,MY.length-1)*10;
@@ -737,7 +757,7 @@ function renderMorning(){
   const m=Math.max(1,Math.round(totalSecs()/60));
   $('mtotal').innerHTML=`<div class="mtotal"><span>${MY.length} ${T('asanasN')}</span><span>${T('total')} ≈ ${m} ${T('minU')}</span></div>`;
   $('mlist').innerHTML=MY.map((x,i)=>{const a=asn(x.id);return `<div class="mrow"><img src="${thumb(x.id)}" alt="">
-    <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}</div>
+    <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}${x.lv==='i'?` <span class="tagx int">${T('int')}</span>`:''}</div>
     <div class="stepper"><button onclick="mTime(${i},-5)">−</button><span>${fmt(x.secs)}</span><button onclick="mTime(${i},5)">+</button></div></div>
     <div class="mv"><button onclick="mMove(${i},-1)">▲</button><button onclick="mMove(${i},1)">▼</button><button class="x" onclick="mDel(${i})">✕</button></div></div>`}).join('');
   $('mstart').innerHTML=`<button class="big" onclick="plStart()">▶ ${T('startBtn')}</button>`;
@@ -746,21 +766,22 @@ function mTime(i,d){MY[i].secs=Math.min(600,Math.max(10,MY[i].secs+d));saveMY();
 function mMove(i,d){const j=i+d;if(j<0||j>=MY.length)return;[MY[i],MY[j]]=[MY[j],MY[i]];saveMY();renderMorning();renderToday()}
 function mDel(i){MY.splice(i,1);saveMY();renderMorning();renderToday()}
 let picked=[];
-function openPicker(){picked=MY.map(x=>x.id);renderPicker();go('picker')}
+function openPicker(){picked=MY.filter(x=>x.lv!=='i').map(x=>x.id);renderPicker();go('picker')}
 function renderPicker(){
   $('plist').innerHTML=A.map(a=>`<button class="pick ${picked.includes(a[0])?'on':''}" onclick="togPick('${a[0]}')"><img src="${thumb(a[0])}" alt=""><div><b style="color:var(--indigo)">${a[1]}</b><div style="font-size:13px;color:var(--muted)">${L==='en'?a[2]:locName(a)} · ${dur(a[6])}</div></div><span class="bx">✓</span></button>`).join('');
   $('pdone').textContent=`${T('doneBtn')} (${picked.length})`;
 }
 function togPick(id){const i=picked.indexOf(id);i<0?picked.push(id):picked.splice(i,1);renderPicker()}
 function pickDone(){
-  MY=MY.filter(x=>picked.includes(x.id));
-  picked.forEach(id=>{if(!MY.find(x=>x.id===id))MY.push({id,secs:defSecs(id)})});
+  MY=MY.filter(x=>x.lv==='i'||picked.includes(x.id));
+  picked.forEach(id=>{if(!MY.find(x=>x.id===id&&x.lv!=='i'))MY.push({id,secs:defSecs(id),lv:'b'})});
   saveMY();renderMorning();renderToday();go('morning');
 }
-function renderAddBtn(){if(!cur)return;const b=$('addmbtn');const inn=!!MY.find(x=>x.id===cur);b.textContent=inn?T('inMorning'):T('addMorning');b.classList.toggle('in',inn)}
+const myL=x=>x.lv==='i'?'i':'b';
+function renderAddBtn(){if(!cur)return;const b=$('addmbtn');const inn=!!MY.find(x=>x.id===cur&&myL(x)===lvl);b.textContent=inn?T('inMorning'):T('addMorning');b.classList.toggle('in',inn)}
 function toggleMorning(){
-  const i=MY.findIndex(x=>x.id===cur);
-  if(i<0){MY.push({id:cur,secs:defSecs(cur)});toast(T('added'))}else{MY.splice(i,1);toast(T('removed'))}
+  const i=MY.findIndex(x=>x.id===cur&&myL(x)===lvl);
+  if(i<0){MY.push({id:cur,secs:defSecs(cur,lvl),lv:lvl});toast(T('added'))}else{MY.splice(i,1);toast(T('removed'))}
   saveMY();renderAddBtn();renderMorning();renderToday();
 }
 
@@ -772,9 +793,9 @@ async function wakeOn(){try{wake=await navigator.wakeLock.request('screen')}catc
 function wakeOff(){try{wake&&wake.release();wake=null}catch(e){}}
 function plStart(){if(!MY.length){go('morning');return}P={i:0,left:MY[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(plTick,1000)}
 function plShow(){
-  const x=MY[P.i],a=asn(x.id),f=FULL[x.id];
+  const x=MY[P.i],a=asn(x.id),f=cont(x.id,myL(x));
   $('plimg').innerHTML=`<img src="${f?(f.img[L]||f.img.en):thumb(x.id)}" alt="">`;
-  $('plname').textContent=a[1];$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
+  $('plname').textContent=a[1]+(myL(x)==='i'?' · '+T('int'):'');$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
   $('pln').textContent=`${P.i+1} / ${MY.length}`;$('plbar').style.width=(P.i/MY.length*100)+'%';
   plDraw();
 }
@@ -889,7 +910,7 @@ function openProb(n,stay){
 }
 function addAllProb(n){
   const ids=[...new Set(parseAs(PROBS.find(x=>x[0]===n)[3]).map(a=>a.id).filter(Boolean))];let c=0;
-  ids.forEach(id=>{if(!MY.find(x=>x.id===id)){MY.push({id,secs:defSecs(id)});c++}});
+  ids.forEach(id=>{if(!MY.find(x=>x.id===id&&x.lv!=='i')){MY.push({id,secs:defSecs(id),lv:'b'});c++}});
   saveMY();renderToday();renderMorning();toast(`${c} ${T('addedN')}`);
 }
 function renderGoodFor(){
