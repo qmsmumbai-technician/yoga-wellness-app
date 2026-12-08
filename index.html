@@ -211,6 +211,11 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .lsn button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #141c55}
 .lsn button.on{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 0 #7f1d1d}
 .lsn button:active{transform:translateY(2px);box-shadow:0 2px 0 #141c55}
+.mvcard{display:flex;gap:10px;margin:12px 16px 0}
+.mvcard div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.mvcard small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.mvcard b{font-size:14.5px;color:var(--indigo);line-height:1.3;display:block;margin-top:2px}
+.mvcard div.ba b{color:#047857}
 </style>
 </head>
 <body>
@@ -298,6 +303,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
     <div style="flex:1;min-width:0"><h2 id="dname"></h2><div id="dsub" style="opacity:.85;font-size:14px"></div></div>
     <button class="pill" id="favbtn" onclick="toggleFav()">♡</button>
   </div></div>
+  <div id="mvcard"></div>
   <div id="lvsw"></div>
   <div id="lsn"></div>
   <div class="dimg" id="dimg"></div>
@@ -463,6 +469,8 @@ chestWarn:{en:'If you have chest pain or tightness, see a doctor immediately.',h
 listen:{en:'Listen',hi:'सुनें',gu:'સાંભળો',mr:'ऐका',pa:'ਸੁਣੋ'},
 stopL:{en:'Stop',hi:'रोकें',gu:'બંધ કરો',mr:'थांबवा',pa:'ਰੋਕੋ'},
 noVoice:{en:'Voice not found. Install it in phone Settings › Text-to-speech.',hi:'इस भाषा की आवाज़ नहीं मिली। फ़ोन की सेटिंग › टेक्स्ट-टू-स्पीच में डाउनलोड करें।',gu:'આ ભાષાનો અવાજ મળ્યો નથી. ફોન સેટિંગ › ટેક્સ્ટ-ટુ-સ્પીચમાં ડાઉનલોડ કરો.',mr:'या भाषेचा आवाज सापडला नाही. फोन सेटिंग › टेक्स्ट-टू-स्पीचमध्ये डाउनलोड करा.',pa:'ਇਸ ਭਾਸ਼ਾ ਦੀ ਆਵਾਜ਼ ਨਹੀਂ ਮਿਲੀ। ਫ਼ੋਨ ਸੈਟਿੰਗ › ਟੈਕਸਟ-ਟੂ-ਸਪੀਚ ਵਿੱਚ ਡਾਊਨਲੋਡ ਕਰੋ।'},
+mvLbl:{en:'Main movement',hi:'मुख्य गति',gu:'મુખ્ય ગતિ',mr:'मुख्य हालचाल',pa:'ਮੁੱਖ ਹਰਕਤ'},
+baLbl:{en:'Main body areas',hi:'मुख्य शरीर भाग',gu:'મુખ્ય શરીરના ભાગ',mr:'मुख्य शरीर भाग',pa:'ਮੁੱਖ ਸਰੀਰਕ ਹਿੱਸੇ'},
 namaste:{en:'Namaste 🙏',hi:'नमस्ते 🙏',gu:'નમસ્તે 🙏',mr:'नमस्कार 🙏',pa:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ 🙏'},
 todayLbl:{en:"Today's practice",hi:'आज का अभ्यास',gu:'આજનો અભ્યાસ',mr:'आजचा सराव',pa:'ਅੱਜ ਦਾ ਅਭਿਆਸ'},
 morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવારનો યોગ',mr:'सकाळचा योग',pa:'ਸਵੇਰ ਦਾ ਯੋਗ'},
@@ -728,7 +736,7 @@ function openAsana(id,stay,lv){
     $('dimg').innerHTML=`<div class="thumbbig"><img src="img/${id}.jpg" alt=""><div class="soon">${T('fullSoon')}</div></div>`;
     $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
   }
-  tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();stopListen();renderListen();
+  tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();renderMv();stopListen();renderListen();
   if(stay)tReset();
   if(!stay){tReset();go('detail')}
 }
@@ -985,6 +993,47 @@ function toggleListen(){
     speechSynthesis.speak(u)});
 }
 try{speechSynthesis.onvoiceschanged=()=>{}; speechSynthesis.getVoices()}catch(e){}
+
+
+/* ---------- main movement & body areas (from Ajay's reference file; * = added for app-only asanas) ---------- */
+const MVW={
+ stand:{en:'Standing posture',hi:'खड़े होने की मुद्रा',gu:'ઊભા રહેવાની મુદ્રા',mr:'उभी स्थिती',pa:'ਖੜ੍ਹੇ ਹੋਣ ਦੀ ਮੁਦਰਾ'},
+ bal:{en:'Balancing',hi:'संतुलन',gu:'સંતુલન',mr:'संतुलन',pa:'ਸੰਤੁਲਨ'},
+ side:{en:'Side stretch',hi:'बगल का खिंचाव',gu:'બાજુનું ખેંચાણ',mr:'बाजूचा ताण',pa:'ਪਾਸੇ ਦੀ ਖਿੱਚ'},
+ squat:{en:'Squat / strength',hi:'स्क्वाट / ताकत',gu:'સ્ક્વોટ / તાકાત',mr:'स्क्वॅट / ताकद',pa:'ਸਕੁਐਟ / ਤਾਕਤ'},
+ back:{en:'Backbend',hi:'पीछे झुकना',gu:'પાછળ વળવું',mr:'मागे वाकणे',pa:'ਪਿੱਛੇ ਝੁਕਣਾ'},
+ inv:{en:'Inversion / forward-facing stretch',hi:'उलटी मुद्रा / आगे की ओर खिंचाव',gu:'ઊંધી મુદ્રા / આગળ તરફ ખેંચાણ',mr:'उलटी स्थिती / पुढच्या दिशेने ताण',pa:'ਉਲਟੀ ਮੁਦਰਾ / ਅੱਗੇ ਵੱਲ ਖਿੱਚ'},
+ fold:{en:'Forward fold / resting',hi:'आगे झुकना / विश्राम',gu:'આગળ નમવું / આરામ',mr:'पुढे वाकणे / विश्रांती',pa:'ਅੱਗੇ ਝੁਕਣਾ / ਆਰਾਮ'},
+ seat:{en:'Seated posture',hi:'बैठने की मुद्रा',gu:'બેસવાની મુદ્રા',mr:'बैठी स्थिती',pa:'ਬੈਠਣ ਦੀ ਮੁਦਰਾ'},
+ hip:{en:'Hip-opening',hi:'कूल्हे खोलना',gu:'થાપા ખોલવા',mr:'नितंब मोकळे करणे',pa:'ਕੁੱਲ੍ਹੇ ਖੋਲ੍ਹਣਾ'},
+ supine:{en:'Supine / knee-to-chest',hi:'पीठ के बल / घुटने छाती तक',gu:'પીઠ પર / ઘૂંટણ છાતી સુધી',mr:'पाठीवर / गुडघे छातीकडे',pa:'ਪਿੱਠ ਦੇ ਬਲ / ਗੋਡੇ ਛਾਤੀ ਤੱਕ'},
+ flexext:{en:'Spinal flexion and extension',hi:'रीढ़ को गोल करना और फैलाना',gu:'કરોડરજ્જુ ગોળ કરવી અને ફેલાવવી',mr:'मणका गोल करणे आणि ताणणे',pa:'ਰੀੜ੍ਹ ਨੂੰ ਗੋਲ ਕਰਨਾ ਅਤੇ ਫੈਲਾਉਣਾ'},
+ relax:{en:'Relaxation',hi:'विश्राम',gu:'આરામ',mr:'विश्रांती',pa:'ਆਰਾਮ'},
+ twist:{en:'Seated twist',hi:'बैठकर मरोड़',gu:'બેસીને મરોડ',mr:'बसून पीळ',pa:'ਬੈਠ ਕੇ ਮਰੋੜ'},
+ sfwd:{en:'Seated forward bend',hi:'बैठकर आगे झुकना',gu:'બેસીને આગળ નમવું',mr:'बसून पुढे वाकणे',pa:'ਬੈਠ ਕੇ ਅੱਗੇ ਝੁਕਣਾ'},
+ medit:{en:'Seated meditation posture',hi:'ध्यान की बैठी मुद्रा',gu:'ધ્યાનની બેઠી મુદ્રા',mr:'ध्यानाची बैठी स्थिती',pa:'ਧਿਆਨ ਦੀ ਬੈਠੀ ਮੁਦਰਾ'},
+ lunge:{en:'Low lunge / hip stretch',hi:'लो लंज / कूल्हे का खिंचाव',gu:'લો લંજ / થાપાનું ખેંચાણ',mr:'लो लंज / नितंबांचा ताण',pa:'ਲੋ ਲੰਜ / ਕੁੱਲ੍ਹੇ ਦੀ ਖਿੱਚ'},
+ armst:{en:'Seated arm stretch',hi:'बैठकर बाँहों का खिंचाव',gu:'બેસીને હાથનું ખેંચાણ',mr:'बसून हातांचा ताण',pa:'ਬੈਠ ਕੇ ਬਾਹਾਂ ਦੀ ਖਿੱਚ'},
+ breath:{en:'Breathing practice',hi:'श्वास अभ्यास',gu:'શ્વાસ અભ્યાસ',mr:'श्वसन सराव',pa:'ਸਾਹ ਦਾ ਅਭਿਆਸ'}};
+const BPW={
+ legs:{en:'Legs',hi:'पैर',gu:'પગ',mr:'पाय',pa:'ਲੱਤਾਂ'},spine:{en:'Spine',hi:'रीढ़',gu:'કરોડરજ્જુ',mr:'मणका',pa:'ਰੀੜ੍ਹ'},
+ shoulders:{en:'Shoulders',hi:'कंधे',gu:'ખભા',mr:'खांदे',pa:'ਮੋਢੇ'},ankles:{en:'Ankles',hi:'टखने',gu:'ઘૂંટી',mr:'घोटे',pa:'ਗਿੱਟੇ'},
+ core:{en:'Core',hi:'कोर',gu:'કોર',mr:'कोर',pa:'ਕੋਰ'},hips:{en:'Hips',hi:'कूल्हे',gu:'થાપા',mr:'नितंब',pa:'ਕੁੱਲ੍ਹੇ'},
+ thighs:{en:'Thighs',hi:'जाँघें',gu:'જાંઘ',mr:'मांड्या',pa:'ਪੱਟ'},knees:{en:'Knees',hi:'घुटने',gu:'ઘૂંટણ',mr:'गुडघे',pa:'ਗੋਡੇ'},
+ back:{en:'Back',hi:'पीठ',gu:'પીઠ',mr:'पाठ',pa:'ਪਿੱਠ'},arms:{en:'Arms',hi:'बाँहें',gu:'હાથ',mr:'हात',pa:'ਬਾਹਾਂ'},
+ hams:{en:'Hamstrings',hi:'हैमस्ट्रिंग',gu:'હેમસ્ટ્રિંગ',mr:'हॅमस्ट्रिंग',pa:'ਹੈਮਸਟਰਿੰਗ'},inner:{en:'Inner thighs',hi:'जाँघों का अंदरूनी भाग',gu:'જાંઘનો અંદરનો ભાગ',mr:'मांडीचा आतील भाग',pa:'ਪੱਟਾਂ ਦਾ ਅੰਦਰਲਾ ਹਿੱਸਾ'},
+ glutes:{en:'Glutes',hi:'नितंब',gu:'નિતંબ',mr:'नितंब स्नायू',pa:'ਨਿਤੰਬ'},abdomen:{en:'Abdomen',hi:'पेट',gu:'પેટ',mr:'पोट',pa:'ਪੇਟ'},
+ lback:{en:'Lower back',hi:'कमर',gu:'કમર',mr:'कंबर',pa:'ਕਮਰ'},whole:{en:'Whole body',hi:'पूरा शरीर',gu:'આખું શરીર',mr:'संपूर्ण शरीर',pa:'ਪੂਰਾ ਸਰੀਰ'},
+ groin:{en:'Groin',hi:'ग्रोइन',gu:'જંઘામૂળ',mr:'जांघ',pa:'ਗਰੋਇਨ'},lungs:{en:'Lungs',hi:'फेफड़े',gu:'ફેફસાં',mr:'फुफ्फुसे',pa:'ਫੇਫੜੇ'},
+ mind:{en:'Mind and nervous system',hi:'मन और तंत्रिका तंत्र',gu:'મન અને ચેતાતંત્ર',mr:'मन आणि मज्जासंस्था',pa:'ਮਨ ਅਤੇ ਨਾੜੀ ਪ੍ਰਣਾਲੀ'}};
+const MVB={a01:['stand','legs spine shoulders'],a02:['bal','legs ankles core'],a03:['side','hips legs spine'],a04:['back','spine back shoulders'],
+ a05:['inv','shoulders arms hams'],a06:['back','back hips glutes'],a07:['sfwd','spine hams lback'],a08:['medit','hips knees spine'],
+ a09:['squat','thighs knees core'],a10:['relax','whole'],a11:['seat','hips spine'],a12:['seat','ankles knees hips'],
+ a13:['fold','back hips shoulders'],a14:['flexext','spine shoulders'],a15:['supine','hips abdomen lback'],a16:['twist','spine hips shoulders'],
+ a17:['hip','hips inner'],a18:['lunge','hips thighs groin'],a19:['armst','shoulders arms spine'],a20:['breath','lungs mind']};
+const tw=o=>o[L]||o.en;
+function renderMv(){const m=MVB[cur];if(!m){$('mvcard').innerHTML='';return}
+  $('mvcard').innerHTML=`<div class="mvcard"><div><small>🧭 ${T('mvLbl')}</small><b>${tw(MVW[m[0]])}</b></div><div class="ba"><small>💪 ${T('baLbl')}</small><b>${m[1].split(' ').map(k=>tw(BPW[k])).join(', ')}</b></div></div>`}
 
 /* ---------- understand app ---------- */
 const HELP=[
