@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e2a78">
 <title>Yoga &amp; Wellness</title>
-<meta name="description" content="Learn Yoga. Breathe Better. Meditate. Stay Healthy. Yoga asanas with pictures in English, Hindi, Gujarati, Marathi and Punjabi.">
+<meta name="description" content="Learn Yoga. Breathe Better. Meditate. Stay Healthy. Yoga asanas with pictures in English, Hindi, Gujarati and Marathi.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -247,7 +247,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
     <div class="langhead">
       <svg class="logo" viewBox="0 0 120 120"><use href="#none"/></svg>
       <h2>Choose your language</h2>
-      <p>भाषा चुनें · ભાષા પસંદ કરો · भाषा निवडा · ਭਾਸ਼ਾ ਚੁਣੋ</p>
+      <p>भाषा चुनें · ભાષા પસંદ કરો · भाषा निवडा</p>
     </div>
     <div id="langlist"></div>
     <button class="big" id="langgo" data-t="continue"></button>
@@ -419,8 +419,7 @@ const LANGS=[
  {id:'en',name:'English',sub:'English'},
  {id:'hi',name:'हिन्दी',sub:'Hindi'},
  {id:'gu',name:'ગુજરાતી',sub:'Gujarati'},
- {id:'mr',name:'मराठी',sub:'Marathi'},
- {id:'pa',name:'ਪੰਜਾਬੀ',sub:'Punjabi'}];
+ {id:'mr',name:'मराठी',sub:'Marathi'}];
 
 const UI={
 app:{en:'Yoga & Wellness',hi:'योग और वेलनेस',gu:'યોગ અને વેલનેસ',mr:'योग आणि वेलनेस',pa:'ਯੋਗ ਅਤੇ ਵੈਲਨੈੱਸ'},
@@ -655,7 +654,7 @@ const cont=(id,lv)=>(lv==='a'&&ADV[id])?ADV[id]:(lv==='i'&&INTER[id])?INTER[id]:
 
 /* ---------- state ---------- */
 let L='en', chip='all', cur=null, favs=[];
-try{L=localStorage.getItem('yw_lang')||'en';favs=JSON.parse(localStorage.getItem('yw_favs')||'[]')}catch(e){}
+try{L=localStorage.getItem('yw_lang')||'en';if(!['en','hi','gu','mr'].includes(L)){L='en';localStorage.setItem('yw_lang','en')}favs=JSON.parse(localStorage.getItem('yw_favs')||'[]')}catch(e){}
 const T=k=>(UI[k]&&(UI[k][L]||UI[k].en))||k;
 const locName=a=>L==='hi'||L==='mr'?a[3]:L==='gu'?a[4]:L==='pa'?a[5]:a[2];
 const $=id=>document.getElementById(id);
