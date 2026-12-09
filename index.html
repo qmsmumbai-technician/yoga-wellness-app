@@ -204,9 +204,10 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .gfor span{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
 .gfor button{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:20px;padding:5px 11px;font-size:13px}
 .lvsw{display:flex;margin:12px 16px 0;background:#eef2ff;border-radius:14px;padding:4px;gap:4px}
-.lvsw button{flex:1;border-radius:11px;padding:10px;font-weight:700;font-size:15px;color:var(--indigo)}
+.lvsw button{flex:1;border-radius:11px;padding:10px 4px;font-weight:700;font-size:14px;color:var(--indigo)}
 .lvsw button.on{background:var(--indigo);color:#fff}
 .tagx.int{background:#ede9fe;color:#6d28d9}
+.tagx.adv{background:#fee2e2;color:#b91c1c}
 .lsn{display:flex;gap:10px;margin:12px 16px 0}
 .lsn button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #141c55}
 .lsn button.on{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 0 #7f1d1d}
@@ -498,7 +499,7 @@ search:{en:'Search asana…',hi:'आसन खोजें…',gu:'આસન શ
 all:{en:'All',hi:'सभी',gu:'બધા',mr:'सर्व',pa:'ਸਾਰੇ'},
 beg:{en:'Beginner',hi:'शुरुआती',gu:'શરૂઆત',mr:'नवशिके',pa:'ਸ਼ੁਰੂਆਤੀ'},
 int:{en:'Intermediate',hi:'मध्यम',gu:'મધ્યમ',mr:'मध्यम',pa:'ਦਰਮਿਆਨਾ'},
-adv:{en:'Advanced',hi:'उन्नत',gu:'અદ્યતન',mr:'प्रगत',pa:'ਉੱਨਤ'},
+adv:{en:'Advanced',hi:'उन्नत',gu:'ઉન્નત',mr:'प्रगत',pa:'ਉੱਚ'},
 rel:{en:'Relaxation',hi:'विश्राम',gu:'આરામ',mr:'विश्रांती',pa:'ਆਰਾਮ'},
 easy:{en:'Easy',hi:'आसान',gu:'સરળ',mr:'सोपे',pa:'ਆਸਾਨ'},
 moderate:{en:'Moderate',hi:'मध्यम',gu:'મધ્યમ',mr:'मध्यम',pa:'ਦਰਮਿਆਨਾ'},
@@ -645,8 +646,12 @@ const INTER={
   breath:{en:'Inhale as you raise the arms and lift the heels; breathe deeply while holding; exhale as you slowly come down.',hi:'बाँहें उठाते और एड़ियाँ उठाते समय सांस लें; रुकते समय गहरी सांस लें; धीरे-धीरे नीचे आते समय सांस छोड़ें।',gu:'હાથ અને એડીઓ ઉઠાવતી વખતે શ્વાસ લો; રોકાઓ ત્યારે ઊંડા શ્વાસ લો; ધીમે ધીમે નીચે આવતી વખતે શ્વાસ છોડો.',mr:'हात आणि टाचा उचलताना श्वास घ्या; थांबल्यावर खोल श्वास घ्या; हळूहळू खाली येताना श्वास सोडा.',pa:'ਬਾਹਾਂ ਅਤੇ ਅੱਡੀਆਂ ਚੁੱਕਦੇ ਸਮੇਂ ਸਾਹ ਲਓ; ਰੁਕਣ ਵੇਲੇ ਡੂੰਘੇ ਸਾਹ ਲਓ; ਹੌਲੀ-ਹੌਲੀ ਹੇਠਾਂ ਆਉਂਦੇ ਸਮੇਂ ਸਾਹ ਛੱਡੋ।'},
   safety:{en:'Practise near a wall if your balance is uncertain. Avoid lifting the heels with ankle, knee or back pain. Do not over-stretch or strain the shoulders. Stop if you feel dizzy or uncomfortable.',hi:'संतुलन में कठिनाई हो तो दीवार के पास करें। टखने, घुटने या कमर में दर्द हो तो एड़ियाँ न उठाएँ। कंधों को ज़्यादा न खींचें। चक्कर या असुविधा हो तो रुक जाएँ।',gu:'સંતુલનમાં તકલીફ હોય તો દીવાલ પાસે કરો. ઘૂંટી, ઘૂંટણ કે કમરમાં દુખાવો હોય તો એડીઓ ન ઉઠાવો. ખભાને વધારે ન ખેંચો. ચક્કર કે અસુવિધા થાય તો અટકી જાઓ.',mr:'तोल सांभाळता येत नसल्यास भिंतीजवळ करा. घोटा, गुडघा किंवा कंबरदुखी असल्यास टाचा उचलू नका. खांद्यांवर जास्त ताण देऊ नका. चक्कर किंवा अस्वस्थता वाटल्यास थांबा.',pa:'ਸੰਤੁਲਨ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੋਵੇ ਤਾਂ ਕੰਧ ਕੋਲ ਕਰੋ। ਗਿੱਟੇ, ਗੋਡੇ ਜਾਂ ਕਮਰ ਵਿੱਚ ਦਰਦ ਹੋਵੇ ਤਾਂ ਅੱਡੀਆਂ ਨਾ ਚੁੱਕੋ। ਮੋਢਿਆਂ ਨੂੰ ਜ਼ਿਆਦਾ ਨਾ ਖਿੱਚੋ। ਚੱਕਰ ਜਾਂ ਬੇਆਰਾਮੀ ਹੋਵੇ ਤਾਂ ਰੁਕ ਜਾਓ।'}}
 };
+/* ---------- advanced level ---------- */
+const ADV={"a01": {"img": {"en": "img/tadasana_adv_en.jpg", "hi": "img/tadasana_adv_hi.jpg", "gu": "img/tadasana_adv_gu.jpg", "mr": "img/tadasana_adv_mr.jpg", "pa": "img/tadasana_adv_pa.jpg"}, "secs": 45, "dur": "30 sec – 1 min (2 – 3 rounds)", "intro": {"en": "Advanced Tadasana: arms raised overhead with palms joined, the whole body lengthened upwards, and the heels lifted to balance on the toes for a longer hold. It deepens posture, balance and body awareness.", "hi": "उन्नत स्तर ताड़ासन: हथेलियाँ जोड़कर बाँहें सिर के ऊपर उठाएँ, पूरे शरीर को ऊपर की ओर खींचें और एड़ियाँ उठाकर पंजों पर अधिक समय तक संतुलन बनाएँ। यह मुद्रा, संतुलन और शरीर की जागरूकता को गहरा करता है।", "gu": "ઉન્નત સ્તર તાડાસન: હથેળીઓ જોડીને હાથ માથા ઉપર લઈ જાઓ, આખા શરીરને ઉપર તરફ લંબાવો અને એડી ઊંચી કરીને આંગળીઓ પર વધુ સમય સંતુલન રાખો. તે મુદ્રા, સંતુલન અને શરીરની જાગૃતિ વધારે છે.", "mr": "प्रगत स्तर ताडासन: तळहात जोडून दोन्ही हात डोक्यावर उचला, संपूर्ण शरीर वरच्या दिशेने ताणा आणि टाचा उचलून पायाच्या बोटांवर जास्त वेळ संतुलन ठेवा. यामुळे शरीराची ठेवण, संतुलन आणि जागरूकता वाढते.", "pa": "ਉੱਚ ਪੱਧਰ ਤਾੜਾਸਨ: ਹਥੇਲੀਆਂ ਜੋੜ ਕੇ ਦੋਵੇਂ ਹੱਥ ਸਿਰ ਦੇ ਉੱਪਰ ਲੈ ਜਾਓ, ਪੂਰੇ ਸਰੀਰ ਨੂੰ ਉੱਪਰ ਵੱਲ ਖਿੱਚੋ ਅਤੇ ਅੱਡੀਆਂ ਚੁੱਕ ਕੇ ਪੰਜਿਆਂ 'ਤੇ ਵੱਧ ਸਮੇਂ ਤੱਕ ਸੰਤੁਲਨ ਬਣਾਓ। ਇਹ ਸਰੀਰ ਦੀ ਮੁਦਰਾ, ਸੰਤੁਲਨ ਅਤੇ ਜਾਗਰੂਕਤਾ ਵਧਾਉਂਦਾ ਹੈ।"}, "breath": {"en": "Inhale as you raise the arms; breathe steadily while lengthening and holding on the toes; exhale as you slowly lower the heels. Never hold your breath.", "hi": "बाँहें उठाते समय सांस लें; ऊपर खिंचते और पंजों पर रुकते समय सामान्य रूप से सांस लेते रहें; एड़ियाँ धीरे-धीरे नीचे लाते समय सांस छोड़ें। सांस न रोकें।", "gu": "હાથ ઉપર લઈ જતી વખતે શ્વાસ લો; શરીર લંબાવતી અને આંગળીઓ પર રોકાતી વખતે સામાન્ય શ્વાસ લેતા રહો; એડી ધીમે ધીમે નીચે મૂકતી વખતે શ્વાસ છોડો. શ્વાસ રોકશો નહીં.", "mr": "हात वर उचलताना श्वास घ्या; शरीर ताणून बोटांवर थांबताना समान श्वसन करा; टाचा हळूहळू खाली आणताना श्वास सोडा. श्वास रोखू नका.", "pa": "ਹੱਥ ਉੱਪਰ ਚੁੱਕਦੇ ਸਮੇਂ ਸਾਹ ਲਓ; ਸਰੀਰ ਖਿੱਚਦੇ ਅਤੇ ਪੰਜਿਆਂ 'ਤੇ ਰੁਕਦੇ ਸਮੇਂ ਸਧਾਰਨ ਸਾਹ ਲੈਂਦੇ ਰਹੋ; ਅੱਡੀਆਂ ਹੌਲੀ-ਹੌਲੀ ਹੇਠਾਂ ਲਿਆਉਂਦੇ ਸਮੇਂ ਸਾਹ ਛੱਡੋ। ਸਾਹ ਨਾ ਰੋਕੋ।"}, "safety": {"en": "Practise only if you are comfortable with the intermediate level. Avoid if you have severe knee, ankle or back issues. Do not force the stretch or hold your breath. People with high blood pressure, vertigo or recent surgery should practise under expert guidance.", "hi": "इस अभ्यास को तभी करें जब आप मध्यवर्ती स्तर में सहज हों। यदि आपको घुटने, टखने या पीठ की गंभीर समस्या हो तो इसे न करें। अभ्यास के दौरान शरीर पर अनावश्यक जोर न डालें और श्वास को न रोकें। उच्च रक्तचाप, चक्कर (वर्टिगो) या हाल ही में हुई सर्जरी की स्थिति में योग विशेषज्ञ की सलाह लेकर ही अभ्यास करें।", "gu": "આ અભ્યાસ માત્ર ત્યારે કરો જ્યારે તમે મધ્યમ સ્તરમાં સારી રીતે પારંગત હોવ. જો તમને ઘૂંટણ, ઘૂંટી, કમર અથવા પીઠની ગંભીર સમસ્યા હોય તો આ અભ્યાસ ન કરો. અભ્યાસ દરમિયાન શરીર પર અનાવશ્યક દબાણ ન કરો અને શ્વાસ રોકશો નહીં. ઉચ્ચ રક્તચાપ, ચક્કર (વર્ટિગો) કે તાજેતરમાં થયેલ શસ્ત્રક્રિયા હોય તો યોગ નિષ્ણાતની સલાહ લઈને જ અભ્યાસ કરો.", "mr": "हा अभ्यास फक्त तुम्ही मध्यम स्तरात सहज असाल तरच करा. गुडघे, टाचा, कंबर किंवा पाठीचा गंभीर त्रास असल्यास हा अभ्यास टाळा. शरीरात वेदना किंवा अस्वस्थता जाणवल्यास लगेच थांबा. उच्च रक्तदाब, चक्कर (वर्टिगो) किंवा अलीकडील शस्त्रक्रिया झाल्यास तज्ञांच्या मार्गदर्शनाखालीच हा अभ्यास करा.", "pa": "ਇਹ ਅਭਿਆਸ ਕੇਵਲ ਉਦੋਂ ਕਰੋ ਜਦੋਂ ਤੁਸੀਂ ਦਰਮਿਆਨੇ ਪੱਧਰ ਵਿੱਚ ਸੁਖਾਵਾਂ ਮਹਿਸੂਸ ਕਰੋ। ਜੇ ਤੁਹਾਨੂੰ ਗੋਡਿਆਂ, ਗਿੱਟਿਆਂ, ਕਮਰ ਜਾਂ ਪਿੱਠ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੈ ਤਾਂ ਇਹ ਅਭਿਆਸ ਨਾ ਕਰੋ। ਅਭਿਆਸ ਦੌਰਾਨ ਸਰੀਰ 'ਤੇ ਬੇਲੋੜਾ ਦਬਾਅ ਨਾ ਪਾਓ ਅਤੇ ਸਾਹ ਨੂੰ ਨਾ ਰੋਕੋ। ਉੱਚ ਰਕਤਚਾਪ, ਚੱਕਰ (ਵਰਟੀਗੋ) ਜਾਂ ਹਾਲ ਹੀ ਵਿੱਚ ਹੋਈ ਸਰਜਰੀ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਯੋਗ ਮਾਹਿਰ ਦੀ ਸਲਾਹ ਲੈ ਕੇ ਹੀ ਅਭਿਆਸ ਕਰੋ।"}}};
 let lvl='b';
-const cont=(id,lv)=>(lv==='i'&&INTER[id])?INTER[id]:FULL[id];
+const LVK={b:'beg',i:'int',a:'adv'};
+const hasLv=(id,lv)=>lv==='b'||(lv==='i'&&!!INTER[id])||(lv==='a'&&!!ADV[id]);
+const cont=(id,lv)=>(lv==='a'&&ADV[id])?ADV[id]:(lv==='i'&&INTER[id])?INTER[id]:FULL[id];
 
 /* ---------- state ---------- */
 let L='en', chip='all', cur=null, favs=[];
@@ -705,23 +710,23 @@ function renderChips(){
 }
 function renderList(){
   const q=$('q').value.trim().toLowerCase();
-  const intMode=chip==='int';
-  let rows=(chip==='all'||chip==='beg')?A:intMode?A.filter(a=>INTER[a[0]]):[];
+  const lm=chip==='int'?'i':chip==='adv'?'a':null,LV=lm==='i'?INTER:lm==='a'?ADV:null;
+  let rows=(chip==='all'||chip==='beg')?A:LV?A.filter(a=>LV[a[0]]):[];
   if(q)rows=rows.filter(a=>a.slice(1,6).join(' ').toLowerCase().includes(q));
   $('countpill').textContent=rows.length;
-  if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'||(intMode&&q)?T('notFound'):T('soonMsg')}</div>`;return}
-  $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}',false,'${intMode?'i':'b'}')">
+  if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'||(LV&&q)?T('notFound'):T('soonMsg')}</div>`;return}
+  $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}',false,'${lm||'b'}')">
     <img src="img/${a[0]}.jpg" alt="" loading="lazy">
     <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
-    <div class="meta"><span class="tagx">⏱ ${dur(intMode?INTER[a[0]].dur:a[6])}</span>${intMode?`<span class="tagx int">${T('int')}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>`}${!intMode&&INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}</div></div>
+    <div class="meta"><span class="tagx">⏱ ${dur(LV?LV[a[0]].dur:a[6])}</span>${LV?`<span class="tagx ${chip}">${T(chip)}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}${ADV[a[0]]?`<span class="tagx adv">+ ${T('adv')}</span>`:''}`}</div></div>
     <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
 }
 
 /* ---------- detail ---------- */
 function openAsana(id,stay,lv){
-  if(lv)lvl=lv;else if(!stay)lvl='b';if(!INTER[id])lvl='b';
+  if(lv)lvl=lv;else if(!stay)lvl='b';if(!hasLv(id,lvl))lvl='b';
   cur=id;const a=A.find(x=>x[0]===id),f=cont(id,lvl);
-  $('lvsw').innerHTML=INTER[id]?`<div class="lvsw"><button class="${lvl==='b'?'on':''}" onclick="openAsana(cur,true,'b')">${T('beg')}</button><button class="${lvl==='i'?'on':''}" onclick="openAsana(cur,true,'i')">${T('int')}</button></div>`:'';
+  const lvs=['b','i','a'].filter(v=>hasLv(id,v));$('lvsw').innerHTML=lvs.length>1?`<div class="lvsw">${lvs.map(v=>`<button class="${lvl===v?'on':''}" onclick="openAsana(cur,true,'${v}')">${T(LVK[v])}</button>`).join('')}</div>`:'';
   $('dname').textContent=a[1];
   $('dsub').textContent=(L==='en'?a[2]:locName(a)+' · '+a[2]);
   $('favbtn').textContent=favs.includes(id)?'♥':'♡';
@@ -774,7 +779,7 @@ function renderMorning(){
   const m=Math.max(1,Math.round(totalSecs()/60));
   $('mtotal').innerHTML=`<div class="mtotal"><span>${MY.length} ${T('asanasN')}</span><span>${T('total')} ≈ ${m} ${T('minU')}</span></div>`;
   $('mlist').innerHTML=MY.map((x,i)=>{const a=asn(x.id);return `<div class="mrow"><img src="${thumb(x.id)}" alt="">
-    <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}${x.lv==='i'?` <span class="tagx int">${T('int')}</span>`:''}</div>
+    <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}${myL(x)!=='b'?` <span class="tagx ${LVK[myL(x)]}">${T(LVK[myL(x)])}</span>`:''}</div>
     <div class="stepper"><button onclick="mTime(${i},-5)">−</button><span>${fmt(x.secs)}</span><button onclick="mTime(${i},5)">+</button></div></div>
     <div class="mv"><button onclick="mMove(${i},-1)">▲</button><button onclick="mMove(${i},1)">▼</button><button class="x" onclick="mDel(${i})">✕</button></div></div>`}).join('');
   $('mstart').innerHTML=`<button class="big" onclick="plStart()">▶ ${T('startBtn')}</button>`;
@@ -783,18 +788,18 @@ function mTime(i,d){MY[i].secs=Math.min(600,Math.max(10,MY[i].secs+d));saveMY();
 function mMove(i,d){const j=i+d;if(j<0||j>=MY.length)return;[MY[i],MY[j]]=[MY[j],MY[i]];saveMY();renderMorning();renderToday()}
 function mDel(i){MY.splice(i,1);saveMY();renderMorning();renderToday()}
 let picked=[];
-function openPicker(){picked=MY.filter(x=>x.lv!=='i').map(x=>x.id);renderPicker();go('picker')}
+function openPicker(){picked=MY.filter(x=>myL(x)==='b').map(x=>x.id);renderPicker();go('picker')}
 function renderPicker(){
   $('plist').innerHTML=A.map(a=>`<button class="pick ${picked.includes(a[0])?'on':''}" onclick="togPick('${a[0]}')"><img src="${thumb(a[0])}" alt=""><div><b style="color:var(--indigo)">${a[1]}</b><div style="font-size:13px;color:var(--muted)">${L==='en'?a[2]:locName(a)} · ${dur(a[6])}</div></div><span class="bx">✓</span></button>`).join('');
   $('pdone').textContent=`${T('doneBtn')} (${picked.length})`;
 }
 function togPick(id){const i=picked.indexOf(id);i<0?picked.push(id):picked.splice(i,1);renderPicker()}
 function pickDone(){
-  MY=MY.filter(x=>x.lv==='i'||picked.includes(x.id));
-  picked.forEach(id=>{if(!MY.find(x=>x.id===id&&x.lv!=='i'))MY.push({id,secs:defSecs(id),lv:'b'})});
+  MY=MY.filter(x=>myL(x)!=='b'||picked.includes(x.id));
+  picked.forEach(id=>{if(!MY.find(x=>x.id===id&&myL(x)==='b'))MY.push({id,secs:defSecs(id),lv:'b'})});
   saveMY();renderMorning();renderToday();go('morning');
 }
-const myL=x=>x.lv==='i'?'i':'b';
+const myL=x=>(x.lv==='i'||x.lv==='a')?x.lv:'b';
 function renderAddBtn(){if(!cur)return;const b=$('addmbtn');const inn=!!MY.find(x=>x.id===cur&&myL(x)===lvl);b.textContent=inn?T('inMorning'):T('addMorning');b.classList.toggle('in',inn)}
 function toggleMorning(){
   const i=MY.findIndex(x=>x.id===cur&&myL(x)===lvl);
@@ -812,7 +817,7 @@ function plStart(){if(!MY.length){go('morning');return}P={i:0,left:MY[0].secs,re
 function plShow(){
   const x=MY[P.i],a=asn(x.id),f=cont(x.id,myL(x));
   $('plimg').innerHTML=`<img src="${f?(f.img[L]||f.img.en):thumb(x.id)}" alt="">`;
-  $('plname').textContent=a[1]+(myL(x)==='i'?' · '+T('int'):'');$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
+  $('plname').textContent=a[1]+(myL(x)!=='b'?' · '+T(LVK[myL(x)]):'');$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
   $('pln').textContent=`${P.i+1} / ${MY.length}`;$('plbar').style.width=(P.i/MY.length*100)+'%';
   plDraw();
 }
@@ -927,7 +932,7 @@ function openProb(n,stay){
 }
 function addAllProb(n){
   const ids=[...new Set(parseAs(PROBS.find(x=>x[0]===n)[3]).map(a=>a.id).filter(Boolean))];let c=0;
-  ids.forEach(id=>{if(!MY.find(x=>x.id===id&&x.lv!=='i')){MY.push({id,secs:defSecs(id),lv:'b'});c++}});
+  ids.forEach(id=>{if(!MY.find(x=>x.id===id&&myL(x)==='b')){MY.push({id,secs:defSecs(id),lv:'b'});c++}});
   saveMY();renderToday();renderMorning();toast(`${c} ${T('addedN')}`);
 }
 function renderGoodFor(){
@@ -971,6 +976,7 @@ function pickVoice(){
   const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const code=VLANG[L];
   return vs.find(v=>v.lang.replace('_','-')===code)||vs.find(v=>v.lang.toLowerCase().startsWith(L))||(L==='en'?vs.find(v=>/^en/i.test(v.lang)):null);
 }
+SPEECH.a01.a={"en": ["Tadasana. Mountain Pose. Advanced level.", "How to do?", "1. Stand in Tadasana with feet together, spine straight.", "2. Inhale and raise both arms overhead, joining the palms.", "3. Lengthen your whole body upwards, gently lifting your heels and balancing on the toes.", "4. Keep your core engaged, shoulders relaxed and gaze forward.", "5. Hold for a few seconds with steady breathing, then exhale, lower your heels and return to normal Tadasana.", "Benefits.", "Deepens posture, balance and body alignment.", "Strengthens calves, thighs, core and back muscles.", "Improves spinal length and body stability.", "Enhances lung capacity and breathing control.", "Builds focus, confidence and overall body awareness.", "Duration: 30 seconds to 1 minute, 2 to 3 rounds.", "Difficulty: Advanced, for practised practitioners.", "Precautions.", "Practise only if you are comfortable with the intermediate level.", "Avoid if you have severe knee, ankle or back issues.", "Do not force the stretch or hold your breath.", "People with high blood pressure, vertigo or recent surgery should practise under expert guidance."], "hi": ["ताड़ासन। पर्वत मुद्रा। उन्नत स्तर।", "कैसे करें?", "1. पैरों को मिलाकर सीधा खड़े हों और पूरे शरीर को स्थिर करें।", "2. गहरी श्वास लेते हुए दोनों हाथों को ऊपर उठाएं और हथेलियों को मिलाएं।", "3. पूरे शरीर को ऊपर की ओर खींचें, एड़ियों को उठाकर पंजों के बल खड़े हों।", "4. पेट (कोर) को सक्रिय रखें, कंधों को ढीला रखें और दृष्टि सामने रखें।", "5. कुछ सेकंड तक स्थिर होकर सामान्य श्वास लेते रहें, फिर श्वास छोड़ते हुए एड़ियों को धीरे से नीचे लाएं।", "लाभ।", "रीढ़ (मेरुदंड) को और अधिक लंबा, सीधा एवं लचीला बनाता है।", "पिंडलियों, जांघों, कोर और पीठ की मांसपेशियों को मजबूत करता है।", "शरीर का संतुलन, स्थिरता और एकाग्रता बढ़ाता है।", "फेफड़ों की क्षमता में सुधार करता है और श्वास नियंत्रण को बेहतर बनाता है।", "आत्मविश्वास, मानसिक स्थिरता और शरीर की जागरूकता को बढ़ाता है।", "अवधि: 30 सेकंड से 1 मिनट, 2 से 3 चक्र।", "कठिनाई स्तर: उन्नत, अभ्यस्त साधकों के लिए।", "सावधानियाँ।", "इस अभ्यास को तभी करें जब आप मध्यवर्ती स्तर में सहज हों।", "यदि आपको घुटने, टखने या पीठ की गंभीर समस्या हो तो इसे न करें।", "अभ्यास के दौरान शरीर पर अनावश्यक जोर न डालें और श्वास को न रोकें।", "उच्च रक्तचाप, चक्कर (वर्टिगो) या हाल ही में हुई सर्जरी की स्थिति में योग विशेषज्ञ की सलाह लेकर ही अभ्यास करें।"], "gu": ["તાડાસન. પર્વત મુદ્રા. ઉન્નત સ્તર.", "કેવી રીતે કરવું?", "1. બંને પગને જોડીને સીધા ઊભા રહો અને શરીરને સ્થિર રાખો.", "2. ઊંડો શ્વાસ લેતા બંને હાથને માથા ઉપર લઈ જાઓ અને હથેળીઓને એકબીજા સાથે મિલાવો.", "3. સમગ્ર શરીરને ઉપરની તરફ લંબાવો, એડીને ધીમે ધીમે ઊંચી કરી આંગળીઓ પર સંતુલન રાખો.", "4. પેટ (કોર)ને સક્રિય રાખો, ખભાને ઢીલા રાખો અને નજર સીધી આગળ રાખો.", "5. કેટલાક સેકંડ સુધી સ્થિર રહીને સામાન્ય શ્વાસ લેતા રહો, પછી શ્વાસ છોડતા એડીને ધીમે નીચે મૂકી ફરી સામાન્ય તાડાસનમાં પાછા આવો.", "લાભ.", "શરીરની લંબાઈ, સંતુલન અને યોગ્ય સ્થિતિમાં વધુ સુધારો કરે છે.", "પિંડી, જાંઘ, કોર અને પીઠના સ્નાયુઓને મજબૂત બનાવે છે.", "કરોડરજ્જુ (સ્પાઈન)ને વધુ લવચીક અને સ્થિર બનાવે છે.", "ફેફસાંની ક્ષમતા વધારી શ્વાસ નિયંત્રણ સુધારે છે.", "એકાગ્રતા, આત્મવિશ્વાસ અને સમગ્ર શરીર જાગૃતિ વધારે છે.", "સમય: 30 સેકન્ડથી 1 મિનિટ, 2 થી 3 ચક્ર.", "કઠિનતા સ્તર: ઉન્નત, અનુભવી સાધકો માટે.", "સાવચેતીઓ.", "આ અભ્યાસ માત્ર ત્યારે કરો જ્યારે તમે મધ્યમ સ્તરમાં સારી રીતે પારંગત હોવ.", "જો તમને ઘૂંટણ, ઘૂંટી, કમર અથવા પીઠની ગંભીર સમસ્યા હોય તો આ અભ્યાસ ન કરો.", "અભ્યાસ દરમિયાન શરીર પર અનાવશ્યક દબાણ ન કરો અને શ્વાસ રોકશો નહીં.", "ઉચ્ચ રક્તચાપ, ચક્કર (વર્ટિગો) કે તાજેતરમાં થયેલ શસ્ત્રક્રિયા હોય તો યોગ નિષ્ણાતની સલાહ લઈને જ અભ્યાસ કરો."], "mr": ["ताडासन. पर्वत मुद्रा. प्रगत स्तर.", "कसे करावे?", "1. पाय एकत्र ठेवून ताडासनात स्थिर उभे राहा आणि श्वास स्थिर करा.", "2. श्वास घेत दोन्ही हात वर उचला आणि तळहात एकमेकांना जोडा.", "3. संपूर्ण शरीर वरच्या दिशेने ताणा, टाचा वर उचला, पायाच्या बोटांवर उभे राहा आणि संतुलन राखा.", "4. पोट आत खेचा, खांदे सैल ठेवा, मान सरळ आणि दृष्टी समोर ठेवा.", "5. 20 ते 30 सेकंद स्थिर राहून समान श्वसन करा, नंतर श्वास सोडत हळूहळू टाचा खाली आणा आणि सामान्य ताडासनात या.", "फायदे.", "शरीराची उंची, ताठरता आणि संतुलन अधिक सुधारते.", "पाय, मांडी, नितंब, पोट आणि पाठीचे स्नायू बळकट होतात.", "मणक्याची लांबी व लवचिकता वाढते.", "श्वसन क्षमता, म्हणजे फुफ्फुसांची कार्यक्षमता, सुधारते.", "एकाग्रता, आत्मविश्वास आणि शारीरिक जागरूकता वाढते.", "कालावधी: 30 सेकंद ते 1 मिनिट, 2 ते 3 फेऱ्या.", "कठिणतेचा स्तर: प्रगत, अनुभवी साधकांसाठी.", "काळजी आणि सूचना.", "हा अभ्यास फक्त तुम्ही मध्यम स्तरात सहज असाल तरच करा.", "गुडघे, टाचा, कंबर किंवा पाठीचा गंभीर त्रास असल्यास हा अभ्यास टाळा.", "शरीरात वेदना किंवा अस्वस्थता जाणवल्यास लगेच थांबा.", "उच्च रक्तदाब, चक्कर (वर्टिगो) किंवा अलीकडील शस्त्रक्रिया झाल्यास तज्ञांच्या मार्गदर्शनाखालीच हा अभ्यास करा."], "pa": ["ਤਾੜਾਸਨ। ਪਹਾੜ ਆਸਣ। ਉੱਚ ਪੱਧਰ।", "ਕਿਵੇਂ ਕਰੀਏ?", "1. ਪੈਰਾਂ ਨੂੰ ਇਕੱਠੇ ਕਰਕੇ ਤਾੜਾਸਨ ਵਿੱਚ ਸਿੱਧੇ ਖੜ੍ਹੇ ਹੋ ਜਾਓ ਅਤੇ ਸਰੀਰ ਨੂੰ ਸਥਿਰ ਰੱਖੋ।", "2. ਡੂੰਘਾ ਸਾਹ ਲੈਂਦੇ ਹੋਏ ਦੋਵੇਂ ਹੱਥ ਸਿਰ ਦੇ ਉੱਪਰ ਲੈ ਜਾਓ ਅਤੇ ਹਥੇਲੀਆਂ ਨੂੰ ਆਪਸ ਵਿੱਚ ਜੋੜੋ।", "3. ਪੂਰੇ ਸਰੀਰ ਨੂੰ ਉੱਪਰ ਵੱਲ ਖਿੱਚੋ, ਅੱਡੀਆਂ ਨੂੰ ਹੌਲੀ-ਹੌਲੀ ਉੱਪਰ ਚੁੱਕੋ ਅਤੇ ਪੰਜਿਆਂ 'ਤੇ ਸੰਤੁਲਨ ਬਣਾਓ।", "4. ਪੇਟ (ਕੋਰ) ਨੂੰ ਸਕ੍ਰਿਆ ਰੱਖੋ, ਮੋਢਿਆਂ ਨੂੰ ਢਿੱਲਾ ਰੱਖੋ ਅਤੇ ਨਜ਼ਰ ਸਾਹਮਣੇ ਰੱਖੋ।", "5. 20 ਤੋਂ 30 ਸਕਿੰਟ ਤੱਕ ਇਸ ਅਵਸਥਾ ਵਿੱਚ ਸਥਿਰ ਰਹੋ, ਫਿਰ ਸਾਹ ਛੱਡਦੇ ਹੋਏ ਅੱਡੀਆਂ ਨੂੰ ਹੌਲੀ-ਹੌਲੀ ਹੇਠਾਂ ਲਿਆਓ ਅਤੇ ਸਧਾਰਨ ਤਾੜਾਸਨ ਵਿੱਚ ਆ ਜਾਓ।", "ਫਾਇਦੇ।", "ਸਰੀਰ ਦੀ ਲੰਬਾਈ, ਸਥਿਰਤਾ ਅਤੇ ਸੰਤੁਲਨ ਵਿੱਚ ਸੁਧਾਰ ਕਰਦਾ ਹੈ।", "ਪਿੰਡਲੀਆਂ, ਜਾਂਘਾਂ, ਕੋਰ ਅਤੇ ਪਿੱਠ ਦੀਆਂ ਮਾਸਪੇਸ਼ੀਆਂ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰਦਾ ਹੈ।", "ਰੀੜ੍ਹ ਦੀ ਹੱਡੀ ਨੂੰ ਲੰਬਾ ਅਤੇ ਲਚਕੀਲਾ ਬਣਾਉਂਦਾ ਹੈ।", "ਫੇਫੜਿਆਂ ਦੀ ਸਮਰੱਥਾ ਵਧਾਉਂਦਾ ਹੈ ਅਤੇ ਸਾਹ ਲੈਣ 'ਤੇ ਨਿਯੰਤਰਣ ਬਿਹਤਰ ਕਰਦਾ ਹੈ।", "ਇਕਾਗਰਤਾ, ਆਤਮ-ਵਿਸ਼ਵਾਸ ਅਤੇ ਸਰੀਰ ਦੀ ਸਮੁੱਚੀ ਜਾਗਰੂਕਤਾ ਵਧਾਉਂਦਾ ਹੈ।", "ਅਵਧੀ: 30 ਸਕਿੰਟ ਤੋਂ 1 ਮਿੰਟ, 2 ਤੋਂ 3 ਚੱਕਰ।", "ਕਠਿਨਾਈ ਦਾ ਪੱਧਰ: ਉੱਚ, ਅਨੁਭਵੀ ਸਾਧਕਾਂ ਲਈ।", "ਸਾਵਧਾਨੀਆਂ।", "ਇਹ ਅਭਿਆਸ ਕੇਵਲ ਉਦੋਂ ਕਰੋ ਜਦੋਂ ਤੁਸੀਂ ਦਰਮਿਆਨੇ ਪੱਧਰ ਵਿੱਚ ਸੁਖਾਵਾਂ ਮਹਿਸੂਸ ਕਰੋ।", "ਜੇ ਤੁਹਾਨੂੰ ਗੋਡਿਆਂ, ਗਿੱਟਿਆਂ, ਕਮਰ ਜਾਂ ਪਿੱਠ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੈ ਤਾਂ ਇਹ ਅਭਿਆਸ ਨਾ ਕਰੋ।", "ਅਭਿਆਸ ਦੌਰਾਨ ਸਰੀਰ 'ਤੇ ਬੇਲੋੜਾ ਦਬਾਅ ਨਾ ਪਾਓ ਅਤੇ ਸਾਹ ਨੂੰ ਨਾ ਰੋਕੋ।", "ਉੱਚ ਰਕਤਚਾਪ, ਚੱਕਰ (ਵਰਟੀਗੋ) ਜਾਂ ਹਾਲ ਹੀ ਵਿੱਚ ਹੋਈ ਸਰਜਰੀ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਯੋਗ ਮਾਹਿਰ ਦੀ ਸਲਾਹ ਲੈ ਕੇ ਹੀ ਅਭਿਆਸ ਕਰੋ।"]};
 function speechLines(){const sp=SPEECH[cur];if(!sp)return null;const lv=sp[lvl];if(!lv)return null;
   const ln=(lv[L]||lv.en).slice();
   const ps=(typeof PROBS!=='undefined')?PROBS.filter(p=>parseAs(p[3]).some(a=>a.id===cur)):[];
