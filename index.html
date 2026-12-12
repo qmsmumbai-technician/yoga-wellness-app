@@ -183,6 +183,24 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .hnum{font-size:12px;color:var(--muted);font-weight:700}
 
 .tile.body{grid-column:span 2;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:14px;min-height:0;background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-color:#a7f3d0}
+.tile.sel{background:linear-gradient(135deg,#eef2ff,#fdf2f8);border-color:#c7d2fe}
+.stabs{display:flex;gap:8px;padding:0 16px 10px}.stabs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px}.stabs button.act{background:#2b3a8f;color:#fff;border-color:#2b3a8f}
+.shint{padding:0 18px 8px;font-size:13px;color:var(--muted)}
+.stw{padding:0 12px 150px}
+table.selt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+table.selt th{background:#eef2ff;color:#2b3a8f;font-size:12px;font-weight:800;text-align:left;padding:9px 6px}
+table.selt td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:middle}
+table.selt tr.on td{background:#f5f7ff}
+.sord{width:30px;height:30px;border-radius:50%;border:2px solid #c7d2fe;background:#fff;font-weight:800;color:#fff;font-size:14px;display:grid;place-items:center}
+tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
+.snm{text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;width:100%}
+.snm b{display:block;font-size:14px;line-height:1.25}.snm small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;margin-top:2px}
+.slv{font:inherit;font-size:12px;padding:5px 1px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100px}
+.stime{font-weight:700;font-size:13px;white-space:nowrap;text-align:right}
+.sbar{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:10px 12px;display:flex;align-items:center;gap:8px;z-index:20}
+.sbar .sinfo{flex:1;font-size:13px;line-height:1.3}.sbar .sinfo b{font-size:15px}
+.sbar button{border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;border:1px solid var(--line);background:#fff}
+.sbar .sgo{background:#16a34a;color:#fff;border-color:#16a34a}.sbar .sgo:disabled{opacity:.45}
 .tile.body small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
 .bsafe{margin:12px 16px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#7c2d12}
 .bsafe b{display:block;margin-bottom:3px}
@@ -295,6 +313,19 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
   <div class="search">🔍<input id="q" oninput="renderList()" autocomplete="off"></div>
   <div class="chips" id="chips"></div>
   <div class="list" id="list"></div>
+</section>
+
+<!-- 5a. SELECT & PRACTISE TABLE -->
+<section id="selt" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <h2 style="flex:1" data-t="selTitle"></h2>
+    <span class="pill" id="selcount"></span>
+  </div></div>
+  <div class="stabs" id="stabs"></div>
+  <div class="shint" data-t="selHint"></div>
+  <div class="stw"><table class="selt" id="seltab"></table></div>
+  <div class="sbar" id="sbar"></div>
 </section>
 
 <!-- 5b. PRANAYAMA -->
@@ -472,6 +503,14 @@ recAsanas:{en:'Recommended asanas',hi:'सुझाए गए आसन',gu:'સ
 addAll:{en:'+ Add all to Morning Yoga',hi:'+ सभी को सुबह के योग में जोड़ें',gu:'+ બધા સવારના યોગમાં ઉમેરો',mr:'+ सर्व सकाळच्या योगात जोडा',pa:'+ ਸਾਰੇ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ'},
 addedN:{en:'asanas added to Morning Yoga',hi:'आसन सुबह के योग में जोड़े गए',gu:'આસન સવારના યોગમાં ઉમેરાયા',mr:'आसने सकाळच्या योगात जोडली',pa:'ਆਸਣ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੇ ਗਏ'},
 soonTag:{en:'Coming soon',hi:'जल्द आ रहा है',gu:'જલ્દી આવશે',mr:'लवकरच',pa:'ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ'},
+selTitle:{en:'Select & Practise',hi:'चुनें और अभ्यास करें',gu:'પસંદ કરો અને અભ્યાસ કરો',mr:'निवडा आणि सराव करा'},
+selSub:{en:'Tick asanas, pick the level, practise in your order',hi:'आसन चुनें, स्तर चुनें, अपने क्रम में अभ्यास करें',gu:'આસન પસંદ કરો, સ્તર પસંદ કરો, તમારા ક્રમમાં અભ્યાસ કરો',mr:'आसने निवडा, स्तर निवडा, तुमच्या क्रमाने सराव करा'},
+selHint:{en:'Tap the circle to select. The number is the order you will practise in.',hi:'चुनने के लिए गोला दबाएँ। संख्या बताती है कि किस क्रम में अभ्यास होगा।',gu:'પસંદ કરવા વર્તુળ દબાવો. નંબર બતાવે છે કે કયા ક્રમમાં અભ્યાસ થશે.',mr:'निवडण्यासाठी वर्तुळ दाबा. क्रमांक दाखवतो की कोणत्या क्रमाने सराव होईल.'},
+colName:{en:'Asana · Good for',hi:'आसन · लाभ',gu:'આસન · લાભ',mr:'आसन · फायदे'},
+colLvl:{en:'Level',hi:'स्तर',gu:'સ્તર',mr:'स्तर'},colTime:{en:'Time',hi:'समय',gu:'સમય',mr:'वेळ'},
+selN:{en:'selected',hi:'चुने गए',gu:'પસંદ કર્યા',mr:'निवडले'},selClear:{en:'Clear',hi:'हटाएँ',gu:'સાફ',mr:'साफ'},
+selStart:{en:'▶ Start',hi:'▶ शुरू',gu:'▶ શરૂ',mr:'▶ सुरू'},selAddM:{en:'+ Morning',hi:'+ सुबह',gu:'+ સવાર',mr:'+ सकाळ'},
+selNone:{en:'Nothing selected yet',hi:'अभी कुछ नहीं चुना',gu:'હજુ કંઈ પસંદ નથી',mr:'अजून काही निवडले नाही'},
 goodFor:{en:'Good for:',hi:'इनमें लाभकारी:',gu:'આમાં ઉપયોગી:',mr:'यासाठी उपयुक्त:',pa:'ਇਸ ਲਈ ਲਾਭਦਾਇਕ:'},
 safetyNote:{en:'Safety note',hi:'सुरक्षा सूचना',gu:'સલામતી સૂચના',mr:'सुरक्षा सूचना',pa:'ਸੁਰੱਖਿਆ ਸੂਚਨਾ'},
 bodySafe:{en:'These are general wellness suggestions, not treatments or cures. People with severe pain, recent injuries, slipped discs, or significant joint problems should seek medical advice before practising. Pregnancy requires appropriate modifications and qualified guidance. Never force a stretch or continue a pose that causes pain, numbness or dizziness.',hi:'ये सामान्य वेलनेस सुझाव हैं, इलाज नहीं। गंभीर दर्द, हाल की चोट, स्लिप डिस्क या जोड़ों की गंभीर समस्या हो तो अभ्यास से पहले डॉक्टर की सलाह लें। गर्भावस्था में उचित बदलाव और योग्य मार्गदर्शन ज़रूरी है। कभी भी ज़बरदस्ती खिंचाव न करें, और दर्द, सुन्नपन या चक्कर आने पर आसन तुरंत रोक दें।',gu:'આ સામાન્ય વેલનેસ સૂચનો છે, સારવાર નથી. ગંભીર દુખાવો, તાજેતરની ઈજા, સ્લિપ ડિસ્ક કે સાંધાની ગંભીર તકલીફ હોય તો અભ્યાસ પહેલાં ડૉક્ટરની સલાહ લો. ગર્ભાવસ્થામાં યોગ્ય ફેરફાર અને લાયક માર્ગદર્શન જરૂરી છે. ક્યારેય જબરદસ્તી ખેંચાણ ન કરો, અને દુખાવો, ખાલી ચડવી કે ચક્કર આવે તો આસન તરત બંધ કરો.',mr:'या सामान्य वेलनेस सूचना आहेत, उपचार नाहीत. तीव्र वेदना, अलीकडील दुखापत, स्लिप डिस्क किंवा सांध्यांचा गंभीर त्रास असल्यास सरावापूर्वी डॉक्टरांचा सल्ला घ्या. गर्भावस्थेत योग्य बदल आणि पात्र मार्गदर्शन आवश्यक आहे. कधीही जबरदस्तीने ताण देऊ नका, आणि वेदना, बधिरपणा किंवा चक्कर आल्यास आसन लगेच थांबवा.',pa:"ਇਹ ਆਮ ਵੈਲਨੈੱਸ ਸੁਝਾਅ ਹਨ, ਇਲਾਜ ਨਹੀਂ। ਗੰਭੀਰ ਦਰਦ, ਹਾਲੀਆ ਸੱਟ, ਸਲਿੱਪ ਡਿਸਕ ਜਾਂ ਜੋੜਾਂ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਅਭਿਆਸ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ। ਗਰਭ-ਅਵਸਥਾ ਵਿੱਚ ਢੁਕਵੇਂ ਬਦਲਾਅ ਅਤੇ ਯੋਗ ਮਾਰਗਦਰਸ਼ਨ ਜ਼ਰੂਰੀ ਹੈ। ਕਦੇ ਵੀ ਜ਼ਬਰਦਸਤੀ ਖਿੱਚ ਨਾ ਕਰੋ, ਅਤੇ ਦਰਦ, ਸੁੰਨਪਨ ਜਾਂ ਚੱਕਰ ਆਉਣ 'ਤੇ ਆਸਣ ਤੁਰੰਤ ਰੋਕ ਦਿਓ।"},
@@ -761,19 +800,19 @@ function applyText(){
   $('langbadge').textContent=LANGS.find(x=>x.id===L).name;
   $('setlang').textContent=LANGS.find(x=>x.id===L).name;
   $('heroimg').src=FULL.a01.img[L];
-  renderTiles();renderChips();renderList();renderPrana();renderFavs();renderToday();renderMorning();renderStats();renderHelp();renderBody();if(curProb)openProb(curProb,true);
+  renderTiles();renderChips();renderList();renderPrana();renderSel();renderFavs();renderToday();renderMorning();renderStats();renderHelp();renderBody();if(curProb)openProb(curProb,true);
   if(cur)openAsana(cur,true);
 }
 
 /* ---------- navigation ---------- */
-const NAVSCREENS=['home','library','prana','progress','favs','settings','detail','morning','picker','mdone','help','body','problem'];
+const NAVSCREENS=['home','library','prana','selt','progress','favs','settings','detail','morning','picker','mdone','help','body','problem'];
 function go(id){
   if(typeof stopListen==='function'&&speaking)stopListen();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
-  if(id!=='detail')tReset();if(id==='home')prMode=null;
+  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();
   if(id==='progress')renderStats();
   window.scrollTo(0,0);
 }
@@ -792,7 +831,7 @@ $('langgo').onclick=()=>{
 
 /* ---------- home ---------- */
 function renderTiles(){
-  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button>`+TILES.map(t=>`<button class="tile" onclick="${t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
+  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button>`+TILES.map(t=>`<button class="tile" onclick="${t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
 }
 
 /* ---------- library ---------- */
@@ -812,6 +851,37 @@ function renderList(){
     <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
     <div class="meta"><span class="tagx">⏱ ${dur(LV?LV[a[0]].dur:a[6])}</span>${LV?`<span class="tagx ${chip}">${T(chip)}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}${ADV[a[0]]?`<span class="tagx adv">+ ${T('adv')}</span>`:''}`}</div></div>
     <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
+}
+
+/* ---------- select & practise table ---------- */
+let SEL=[],selTab='as';try{SEL=JSON.parse(localStorage.getItem('yw_sel')||'[]').filter(x=>AA.find(a=>a[0]===x.id))}catch(e){}
+const saveSEL=()=>{try{localStorage.setItem('yw_sel',JSON.stringify(SEL))}catch(e){}};
+const prIds=()=>PLIST.flatMap(x=>typeof x==='string'?[x]:(x&&x.grp?x.items:[]));
+const lvOK=(id,lv)=>lv==='b'||(lv==='i'?!!INTER[id]:!!ADV[id]);
+function gfList(id){const ps=PROBS.filter(p=>parseAs(p[3]).some(a=>a.id===id)).map(p=>p[2][L]||p[2].en);
+  return ps.length?(ps.slice(0,2).join(', ')+(ps.length>2?` +${ps.length-2}`:'')):'—'}
+function selToggle(id){const i=SEL.findIndex(x=>x.id===id);if(i>=0)SEL.splice(i,1);else{const r=$('lv_'+id);SEL.push({id,lv:r?r.value:'b'})}saveSEL();renderSel()}
+function selLv(id,v){const x=SEL.find(x=>x.id===id);if(x){x.lv=v;saveSEL()}renderSel(id,v)}
+function selClear(){SEL=[];saveSEL();renderSel()}
+const selSecs=()=>SEL.reduce((t,x)=>t+defSecs(x.id,x.lv),0)+Math.max(0,SEL.length-1)*10;
+function selStart(){if(!SEL.length)return;plStart(SEL.map(x=>({id:x.id,lv:x.lv,secs:defSecs(x.id,x.lv)})))}
+function selToMorning(){let c=0;SEL.forEach(x=>{if(!MY.find(m=>m.id===x.id&&myL(m)===x.lv)){MY.push({id:x.id,secs:defSecs(x.id,x.lv),lv:x.lv});c++}});saveMY();renderToday();renderMorning();toast(`${c} ${T('addedN')}`)}
+let selTmp={};
+function renderSel(kid,kv){
+  if(kid&&!SEL.find(x=>x.id===kid))selTmp[kid]=kv;
+  $('stabs').innerHTML=[['as',T('s1'),A.length],['pr',T('s2'),prIds().length]].map(([k,t,n])=>`<button class="${selTab===k?'act':''}" onclick="selTab='${k}';renderSel()">${t} (${n})</button>`).join('');
+  const ids=selTab==='as'?A.map(a=>a[0]):prIds();
+  $('seltab').innerHTML=`<tr><th style="width:36px">#</th><th>${T('colName')}</th><th style="width:104px">${T('colLvl')}</th><th style="width:52px;text-align:right">${T('colTime')}</th></tr>`+
+   ids.map(id=>{const a=AA.find(y=>y[0]===id),k=SEL.findIndex(x=>x.id===id),lv=k>=0?SEL[k].lv:(selTmp[id]||'b');
+    const nm=L==='en'?a[1]:locName(a);
+    return `<tr class="${k>=0?'on':''}"><td><button class="sord" onclick="selToggle('${id}')">${k>=0?k+1:''}</button></td>
+     <td><button class="snm" onclick="selToggle('${id}')"><b>${nm}</b><small>${gfList(id)}</small></button></td>
+     <td><select class="slv" id="lv_${id}" onchange="selLv('${id}',this.value)">${['b','i','a'].filter(v=>lvOK(id,v)).map(v=>`<option value="${v}" ${v===lv?'selected':''}>${T(LVK[v])}</option>`).join('')}</select></td>
+     <td class="stime">${fmt(defSecs(id,lv))}</td></tr>`}).join('');
+  $('selcount').textContent=SEL.length;
+  const m=Math.max(1,Math.round(selSecs()/60));
+  $('sbar').innerHTML=`<div class="sinfo">${SEL.length?`<b>${SEL.length} ${T('selN')}</b><br>${T('total')} ≈ ${m} ${T('minU')}`:T('selNone')}</div>
+   ${SEL.length?`<button onclick="selClear()">${T('selClear')}</button><button onclick="selToMorning()">${T('selAddM')}</button>`:''}<button class="sgo" ${SEL.length?'':'disabled'} onclick="selStart()">${T('selStart')}</button>`;
 }
 
 /* ---------- pranayama screen ---------- */
@@ -930,42 +1000,43 @@ function beep(f,ms){try{actx=actx||new (window.AudioContext||window.webkitAudioC
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 async function wakeOn(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{wake&&wake.release();wake=null}catch(e){}}
-function plStart(){if(!MY.length){go('morning');return}P={i:0,left:MY[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(plTick,1000)}
+let SQ=[];
+function plStart(list){SQ=Array.isArray(list)?list:MY;if(!SQ.length){go('morning');return}P={i:0,left:SQ[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(plTick,1000)}
 function plShow(){
-  const x=MY[P.i],a=asn(x.id),f=cont(x.id,myL(x));
+  const x=SQ[P.i],a=asn(x.id),f=cont(x.id,myL(x));
   $('plimg').innerHTML=`<img src="${f?(f.img[L]||f.img.en):thumb(x.id)}" alt="">`;
   $('plname').textContent=a[1]+(myL(x)!=='b'?' · '+T(LVK[myL(x)]):'');$('plsub').textContent=L==='en'?a[2]:locName(a)+' · '+a[2];
-  $('pln').textContent=`${P.i+1} / ${MY.length}`;$('plbar').style.width=(P.i/MY.length*100)+'%';
+  $('pln').textContent=`${P.i+1} / ${SQ.length}`;$('plbar').style.width=(P.i/SQ.length*100)+'%';
   plDraw();
 }
 function plDraw(){
-  const x=MY[P.i];
+  const x=SQ[P.i];
   if(P.ready>0){$('plready').textContent=`${T('getReady')}… ${P.ready}`;$('plval').textContent=P.ready;$('plarc').style.strokeDashoffset=0;$('plarc').style.stroke='#60a5fa'}
   else{$('plready').textContent=P.half?T('switchSide'):'';$('plval').textContent=P.left;$('plarc').style.stroke='#f59e0b';$('plarc').style.strokeDashoffset=326.7*(1-P.left/x.secs)}
   $('plpp').textContent=P.paused?'▶':'⏸';
 }
 function plTick(){
   if(P.paused)return;
-  const x=MY[P.i];
+  const x=SQ[P.i];
   if(P.ready>0){P.ready--;if(P.ready===0){beep(880,350);vib(200)}plDraw();return}
   P.left--;
   if(sided(x.id)&&P.left===Math.floor(x.secs/2)){P.half=true;beep(740,250);vib([120,80,120])}
   if(P.left<=0){
     beep(523,500);vib(400);
-    if(P.i>=MY.length-1){plFinish();return}
-    P.i++;P.left=MY[P.i].secs;P.ready=10;P.half=false;plShow();return;
+    if(P.i>=SQ.length-1){plFinish();return}
+    P.i++;P.left=SQ[P.i].secs;P.ready=10;P.half=false;plShow();return;
   }
   plDraw();
 }
 function plPause(){P.paused=!P.paused;plDraw()}
-function plStep(d){const j=P.i+d;if(j<0)return;if(j>=MY.length){plFinish();return}P.i=j;P.left=MY[j].secs;P.ready=3;P.half=false;plShow()}
-function plExit(){clearInterval(P.id);wakeOff();go('morning')}
+function plStep(d){const j=P.i+d;if(j<0)return;if(j>=SQ.length){plFinish();return}P.i=j;P.left=SQ[j].secs;P.ready=3;P.half=false;plShow()}
+function plExit(){clearInterval(P.id);wakeOff();go(SQ===MY?'morning':'selt')}
 function plFinish(){
   clearInterval(P.id);wakeOff();beep(784,600);
-  const mins=Math.max(1,Math.round(totalSecs()/60));
+  const mins=Math.max(1,Math.round((SQ.reduce((t,x)=>t+x.secs,0)+Math.max(0,SQ.length-1)*10)/60));
   let S=[];try{S=JSON.parse(localStorage.getItem('yw_sessions')||'[]')}catch(e){}
   S.push({d:new Date().toISOString().slice(0,10),m:mins});try{localStorage.setItem('yw_sessions',JSON.stringify(S))}catch(e){}
-  $('mdonesub').textContent=`${MY.length} ${T('asanasN')} · ${mins} ${T('minU')}`;
+  $('mdonesub').textContent=`${SQ.length} ${T('asanasN')} · ${mins} ${T('minU')}`;
   renderStats();go('mdone');
 }
 function renderStats(){
@@ -1228,6 +1299,8 @@ const HELP=[
  {en:'Tap "Yoga Asanas" or the Asanas tab below. Search by name, or tap any asana to see its full picture, how to do it, breathing, safety points and a practice timer.',hi:'"योगासन" या नीचे "आसन" टैब दबाएँ। नाम से खोजें, या किसी भी आसन को दबाकर उसका पूरा चित्र, करने का तरीका, साँस, सावधानियाँ और अभ्यास टाइमर देखें।',gu:'"યોગાસન" અથવા નીચે "આસન" ટેબ દબાવો. નામથી શોધો, અથવા કોઈપણ આસન દબાવીને તેનું પૂરું ચિત્ર, કરવાની રીત, શ્વાસ, સાવચેતી અને અભ્યાસ ટાઈમર જુઓ.',mr:'"योगासने" किंवा खालील "आसने" टॅब दाबा. नावाने शोधा, किंवा कोणतेही आसन दाबून त्याचे पूर्ण चित्र, करण्याची पद्धत, श्वास, खबरदारी आणि सराव टायमर पाहा.',pa:'"ਯੋਗ ਆਸਣ" ਜਾਂ ਹੇਠਾਂ "ਆਸਣ" ਟੈਬ ਦਬਾਓ। ਨਾਮ ਨਾਲ ਲੱਭੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਆਸਣ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਪੂਰੀ ਤਸਵੀਰ, ਕਰਨ ਦਾ ਤਰੀਕਾ, ਸਾਹ, ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਅਭਿਆਸ ਟਾਈਮਰ ਵੇਖੋ।'}],
 ['🌬️',{en:'Pranayama (breathing)',hi:'प्राणायाम (श्वास अभ्यास)',gu:'પ્રાણાયામ (શ્વાસ અભ્યાસ)',mr:'प्राणायाम (श्वसन सराव)'},
  {en:'Tap "Pranayama" on the home screen. Tap any breathing practice to see its picture, Beginner, Intermediate and Advanced levels, Listen and a timer. More practices are coming soon.',hi:'होम स्क्रीन पर "प्राणायाम" दबाएँ। किसी भी श्वास अभ्यास को दबाकर उसका चित्र, शुरुआती, मध्यम और उन्नत स्तर, सुनें और टाइमर देखें। और अभ्यास जल्द आ रहे हैं।',gu:'હોમ સ્ક્રીન પર "પ્રાણાયામ" દબાવો. કોઈપણ શ્વાસ અભ્યાસ દબાવી તેનું ચિત્ર, શરૂઆત, મધ્યમ અને ઉન્નત સ્તર, સાંભળો અને ટાઈમર જુઓ. વધુ અભ્યાસ જલ્દી આવશે.',mr:'होम स्क्रीनवर "प्राणायाम" दाबा. कोणताही श्वसन सराव दाबून त्याचे चित्र, नवशिके, मध्यम आणि प्रगत स्तर, ऐका आणि टायमर पाहा. आणखी सराव लवकरच येत आहेत.'}],
+['📋',{en:'Select & Practise',hi:'चुनें और अभ्यास करें',gu:'પસંદ કરો અને અભ્યાસ કરો',mr:'निवडा आणि सराव करा'},
+ {en:'Tap "Select & Practise" on the home screen. Tap the circle next to each asana or pranayama you want; the number shows the order. Choose the level, check the time, then tap "Start" to practise them one after another. "+ Morning" adds them to your Morning Yoga.',hi:'होम स्क्रीन पर "चुनें और अभ्यास करें" दबाएँ। जो आसन या प्राणायाम चाहिए उसके पास का गोला दबाएँ; संख्या क्रम बताती है। स्तर चुनें, समय देखें, फिर एक के बाद एक अभ्यास के लिए "शुरू" दबाएँ। "+ सुबह" उन्हें सुबह के योग में जोड़ता है।',gu:'હોમ સ્ક્રીન પર "પસંદ કરો અને અભ્યાસ કરો" દબાવો. જોઈતા આસન કે પ્રાણાયામ પાસેનું વર્તુળ દબાવો; નંબર ક્રમ બતાવે છે. સ્તર પસંદ કરો, સમય જુઓ, પછી એક પછી એક અભ્યાસ માટે "શરૂ" દબાવો. "+ સવાર" તેમને સવારના યોગમાં ઉમેરે છે.',mr:'होम स्क्रीनवर "निवडा आणि सराव करा" दाबा. हव्या असलेल्या आसन किंवा प्राणायामाजवळचे वर्तुळ दाबा; क्रमांक क्रम दाखवतो. स्तर निवडा, वेळ पाहा, मग एकामागून एक सरावासाठी "सुरू" दाबा. "+ सकाळ" त्यांना सकाळच्या योगात जोडते.'}],
 ['🌅',{en:'Make your Morning Yoga',hi:'अपना सुबह का योग बनाएँ',gu:'તમારો સવારનો યોગ બનાવો',mr:'तुमचा सकाळचा योग तयार करा',pa:'ਆਪਣਾ ਸਵੇਰ ਦਾ ਯੋਗ ਬਣਾਓ'},
  {en:'Tap "+ Choose asanas" on the home card and tick the asanas you want. You can also tap "+ Add to Morning Yoga" on any asana screen. Use − / + to set the time, ▲ ▼ to change the order and ✕ to remove.',hi:'होम कार्ड पर "+ आसन चुनें" दबाएँ और अपने आसन पर टिक करें। किसी भी आसन की स्क्रीन पर "+ सुबह के योग में जोड़ें" भी दबा सकते हैं। समय के लिए − / +, क्रम बदलने के लिए ▲ ▼ और हटाने के लिए ✕ दबाएँ।',gu:'હોમ કાર્ડ પર "+ આસન પસંદ કરો" દબાવો અને તમારા આસન પર ટિક કરો. કોઈપણ આસનની સ્ક્રીન પર "+ સવારના યોગમાં ઉમેરો" પણ દબાવી શકો. સમય માટે − / +, ક્રમ બદલવા ▲ ▼ અને કાઢવા ✕ દબાવો.',mr:'होम कार्डवर "+ आसने निवडा" दाबा आणि हवी ती आसने टिक करा. कोणत्याही आसनाच्या स्क्रीनवर "+ सकाळच्या योगात जोडा" हेही दाबू शकता. वेळेसाठी − / +, क्रम बदलण्यासाठी ▲ ▼ आणि काढण्यासाठी ✕ दाबा.',pa:'ਹੋਮ ਕਾਰਡ \'ਤੇ "+ ਆਸਣ ਚੁਣੋ" ਦਬਾਓ ਅਤੇ ਆਪਣੇ ਆਸਣਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋ। ਕਿਸੇ ਵੀ ਆਸਣ ਦੀ ਸਕ੍ਰੀਨ \'ਤੇ "+ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ" ਵੀ ਦਬਾ ਸਕਦੇ ਹੋ। ਸਮੇਂ ਲਈ − / +, ਕ੍ਰਮ ਬਦਲਣ ਲਈ ▲ ▼ ਅਤੇ ਹਟਾਉਣ ਲਈ ✕ ਦਬਾਓ।'}],
 ['🩺',{en:'Yoga for My Body',hi:'मेरे शरीर के लिए योग',gu:'મારા શરીર માટે યોગ',mr:'माझ्या शरीरासाठी योग',pa:'ਮੇਰੇ ਸਰੀਰ ਲਈ ਯੋਗ'},
