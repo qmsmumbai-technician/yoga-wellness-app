@@ -1156,7 +1156,7 @@ const MVB={a01:['stand','legs spine shoulders'],a02:['bal','legs ankles core'],a
  a05:['inv','shoulders arms hams'],a06:['back','back hips glutes'],a07:['sfwd','spine hams lback'],a08:['medit','hips knees spine'],
  a09:['squat','thighs knees core'],a10:['relax','whole'],a11:['seat','hips spine'],a12:['seat','ankles knees hips'],
  a13:['fold','back hips shoulders'],a14:['flexext','spine shoulders'],a15:['supine','hips abdomen lback'],a16:['twist','spine hips shoulders'],
- a17:['hip','hips inner'],a18:['lunge','hips thighs groin'],a19:['armst','shoulders arms spine'],a20:['breath','lungs mind']};
+ a17:['hip','hips inner'],a18:['lunge','hips thighs groin'],a19:['armst','shoulders arms spine'],a20:['breath','lungs mind'],p01:['breath','lungs mind']};
 const tw=o=>o[L]||o.en;
 function renderMv(){const m=MVB[cur];if(!m){$('mvcard').innerHTML='';return}
   $('mvcard').innerHTML=`<div class="mvcard"><div><small>🧭 ${T('mvLbl')}</small><b>${tw(MVW[m[0]])}</b></div><div class="ba"><small>💪 ${T('baLbl')}</small><b>${m[1].split(' ').map(k=>tw(BPW[k])).join(', ')}</b></div></div>`}
