@@ -226,6 +226,15 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .lvsw button.on{background:var(--indigo);color:#fff}
 .tagx.int{background:#ede9fe;color:#6d28d9}
 .tagx.adv{background:#fee2e2;color:#b91c1c}
+.dclb{padding:4px 18px 170px;font-size:15px;line-height:1.55}
+.dclb h3{font-size:18px;margin:6px 0 10px;color:#2b3a8f}.dclb .lead{font-weight:700;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin-bottom:12px}
+.dclb ol{padding-left:22px;margin:8px 0}.dclb li{margin:8px 0}.dclb .risk{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px;font-weight:700;margin-top:12px}
+.dcll{display:flex;gap:6px;margin:0 0 12px}.dcll button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13px}.dcll button.act{background:#2b3a8f;color:#fff;border-color:#2b3a8f}
+.dclf{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);padding:12px 16px 16px;box-shadow:0 -6px 18px rgba(0,0,0,.08);z-index:30}
+.dclf label{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin-bottom:10px}.dclf input{width:22px;height:22px;flex:none;margin-top:1px}
+.dclf .go{width:100%;padding:14px;border-radius:14px;border:0;background:#16a34a;color:#fff;font-weight:800;font-size:16px}.dclf .go:disabled{opacity:.4}
+.dcls{display:flex;margin:0 0 12px}.dcls button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:12px;font-weight:700;font-size:15px;border:0}.dcls button.on{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.pl-safe{text-align:center;font-size:12.5px;opacity:.75;padding:4px 20px 0}
 .lsn{display:flex;gap:10px;margin:12px 16px 0}
 .lsn button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #141c55}
 .lsn button.on{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 0 #7f1d1d}
@@ -315,6 +324,13 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
   <div class="list" id="list"></div>
 </section>
 
+<!-- 0. DISCLAIMER -->
+<section id="discl" class="screen">
+  <div class="top"><div class="row"><button class="back" id="dclback" onclick="go('settings')">‹</button><h2 style="flex:1" id="dcltitle"></h2></div></div>
+  <div class="dclb" id="dclbody"></div>
+  <div class="dclf" id="dclfoot"></div>
+</section>
+
 <!-- 5a. SELECT & PRACTISE TABLE -->
 <section id="selt" class="screen">
   <div class="top"><div class="row">
@@ -394,6 +410,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
   <div class="pl-img" id="plimg"></div>
   <div class="pl-name" id="plname"></div>
   <div class="pl-sub" id="plsub"></div>
+  <div class="pl-safe" data-t="plSafe"></div>
   <div class="pl-ready" id="plready"></div>
   <div class="pl-mid">
     <button onclick="plStep(-1)">⏮</button>
@@ -441,7 +458,8 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 <section id="progress" class="screen"><div class="top"><h2 data-t="nav3"></h2></div><div class="stats" id="stats"></div></section>
 <section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
 <section id="settings" class="screen"><div class="top"><h2 data-t="nav5"></h2></div>
-  <div class="list"><button class="item" onclick="go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button></div>
+  <div class="list"><button class="item" onclick="go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button>
+  <button class="item" onclick="openDisc(false)"><span style="font-size:26px;padding:8px">🛡️</span><div class="t"><b data-t="dclSet"></b><div class="loc" data-t="dclSetSub"></div></div>›</button></div>
 </section>
 
 <nav class="nav" id="nav">
@@ -511,6 +529,7 @@ colLvl:{en:'Level',hi:'स्तर',gu:'સ્તર',mr:'स्तर'},colTim
 selN:{en:'selected',hi:'चुने गए',gu:'પસંદ કર્યા',mr:'निवडले'},selClear:{en:'Clear',hi:'हटाएँ',gu:'સાફ',mr:'साफ'},
 selStart:{en:'▶ Start',hi:'▶ शुरू',gu:'▶ શરૂ',mr:'▶ सुरू'},selAddM:{en:'+ Morning',hi:'+ सुबह',gu:'+ સવાર',mr:'+ सकाळ'},
 selNone:{en:'Nothing selected yet',hi:'अभी कुछ नहीं चुना',gu:'હજુ કંઈ પસંદ નથી',mr:'अजून काही निवडले नाही'},
+plSafe:{en:"Practise within your capacity. Stop if you feel pain or dizziness.",hi:"अपनी क्षमता के अनुसार अभ्यास करें। दर्द या चक्कर हो तो रुक जाएँ।",gu:"તમારી ક્ષમતા મુજબ અભ્યાસ કરો. દુખાવો કે ચક્કર આવે તો બંધ કરો.",mr:"तुमच्या क्षमतेनुसार सराव करा. वेदना किंवा चक्कर आल्यास थांबा."},dclSet:{en:"Disclaimer & Safety",hi:"अस्वीकरण और सुरक्षा",gu:"અસ્વીકરણ અને સુરક્ષા",mr:"अस्वीकरण आणि सुरक्षा"},dclSetSub:{en:"Read the safety terms again",hi:"सुरक्षा शर्तें फिर से पढ़ें",gu:"સુરક્ષાની શરતો ફરી વાંચો",mr:"सुरक्षा अटी पुन्हा वाचा"},
 goodFor:{en:'Good for:',hi:'इनमें लाभकारी:',gu:'આમાં ઉપયોગી:',mr:'यासाठी उपयुक्त:',pa:'ਇਸ ਲਈ ਲਾਭਦਾਇਕ:'},
 safetyNote:{en:'Safety note',hi:'सुरक्षा सूचना',gu:'સલામતી સૂચના',mr:'सुरक्षा सूचना',pa:'ਸੁਰੱਖਿਆ ਸੂਚਨਾ'},
 bodySafe:{en:'These are general wellness suggestions, not treatments or cures. People with severe pain, recent injuries, slipped discs, or significant joint problems should seek medical advice before practising. Pregnancy requires appropriate modifications and qualified guidance. Never force a stretch or continue a pose that causes pain, numbness or dizziness.',hi:'ये सामान्य वेलनेस सुझाव हैं, इलाज नहीं। गंभीर दर्द, हाल की चोट, स्लिप डिस्क या जोड़ों की गंभीर समस्या हो तो अभ्यास से पहले डॉक्टर की सलाह लें। गर्भावस्था में उचित बदलाव और योग्य मार्गदर्शन ज़रूरी है। कभी भी ज़बरदस्ती खिंचाव न करें, और दर्द, सुन्नपन या चक्कर आने पर आसन तुरंत रोक दें।',gu:'આ સામાન્ય વેલનેસ સૂચનો છે, સારવાર નથી. ગંભીર દુખાવો, તાજેતરની ઈજા, સ્લિપ ડિસ્ક કે સાંધાની ગંભીર તકલીફ હોય તો અભ્યાસ પહેલાં ડૉક્ટરની સલાહ લો. ગર્ભાવસ્થામાં યોગ્ય ફેરફાર અને લાયક માર્ગદર્શન જરૂરી છે. ક્યારેય જબરદસ્તી ખેંચાણ ન કરો, અને દુખાવો, ખાલી ચડવી કે ચક્કર આવે તો આસન તરત બંધ કરો.',mr:'या सामान्य वेलनेस सूचना आहेत, उपचार नाहीत. तीव्र वेदना, अलीकडील दुखापत, स्लिप डिस्क किंवा सांध्यांचा गंभीर त्रास असल्यास सरावापूर्वी डॉक्टरांचा सल्ला घ्या. गर्भावस्थेत योग्य बदल आणि पात्र मार्गदर्शन आवश्यक आहे. कधीही जबरदस्तीने ताण देऊ नका, आणि वेदना, बधिरपणा किंवा चक्कर आल्यास आसन लगेच थांबवा.',pa:"ਇਹ ਆਮ ਵੈਲਨੈੱਸ ਸੁਝਾਅ ਹਨ, ਇਲਾਜ ਨਹੀਂ। ਗੰਭੀਰ ਦਰਦ, ਹਾਲੀਆ ਸੱਟ, ਸਲਿੱਪ ਡਿਸਕ ਜਾਂ ਜੋੜਾਂ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਅਭਿਆਸ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ। ਗਰਭ-ਅਵਸਥਾ ਵਿੱਚ ਢੁਕਵੇਂ ਬਦਲਾਅ ਅਤੇ ਯੋਗ ਮਾਰਗਦਰਸ਼ਨ ਜ਼ਰੂਰੀ ਹੈ। ਕਦੇ ਵੀ ਜ਼ਬਰਦਸਤੀ ਖਿੱਚ ਨਾ ਕਰੋ, ਅਤੇ ਦਰਦ, ਸੁੰਨਪਨ ਜਾਂ ਚੱਕਰ ਆਉਣ 'ਤੇ ਆਸਣ ਤੁਰੰਤ ਰੋਕ ਦਿਓ।"},
@@ -820,7 +839,7 @@ function go(id){
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
-  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();
+  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='discl')renderDisc();else if(dclOn)dclStop();
   if(id==='progress')renderStats();
   window.scrollTo(0,0);
 }
@@ -834,7 +853,7 @@ function renderLangs(){
 function pickLang(id){pick=id;L=id;applyText();renderLangs()}
 $('langgo').onclick=()=>{
   try{localStorage.setItem('yw_lang',L);var seen=localStorage.getItem('yw_seen');localStorage.setItem('yw_seen','1')}catch(e){}
-  go(seen?'home':'welcome');
+  const nx=seen?'home':'welcome';if(dclOK())go(nx);else openDisc(true,nx);
 };
 
 /* ---------- home ---------- */
@@ -860,6 +879,27 @@ function renderList(){
     <div class="meta"><span class="tagx">⏱ ${dur(LV?LV[a[0]].dur:a[6])}</span>${LV?`<span class="tagx ${chip}">${T(chip)}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}${ADV[a[0]]?`<span class="tagx adv">+ ${T('adv')}</span>`:''}`}</div></div>
     <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
 }
+
+/* ---------- disclaimer ---------- */
+const DCL={"en": {"title": "Before You Begin", "h": "🙏 Before You Begin — Please Read Carefully", "intro": "This Yoga & Wellness app is for general wellness and educational purposes only. It is not medical advice, diagnosis or treatment, and it does not replace a doctor, physiotherapist or certified yoga teacher.", "agree": "By using this app, you agree that:", "pts": [["Practise within your own capacity.", "Every body is different. Do each asana and pranayama only as far as is comfortable for you. Never force, strain or compare yourself with the pictures."], ["Consult your doctor first", "if you are pregnant, elderly, recovering from surgery or injury, or have any medical condition, such as high or low blood pressure, heart disease, diabetes, asthma or other breathing problems, epilepsy, hernia, or spine, joint or eye problems."], ["Stop immediately", "if you feel pain, dizziness, breathlessness, chest discomfort, numbness or any unusual symptom. Seek medical help if it does not settle."], ["Read the precautions", "shown on every asana and pranayama card before practising."], ["Practise safely:", "on an empty or light stomach, on a non-slip mat, in a clean and airy space, without distractions. Never do breath-holding or forceful breathing while driving, in water, or standing at a height."], ["Begin at Beginner level", "and move to Intermediate or Advanced only when you are fully comfortable. Learning under a qualified yoga teacher is strongly recommended."], ["Children", "should practise only under adult supervision."], ["The \"Good for\" suggestions", "are general guidance only and are not a cure for any disease."]], "risk": "You practise entirely at your own risk and responsibility. Abode Digital Technology, the app developers and content creators are not responsible or liable for any injury, health problem, loss or damage arising directly or indirectly from the use of this app or its content.", "tick": "I have read and understood the above, and I agree to practise at my own risk.", "btn": "I Agree & Continue", "set": "Disclaimer & Safety", "setsub": "Read the safety terms again", "pl": "Practise within your capacity. Stop if you feel pain or dizziness."}, "hi": {"title": "शुरू करने से पहले", "h": "🙏 शुरू करने से पहले — कृपया ध्यान से पढ़ें", "intro": "यह योग और वेलनेस ऐप केवल सामान्य स्वास्थ्य और जानकारी के उद्देश्य से है। यह चिकित्सा सलाह, निदान या इलाज नहीं है, और यह डॉक्टर, फिज़ियोथेरेपिस्ट या प्रमाणित योग शिक्षक का विकल्प नहीं है।", "agree": "इस ऐप का उपयोग करके आप सहमत हैं कि:", "pts": [["अपनी क्षमता के अनुसार ही अभ्यास करें।", "हर शरीर अलग होता है। हर आसन और प्राणायाम उतना ही करें जितना आपके लिए आरामदायक हो। कभी ज़ोर न लगाएँ, खिंचाव न डालें और चित्रों से अपनी तुलना न करें।"], ["पहले अपने डॉक्टर से सलाह लें", "यदि आप गर्भवती हैं, बुज़ुर्ग हैं, सर्जरी या चोट से ठीक हो रहे हैं, या कोई बीमारी है, जैसे उच्च या निम्न रक्तचाप, हृदय रोग, मधुमेह, दमा या साँस की अन्य समस्या, मिर्गी, हर्निया, या रीढ़, जोड़ों या आँखों की समस्या।"], ["तुरंत रुक जाएँ", "यदि दर्द, चक्कर, साँस फूलना, छाती में असहजता, सुन्नपन या कोई असामान्य लक्षण महसूस हो। ठीक न हो तो चिकित्सा सहायता लें।"], ["सावधानियाँ पढ़ें", "जो हर आसन और प्राणायाम कार्ड पर दी गई हैं, अभ्यास से पहले।"], ["सुरक्षित अभ्यास करें:", "खाली या हल्के पेट, फिसलन रहित मैट पर, साफ़ और हवादार जगह में, बिना ध्यान भटकाए। गाड़ी चलाते समय, पानी में या ऊँचाई पर खड़े होकर कभी श्वास न रोकें और न ज़ोरदार श्वास लें।"], ["शुरुआती स्तर से शुरू करें", "और पूरी तरह सहज होने पर ही मध्यम या उन्नत स्तर पर जाएँ। योग्य योग शिक्षक के मार्गदर्शन में सीखना बेहतर है।"], ["बच्चे", "केवल बड़ों की निगरानी में ही अभ्यास करें।"], ["\"इनमें लाभकारी\" सुझाव", "केवल सामान्य मार्गदर्शन हैं, किसी बीमारी का इलाज नहीं।"]], "risk": "आप पूरी तरह अपने जोखिम और ज़िम्मेदारी पर अभ्यास करते हैं। इस ऐप या इसकी सामग्री के उपयोग से प्रत्यक्ष या अप्रत्यक्ष रूप से होने वाली किसी भी चोट, स्वास्थ्य समस्या, हानि या नुकसान के लिए Abode Digital Technology, ऐप डेवलपर और सामग्री निर्माता ज़िम्मेदार या उत्तरदायी नहीं हैं।", "tick": "मैंने ऊपर लिखी बातें पढ़ और समझ ली हैं, और मैं अपने जोखिम पर अभ्यास करने के लिए सहमत हूँ।", "btn": "मैं सहमत हूँ और आगे बढ़ें", "set": "अस्वीकरण और सुरक्षा", "setsub": "सुरक्षा शर्तें फिर से पढ़ें", "pl": "अपनी क्षमता के अनुसार अभ्यास करें। दर्द या चक्कर हो तो रुक जाएँ।"}, "gu": {"title": "શરૂ કરતા પહેલાં", "h": "🙏 શરૂ કરતા પહેલાં — કૃપા કરીને ધ્યાનથી વાંચો", "intro": "આ યોગ અને વેલનેસ એપ માત્ર સામાન્ય સ્વાસ્થ્ય અને માહિતીના હેતુ માટે છે. તે તબીબી સલાહ, નિદાન કે સારવાર નથી, અને તે ડૉક્ટર, ફિઝિયોથેરાપિસ્ટ કે પ્રમાણિત યોગ શિક્ષકનો વિકલ્પ નથી.", "agree": "આ એપનો ઉપયોગ કરીને તમે સંમત થાઓ છો કે:", "pts": [["તમારી ક્ષમતા મુજબ જ અભ્યાસ કરો.", "દરેક શરીર અલગ હોય છે. દરેક આસન અને પ્રાણાયામ એટલું જ કરો જેટલું તમારા માટે આરામદાયક હોય. ક્યારેય જોર ન કરો, તાણ ન આપો અને ચિત્રો સાથે તમારી તુલના ન કરો."], ["પહેલાં તમારા ડૉક્ટરની સલાહ લો", "જો તમે ગર્ભવતી હો, વૃદ્ધ હો, સર્જરી કે ઈજામાંથી સાજા થઈ રહ્યા હો, અથવા કોઈ બીમારી હોય, જેમ કે હાઈ કે લો બ્લડ પ્રેશર, હૃદય રોગ, ડાયાબિટીસ, દમ કે શ્વાસની અન્ય સમસ્યા, વાઈ, હર્નિયા, અથવા કરોડ, સાંધા કે આંખની સમસ્યા."], ["તરત જ બંધ કરો", "જો દુખાવો, ચક્કર, શ્વાસ ચડવો, છાતીમાં અસુવિધા, ખાલી ચડવી કે કોઈ અસામાન્ય લક્ષણ લાગે. સારું ન થાય તો તબીબી મદદ લો."], ["સાવચેતીઓ વાંચો", "જે દરેક આસન અને પ્રાણાયામ કાર્ડ પર આપેલી છે, અભ્યાસ પહેલાં."], ["સુરક્ષિત રીતે અભ્યાસ કરો:", "ખાલી કે હળવા પેટે, લપસે નહીં તેવી મેટ પર, સ્વચ્છ અને હવાદાર જગ્યામાં, ધ્યાન ભટક્યા વગર. વાહન ચલાવતી વખતે, પાણીમાં કે ઊંચાઈ પર ઊભા રહીને ક્યારેય શ્વાસ ન રોકો કે જોરદાર શ્વાસ ન લો."], ["શરૂઆતી સ્તરથી શરૂ કરો", "અને સંપૂર્ણ સહજ થાઓ ત્યારે જ મધ્યમ કે ઉન્નત સ્તરે જાઓ. યોગ્ય યોગ શિક્ષકના માર્ગદર્શન હેઠળ શીખવું વધુ સારું છે."], ["બાળકો", "માત્ર મોટાઓની દેખરેખ હેઠળ જ અભ્યાસ કરે."], ["\"આમાં ઉપયોગી\" સૂચનો", "માત્ર સામાન્ય માર્ગદર્શન છે, કોઈ બીમારીનો ઈલાજ નથી."]], "risk": "તમે સંપૂર્ણપણે તમારા પોતાના જોખમ અને જવાબદારી પર અભ્યાસ કરો છો. આ એપ કે તેની સામગ્રીના ઉપયોગથી પ્રત્યક્ષ કે પરોક્ષ રીતે થતી કોઈપણ ઈજા, સ્વાસ્થ્ય સમસ્યા, હાનિ કે નુકસાન માટે Abode Digital Technology, એપ ડેવલપર્સ અને સામગ્રી બનાવનારા જવાબદાર નથી.", "tick": "મેં ઉપરની વાતો વાંચી અને સમજી છે, અને હું મારા પોતાના જોખમે અભ્યાસ કરવા સંમત છું.", "btn": "હું સંમત છું અને આગળ વધો", "set": "અસ્વીકરણ અને સુરક્ષા", "setsub": "સુરક્ષાની શરતો ફરી વાંચો", "pl": "તમારી ક્ષમતા મુજબ અભ્યાસ કરો. દુખાવો કે ચક્કર આવે તો બંધ કરો."}, "mr": {"title": "सुरू करण्यापूर्वी", "h": "🙏 सुरू करण्यापूर्वी — कृपया काळजीपूर्वक वाचा", "intro": "हे योग आणि वेलनेस ॲप फक्त सामान्य आरोग्य आणि माहितीच्या उद्देशाने आहे. हा वैद्यकीय सल्ला, निदान किंवा उपचार नाही, आणि हे डॉक्टर, फिजिओथेरपिस्ट किंवा प्रमाणित योग शिक्षकाची जागा घेत नाही.", "agree": "हे ॲप वापरून तुम्ही मान्य करता की:", "pts": [["तुमच्या क्षमतेनुसारच सराव करा.", "प्रत्येक शरीर वेगळे असते. प्रत्येक आसन आणि प्राणायाम तुम्हाला आरामदायक वाटेल तितकेच करा. कधीही जोर लावू नका, ताण देऊ नका आणि चित्रांशी स्वतःची तुलना करू नका."], ["आधी तुमच्या डॉक्टरांचा सल्ला घ्या", "जर तुम्ही गर्भवती असाल, वृद्ध असाल, शस्त्रक्रिया किंवा दुखापतीतून बरे होत असाल, किंवा कोणताही आजार असेल, जसे उच्च किंवा कमी रक्तदाब, हृदयरोग, मधुमेह, दमा किंवा श्वसनाचा इतर त्रास, अपस्मार, हर्निया, किंवा मणका, सांधे किंवा डोळ्यांचा त्रास."], ["लगेच थांबा", "जर वेदना, चक्कर, धाप, छातीत अस्वस्थता, बधिरपणा किंवा कोणतेही असामान्य लक्षण जाणवले. बरे न वाटल्यास वैद्यकीय मदत घ्या."], ["सावधगिरी वाचा", "जी प्रत्येक आसन आणि प्राणायाम कार्डवर दिली आहे, सरावापूर्वी."], ["सुरक्षितपणे सराव करा:", "रिकाम्या किंवा हलक्या पोटी, न घसरणाऱ्या मॅटवर, स्वच्छ आणि हवेशीर जागेत, लक्ष विचलित न होता. गाडी चालवताना, पाण्यात किंवा उंचावर उभे राहून कधीही श्वास रोखू नका किंवा जोरदार श्वसन करू नका."], ["नवशिके स्तरापासून सुरुवात करा", "आणि पूर्ण सहज झाल्यावरच मध्यम किंवा प्रगत स्तरावर जा. पात्र योग शिक्षकांच्या मार्गदर्शनाखाली शिकणे अधिक चांगले."], ["मुलांनी", "फक्त मोठ्यांच्या देखरेखीखालीच सराव करावा."], ["\"यासाठी उपयुक्त\" सूचना", "फक्त सामान्य मार्गदर्शन आहेत, कोणत्याही आजारावरील उपचार नाहीत."]], "risk": "तुम्ही पूर्णपणे तुमच्या स्वतःच्या जोखमीवर आणि जबाबदारीवर सराव करता. या ॲपच्या किंवा त्यातील माहितीच्या वापरामुळे प्रत्यक्ष किंवा अप्रत्यक्षपणे होणाऱ्या कोणत्याही दुखापत, आरोग्य समस्या, हानी किंवा नुकसानासाठी Abode Digital Technology, ॲप डेव्हलपर्स आणि माहिती तयार करणारे जबाबदार नाहीत.", "tick": "मी वरील मजकूर वाचला आणि समजून घेतला आहे, आणि मी माझ्या स्वतःच्या जोखमीवर सराव करण्यास सहमत आहे.", "btn": "मी सहमत आहे आणि पुढे चला", "set": "अस्वीकरण आणि सुरक्षा", "setsub": "सुरक्षा अटी पुन्हा वाचा", "pl": "तुमच्या क्षमतेनुसार सराव करा. वेदना किंवा चक्कर आल्यास थांबा."}};
+let dclMode='read',dclNext='home',dclOn=false;
+const dclOK=()=>{try{return localStorage.getItem('yw_disc')==='1'}catch(e){return false}};
+function dclLines(){const d=DCL[L]||DCL.en;return [d.h.replace('🙏 ',''),d.intro,d.agree].concat(d.pts.map((p,i)=>`${i+1}. ${p[0]} ${p[1]}`)).concat([d.risk])}
+function dclStop(){try{speechSynthesis.cancel()}catch(e){}dclOn=false;const b=$('dclspk');if(b){b.className='';b.innerHTML='🔊 '+T('listen')}}
+function dclSpeak(){if(dclOn){dclStop();return}if(!window.speechSynthesis)return;const ln=dclLines(),v=pickVoice();
+  const nv=(speechSynthesis.getVoices()||[]).length;if(!v&&nv&&L!=='en')toast(T('noVoice'));
+  try{speechSynthesis.cancel()}catch(e){}dclOn=true;const b=$('dclspk');if(b){b.className='on';b.innerHTML='⏹ '+T('stopL')}
+  ln.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=VLANG[L];if(v)u.voice=v;u.rate=.9;if(i===ln.length-1){u.onend=dclStop;u.onerror=dclStop}speechSynthesis.speak(u)})}
+function dclLang(id){dclStop();L=id;pick=id;try{localStorage.setItem('yw_lang',L)}catch(e){}applyText();renderDisc()}
+function renderDisc(){const d=DCL[L]||DCL.en;$('dcltitle').textContent=d.title;$('dclback').style.display=dclMode==='accept'?'none':'';
+  $('dclbody').innerHTML=(dclMode==='accept'?`<div class="dcll">${LANGS.filter(x=>DCL[x.id]).map(x=>`<button class="${x.id===L?'act':''}" onclick="dclLang('${x.id}')">${x.name}</button>`).join('')}</div>`:'')+
+   (window.speechSynthesis?`<div class="dcls"><button id="dclspk" class="${dclOn?'on':''}" onclick="dclSpeak()">${dclOn?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'')+
+   `<h3>${d.h}</h3><div class="lead">${d.intro}</div><b>${d.agree}</b><ol>${d.pts.map(p=>`<li><b>${p[0]}</b> ${p[1]}</li>`).join('')}</ol><div class="risk">${d.risk}</div>`;
+  $('dclfoot').style.display=dclMode==='accept'?'':'none';
+  if(dclMode==='accept')$('dclfoot').innerHTML=`<label><input type="checkbox" id="dclchk" onchange="$('dclgo').disabled=!this.checked"><span>${d.tick}</span></label><button class="go" id="dclgo" disabled onclick="dclAccept()">${d.btn}</button>`;
+}
+function openDisc(accept,next){dclMode=accept?'accept':'read';dclNext=next||'home';go('discl')}
+function dclAccept(){if(!$('dclchk').checked)return;try{localStorage.setItem('yw_disc','1')}catch(e){}dclStop();go(dclNext)}
 
 /* ---------- select & practise table ---------- */
 let SEL=[],selTab='as';try{SEL=JSON.parse(localStorage.getItem('yw_sel')||'[]').filter(x=>AA.find(a=>a[0]===x.id))}catch(e){}
@@ -1315,6 +1355,8 @@ const HELP=[
  {en:'Tap "Pranayama" on the home screen. Tap any breathing practice to see its picture, Beginner, Intermediate and Advanced levels, Listen and a timer. More practices are coming soon.',hi:'होम स्क्रीन पर "प्राणायाम" दबाएँ। किसी भी श्वास अभ्यास को दबाकर उसका चित्र, शुरुआती, मध्यम और उन्नत स्तर, सुनें और टाइमर देखें। और अभ्यास जल्द आ रहे हैं।',gu:'હોમ સ્ક્રીન પર "પ્રાણાયામ" દબાવો. કોઈપણ શ્વાસ અભ્યાસ દબાવી તેનું ચિત્ર, શરૂઆત, મધ્યમ અને ઉન્નત સ્તર, સાંભળો અને ટાઈમર જુઓ. વધુ અભ્યાસ જલ્દી આવશે.',mr:'होम स्क्रीनवर "प्राणायाम" दाबा. कोणताही श्वसन सराव दाबून त्याचे चित्र, नवशिके, मध्यम आणि प्रगत स्तर, ऐका आणि टायमर पाहा. आणखी सराव लवकरच येत आहेत.'}],
 ['📋',{en:'Select & Practise',hi:'चुनें और अभ्यास करें',gu:'પસંદ કરો અને અભ્યાસ કરો',mr:'निवडा आणि सराव करा'},
  {en:'Tap "Select & Practise" on the home screen. Tap the circle next to each asana or pranayama you want; the number shows the order. Choose the level, check the time, then tap "Start" to practise them one after another. "+ Morning" adds them to your Morning Yoga.',hi:'होम स्क्रीन पर "चुनें और अभ्यास करें" दबाएँ। जो आसन या प्राणायाम चाहिए उसके पास का गोला दबाएँ; संख्या क्रम बताती है। स्तर चुनें, समय देखें, फिर एक के बाद एक अभ्यास के लिए "शुरू" दबाएँ। "+ सुबह" उन्हें सुबह के योग में जोड़ता है।',gu:'હોમ સ્ક્રીન પર "પસંદ કરો અને અભ્યાસ કરો" દબાવો. જોઈતા આસન કે પ્રાણાયામ પાસેનું વર્તુળ દબાવો; નંબર ક્રમ બતાવે છે. સ્તર પસંદ કરો, સમય જુઓ, પછી એક પછી એક અભ્યાસ માટે "શરૂ" દબાવો. "+ સવાર" તેમને સવારના યોગમાં ઉમેરે છે.',mr:'होम स्क्रीनवर "निवडा आणि सराव करा" दाबा. हव्या असलेल्या आसन किंवा प्राणायामाजवळचे वर्तुळ दाबा; क्रमांक क्रम दाखवतो. स्तर निवडा, वेळ पाहा, मग एकामागून एक सरावासाठी "सुरू" दाबा. "+ सकाळ" त्यांना सकाळच्या योगात जोडते.'}],
+['🛡️',{en:'Disclaimer & Safety',hi:'अस्वीकरण और सुरक्षा',gu:'અસ્વીકરણ અને સુરક્ષા',mr:'अस्वीकरण आणि सुरक्षा'},
+ {en:'When you first open the app, read the safety terms (or tap Listen), tick the box and tap "I Agree & Continue". You can read them again anytime in Settings → Disclaimer & Safety.',hi:'ऐप पहली बार खोलने पर सुरक्षा शर्तें पढ़ें (या सुनें दबाएँ), बॉक्स पर टिक करें और "मैं सहमत हूँ और आगे बढ़ें" दबाएँ। इन्हें कभी भी सेटिंग्स → अस्वीकरण और सुरक्षा में फिर से पढ़ सकते हैं।',gu:'એપ પહેલી વાર ખોલો ત્યારે સુરક્ષાની શરતો વાંચો (અથવા સાંભળો દબાવો), બોક્સ પર ટિક કરો અને "હું સંમત છું અને આગળ વધો" દબાવો. તેને ગમે ત્યારે સેટિંગ્સ → અસ્વીકરણ અને સુરક્ષામાં ફરી વાંચી શકો છો.',mr:'ॲप पहिल्यांदा उघडल्यावर सुरक्षा अटी वाचा (किंवा ऐका दाबा), बॉक्सवर टिक करा आणि "मी सहमत आहे आणि पुढे चला" दाबा. त्या कधीही सेटिंग्ज → अस्वीकरण आणि सुरक्षा मध्ये पुन्हा वाचू शकता.'}],
 ['🌅',{en:'Make your Morning Yoga',hi:'अपना सुबह का योग बनाएँ',gu:'તમારો સવારનો યોગ બનાવો',mr:'तुमचा सकाळचा योग तयार करा',pa:'ਆਪਣਾ ਸਵੇਰ ਦਾ ਯੋਗ ਬਣਾਓ'},
  {en:'Tap "+ Choose asanas" on the home card and tick the asanas you want. You can also tap "+ Add to Morning Yoga" on any asana screen. Use − / + to set the time, ▲ ▼ to change the order and ✕ to remove.',hi:'होम कार्ड पर "+ आसन चुनें" दबाएँ और अपने आसन पर टिक करें। किसी भी आसन की स्क्रीन पर "+ सुबह के योग में जोड़ें" भी दबा सकते हैं। समय के लिए − / +, क्रम बदलने के लिए ▲ ▼ और हटाने के लिए ✕ दबाएँ।',gu:'હોમ કાર્ડ પર "+ આસન પસંદ કરો" દબાવો અને તમારા આસન પર ટિક કરો. કોઈપણ આસનની સ્ક્રીન પર "+ સવારના યોગમાં ઉમેરો" પણ દબાવી શકો. સમય માટે − / +, ક્રમ બદલવા ▲ ▼ અને કાઢવા ✕ દબાવો.',mr:'होम कार्डवर "+ आसने निवडा" दाबा आणि हवी ती आसने टिक करा. कोणत्याही आसनाच्या स्क्रीनवर "+ सकाळच्या योगात जोडा" हेही दाबू शकता. वेळेसाठी − / +, क्रम बदलण्यासाठी ▲ ▼ आणि काढण्यासाठी ✕ दाबा.',pa:'ਹੋਮ ਕਾਰਡ \'ਤੇ "+ ਆਸਣ ਚੁਣੋ" ਦਬਾਓ ਅਤੇ ਆਪਣੇ ਆਸਣਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋ। ਕਿਸੇ ਵੀ ਆਸਣ ਦੀ ਸਕ੍ਰੀਨ \'ਤੇ "+ ਸਵੇਰ ਦੇ ਯੋਗ ਵਿੱਚ ਜੋੜੋ" ਵੀ ਦਬਾ ਸਕਦੇ ਹੋ। ਸਮੇਂ ਲਈ − / +, ਕ੍ਰਮ ਬਦਲਣ ਲਈ ▲ ▼ ਅਤੇ ਹਟਾਉਣ ਲਈ ✕ ਦਬਾਓ।'}],
 ['🩺',{en:'Yoga for My Body',hi:'मेरे शरीर के लिए योग',gu:'મારા શરીર માટે યોગ',mr:'माझ्या शरीरासाठी योग',pa:'ਮੇਰੇ ਸਰੀਰ ਲਈ ਯੋਗ'},
@@ -1357,7 +1399,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
 // reuse splash logo on language screen
 document.querySelector('.langhead .logo').outerHTML=document.querySelector('#splash .logo').outerHTML.replace('id="sun"','id="sun2"').replace('url(#sun)','url(#sun2)');
 pick=L;renderLangs();applyText();
-setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}go(saved?'home':'language')},1800);
+setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}if(!saved)go('language');else if(dclOK())go('home');else openDisc(true,'home')},1800);
 </script>
 </body>
 </html>
