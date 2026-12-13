@@ -25,6 +25,11 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 /* splash */
 #splash{background:radial-gradient(circle at 50% 38%,#3c4bc0 0,#1e2a78 60%,#141c55 100%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #splash.on{display:flex}
+#splash .byline{margin-top:34px;font-size:15px;font-weight:700;opacity:.9}
+#splash .bylogo{margin-top:10px;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}#splash .bylogo img{display:block;width:190px}
+.copy{font-size:12px;text-align:center;padding:6px 16px 14px;color:var(--muted)}#splash .copy{color:#fff;opacity:.7;padding:0;margin-top:14px}
+.cocard{text-align:center;padding:16px 16px 4px}.cocard .by{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.cocard img{width:88%;max-width:330px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .logo{width:132px;height:132px;filter:drop-shadow(0 8px 24px rgba(245,158,11,.45))}
 #splash h1{font-size:34px;margin-top:22px;letter-spacing:.5px}
 #splash p{opacity:.85;margin-top:8px;font-size:15px;max-width:290px}
@@ -234,6 +239,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .dclf label{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;margin-bottom:10px}.dclf input{width:22px;height:22px;flex:none;margin-top:1px}
 .dclf .go{width:100%;padding:14px;border-radius:14px;border:0;background:#16a34a;color:#fff;font-weight:800;font-size:16px}.dclf .go:disabled{opacity:.4}
 .dcls{display:flex;margin:0 0 12px}.dcls button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:12px;font-weight:700;font-size:15px;border:0}.dcls button.on{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.dclok{display:flex;align-items:center;gap:8px;width:calc(100% - 32px);margin:12px 16px 26px;position:relative;z-index:1;padding:9px 12px;border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;font-size:13px;font-weight:700;text-align:left}.dclok span{flex:1}.dclok i{font-style:normal;color:#15803d;text-decoration:underline;white-space:nowrap}
 .pl-safe{text-align:center;font-size:12.5px;opacity:.75;padding:4px 20px 0}
 .lsn{display:flex;gap:10px;margin:12px 16px 0}
 .lsn button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1e2a78,#3442a8);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #141c55}
@@ -266,6 +272,9 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
   <h1 data-t="app"></h1>
   <p data-t="tagline"></p>
   <div class="dots"><i></i><i></i><i></i></div>
+  <div class="byline" data-t="designedBy"></div>
+  <div class="bylogo"><img src="img/abode-logo.jpg" alt="Abode Digital Technology"></div>
+  <div class="copy">© 2026 Abode Digital Technology - All rights reserved.</div>
 </section>
 
 <!-- 2. LANGUAGE -->
@@ -306,10 +315,13 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
       <button class="pill help" onclick="go('help')">❓ <span data-t="helpBtn"></span></button></div>
     </div>
   </div>
+  <button class="dclok" id="dclok" onclick="openDisc(false)"></button>
   <div class="today" id="todaycard"></div>
   <div class="sect" data-t="explore"></div>
   <div class="grid" id="tiles"></div>
+  <div class="cocard"><div class="by" data-t="designedBy"></div><a href="mailto:abodedigitaltech@gmail.com"><img src="img/abode-card.jpg" alt="Abode Digital Technology, Ajay Raval, C.E.O, abodedigitaltech@gmail.com, India 9860046593"></a></div>
   <div class="disc" data-t="disclaimer"></div>
+  <div class="copy">© 2026 Abode Digital Technology - All rights reserved.</div>
 </section>
 
 <!-- 5. LIBRARY -->
@@ -460,6 +472,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 <section id="settings" class="screen"><div class="top"><h2 data-t="nav5"></h2></div>
   <div class="list"><button class="item" onclick="go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button>
   <button class="item" onclick="openDisc(false)"><span style="font-size:26px;padding:8px">🛡️</span><div class="t"><b data-t="dclSet"></b><div class="loc" data-t="dclSetSub"></div></div>›</button></div>
+  <div class="copy" style="padding-top:18px">© 2026 Abode Digital Technology - All rights reserved.</div>
 </section>
 
 <nav class="nav" id="nav">
@@ -530,6 +543,10 @@ selN:{en:'selected',hi:'चुने गए',gu:'પસંદ કર્યા',m
 selStart:{en:'▶ Start',hi:'▶ शुरू',gu:'▶ શરૂ',mr:'▶ सुरू'},selAddM:{en:'+ Morning',hi:'+ सुबह',gu:'+ સવાર',mr:'+ सकाळ'},
 selNone:{en:'Nothing selected yet',hi:'अभी कुछ नहीं चुना',gu:'હજુ કંઈ પસંદ નથી',mr:'अजून काही निवडले नाही'},
 plSafe:{en:"Practise within your capacity. Stop if you feel pain or dizziness.",hi:"अपनी क्षमता के अनुसार अभ्यास करें। दर्द या चक्कर हो तो रुक जाएँ।",gu:"તમારી ક્ષમતા મુજબ અભ્યાસ કરો. દુખાવો કે ચક્કર આવે તો બંધ કરો.",mr:"तुमच्या क्षमतेनुसार सराव करा. वेदना किंवा चक्कर आल्यास थांबा."},dclSet:{en:"Disclaimer & Safety",hi:"अस्वीकरण और सुरक्षा",gu:"અસ્વીકરણ અને સુરક્ષા",mr:"अस्वीकरण आणि सुरक्षा"},dclSetSub:{en:"Read the safety terms again",hi:"सुरक्षा शर्तें फिर से पढ़ें",gu:"સુરક્ષાની શરતો ફરી વાંચો",mr:"सुरक्षा अटी पुन्हा वाचा"},
+dclDone:{en:'You have confirmed the disclaimer on',hi:'आपने अस्वीकरण की पुष्टि की:',gu:'તમે અસ્વીકરણની પુષ્ટિ કરી:',mr:'तुम्ही अस्वीकरणाची पुष्टी केली:'},
+dclDone0:{en:'You have confirmed the disclaimer',hi:'आपने अस्वीकरण की पुष्टि की है',gu:'તમે અસ્વીકરણની પુષ્ટિ કરી છે',mr:'तुम्ही अस्वीकरणाची पुष्टी केली आहे'},
+dclRead:{en:'Read',hi:'पढ़ें',gu:'વાંચો',mr:'वाचा'},
+designedBy:{en:'App Designed and Developed By',hi:'ऐप डिज़ाइन और डेवलप किया गया',gu:'એપ ડિઝાઇન અને ડેવલપ કરનાર',mr:'ॲप डिझाइन आणि डेव्हलप केले'},
 goodFor:{en:'Good for:',hi:'इनमें लाभकारी:',gu:'આમાં ઉપયોગી:',mr:'यासाठी उपयुक्त:',pa:'ਇਸ ਲਈ ਲਾਭਦਾਇਕ:'},
 safetyNote:{en:'Safety note',hi:'सुरक्षा सूचना',gu:'સલામતી સૂચના',mr:'सुरक्षा सूचना',pa:'ਸੁਰੱਖਿਆ ਸੂਚਨਾ'},
 bodySafe:{en:'These are general wellness suggestions, not treatments or cures. People with severe pain, recent injuries, slipped discs, or significant joint problems should seek medical advice before practising. Pregnancy requires appropriate modifications and qualified guidance. Never force a stretch or continue a pose that causes pain, numbness or dizziness.',hi:'ये सामान्य वेलनेस सुझाव हैं, इलाज नहीं। गंभीर दर्द, हाल की चोट, स्लिप डिस्क या जोड़ों की गंभीर समस्या हो तो अभ्यास से पहले डॉक्टर की सलाह लें। गर्भावस्था में उचित बदलाव और योग्य मार्गदर्शन ज़रूरी है। कभी भी ज़बरदस्ती खिंचाव न करें, और दर्द, सुन्नपन या चक्कर आने पर आसन तुरंत रोक दें।',gu:'આ સામાન્ય વેલનેસ સૂચનો છે, સારવાર નથી. ગંભીર દુખાવો, તાજેતરની ઈજા, સ્લિપ ડિસ્ક કે સાંધાની ગંભીર તકલીફ હોય તો અભ્યાસ પહેલાં ડૉક્ટરની સલાહ લો. ગર્ભાવસ્થામાં યોગ્ય ફેરફાર અને લાયક માર્ગદર્શન જરૂરી છે. ક્યારેય જબરદસ્તી ખેંચાણ ન કરો, અને દુખાવો, ખાલી ચડવી કે ચક્કર આવે તો આસન તરત બંધ કરો.',mr:'या सामान्य वेलनेस सूचना आहेत, उपचार नाहीत. तीव्र वेदना, अलीकडील दुखापत, स्लिप डिस्क किंवा सांध्यांचा गंभीर त्रास असल्यास सरावापूर्वी डॉक्टरांचा सल्ला घ्या. गर्भावस्थेत योग्य बदल आणि पात्र मार्गदर्शन आवश्यक आहे. कधीही जबरदस्तीने ताण देऊ नका, आणि वेदना, बधिरपणा किंवा चक्कर आल्यास आसन लगेच थांबवा.',pa:"ਇਹ ਆਮ ਵੈਲਨੈੱਸ ਸੁਝਾਅ ਹਨ, ਇਲਾਜ ਨਹੀਂ। ਗੰਭੀਰ ਦਰਦ, ਹਾਲੀਆ ਸੱਟ, ਸਲਿੱਪ ਡਿਸਕ ਜਾਂ ਜੋੜਾਂ ਦੀ ਗੰਭੀਰ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਅਭਿਆਸ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ। ਗਰਭ-ਅਵਸਥਾ ਵਿੱਚ ਢੁਕਵੇਂ ਬਦਲਾਅ ਅਤੇ ਯੋਗ ਮਾਰਗਦਰਸ਼ਨ ਜ਼ਰੂਰੀ ਹੈ। ਕਦੇ ਵੀ ਜ਼ਬਰਦਸਤੀ ਖਿੱਚ ਨਾ ਕਰੋ, ਅਤੇ ਦਰਦ, ਸੁੰਨਪਨ ਜਾਂ ਚੱਕਰ ਆਉਣ 'ਤੇ ਆਸਣ ਤੁਰੰਤ ਰੋਕ ਦਿਓ।"},
@@ -828,7 +845,7 @@ const $=id=>document.getElementById(id);
 const UNITS={hi:[['each side','हर तरफ़'],['sec','सेकंड'],['min','मिनट'],['rounds','राउंड']],gu:[['each side','દરેક બાજુ'],['sec','સેકન્ડ'],['min','મિનિટ'],['rounds','રાઉન્ડ']],mr:[['each side','प्रत्येक बाजू'],['sec','सेकंद'],['min','मिनिटे'],['rounds','फेऱ्या']],pa:[['each side','ਹਰ ਪਾਸੇ'],['sec','ਸਕਿੰਟ'],['min','ਮਿੰਟ'],['rounds','ਗੇੜ']]};
 const dur=d=>(UNITS[L]||[]).reduce((t,[a,b])=>t.replace(a,b),d);
 
-function applyText(){
+function applyText(){try{renderDclOk()}catch(e){}
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
   $('q').placeholder=T('search');
@@ -847,7 +864,7 @@ function go(id){
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
-  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='discl')renderDisc();else if(dclOn)dclStop();
+  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='home')renderDclOk();if(id==='discl')renderDisc();else if(dclOn)dclStop();
   if(id==='progress')renderStats();
   window.scrollTo(0,0);
 }
@@ -902,12 +919,17 @@ function dclLang(id){dclStop();L=id;pick=id;try{localStorage.setItem('yw_lang',L
 function renderDisc(){const d=DCL[L]||DCL.en;$('dcltitle').textContent=d.title;$('dclback').style.display=dclMode==='accept'?'none':'';
   $('dclbody').innerHTML=(dclMode==='accept'?`<div class="dcll">${LANGS.filter(x=>DCL[x.id]).map(x=>`<button class="${x.id===L?'act':''}" onclick="dclLang('${x.id}')">${x.name}</button>`).join('')}</div>`:'')+
    (window.speechSynthesis?`<div class="dcls"><button id="dclspk" class="${dclOn?'on':''}" onclick="dclSpeak()">${dclOn?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'')+
-   `<h3>${d.h}</h3><div class="lead">${d.intro}</div><b>${d.agree}</b><ol>${d.pts.map(p=>`<li><b>${p[0]}</b> ${p[1]}</li>`).join('')}</ol><div class="risk">${d.risk}</div>`;
+   `<h3>${d.h}</h3><div class="lead">${d.intro}</div><b>${d.agree}</b><ol>${d.pts.map(p=>`<li><b>${p[0]}</b> ${p[1]}</li>`).join('')}</ol><div class="risk">${d.risk}</div><div class="copy" style="padding-top:14px">© 2026 Abode Digital Technology - All rights reserved.</div>`;
   $('dclfoot').style.display=dclMode==='accept'?'':'none';
   if(dclMode==='accept')$('dclfoot').innerHTML=`<label><input type="checkbox" id="dclchk" onchange="$('dclgo').disabled=!this.checked"><span>${d.tick}</span></label><button class="go" id="dclgo" disabled onclick="dclAccept()">${d.btn}</button>`;
 }
+function renderDclOk(){const b=$('dclok');if(!b)return;if(!dclOK()){b.style.display='none';return}b.style.display='';
+  let at=null;try{at=localStorage.getItem('yw_disc_at')}catch(e){}
+  let txt=T('dclDone0');if(at){const d=new Date(at);const loc={en:'en-IN',hi:'hi-IN',gu:'gu-IN',mr:'mr-IN'}[L]||'en-IN';
+    txt=`${T('dclDone')} ${d.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})}, ${d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})}`}
+  b.innerHTML=`✅ <span>${txt}</span><i>${T('dclRead')} ›</i>`}
 function openDisc(accept,next){dclMode=accept?'accept':'read';dclNext=next||'home';go('discl')}
-function dclAccept(){if(!$('dclchk').checked)return;try{localStorage.setItem('yw_disc','1')}catch(e){}dclStop();go(dclNext)}
+function dclAccept(){if(!$('dclchk').checked)return;try{localStorage.setItem('yw_disc','1');localStorage.setItem('yw_disc_at',new Date().toISOString())}catch(e){}dclStop();go(dclNext)}
 
 /* ---------- select & practise table ---------- */
 let SEL=[],selTab='as';try{SEL=JSON.parse(localStorage.getItem('yw_sel')||'[]').filter(x=>AA.find(a=>a[0]===x.id))}catch(e){}
@@ -1413,7 +1435,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
 // reuse splash logo on language screen
 document.querySelector('.langhead .logo').outerHTML=document.querySelector('#splash .logo').outerHTML.replace('id="sun"','id="sun2"').replace('url(#sun)','url(#sun2)');
 pick=L;renderLangs();applyText();
-setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}if(!saved)go('language');else if(dclOK())go('home');else openDisc(true,'home')},1800);
+setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}if(!saved)go('language');else if(dclOK())go('home');else openDisc(true,'home')},3000);
 </script>
 </body>
 </html>
