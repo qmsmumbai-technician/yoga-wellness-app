@@ -1007,7 +1007,7 @@ const prSoon=(nm,sub)=>`<button class="item" style="opacity:.6" onclick="toast(T
 function renderPrana(){
   const G=prMode?PLIST.find(x=>x&&x.grp===prMode):null;
   if(G){$('prtitle').textContent=G.n[L]||G.n.en;$('prcount').textContent=G.items.length;
-    $('prlist').innerHTML=(G.grp==='other'?`<div class="prwarn"><b>⚠️</b><div>${T('otherWarn')}</div></div>`:'')+G.items.map(prItem).join('')+prSoon(T('soonMsg'),'');return}
+    $('prlist').innerHTML=(G.grp==='other'?`<div class="prwarn"><b>⚠️</b><div>${T('otherWarn')}</div></div>`:'')+G.items.map(prItem).join('');return}
   $('prtitle').textContent=T('s2');
   $('prcount').textContent=PLIST.reduce((t,x)=>t+(typeof x==='string'?1:(x.grp?x.items.length:0)),0);
   $('prlist').innerHTML=PLIST.map(x=>{
