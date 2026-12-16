@@ -85,6 +85,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tile b{font-size:15.5px;line-height:1.25;margin-top:10px}
 .tile.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:12px;min-height:0}
 .tile.wide b{margin:0}
+.tile.wu{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);align-items:center;text-align:center}.tile.wu b{margin-top:8px}
 
 /* bottom nav */
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:none;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
@@ -654,7 +655,6 @@ const TILES=[
  {k:'s2',ic:'🌬️',bg:'#dcfce7',fn:'openPr()'},
  {k:'s3',ic:'🕉️',bg:'#fef3c7',fn:'openMed()'},
  {k:'s11',ic:'✋',bg:'#fce7f3',fn:'openMudra()'},
- {k:'s4',ic:'🤸',bg:'#ffe4e6',fn:'openWu()'},
  {k:'s5',ic:'☀️',bg:'#ffedd5'},
  {k:'s6',ic:'🪑',bg:'#e0f2fe'},
  {k:'s7',ic:'🌙',bg:'#ede9fe'},
@@ -1026,7 +1026,7 @@ $('langgo').onclick=()=>{
 
 /* ---------- home ---------- */
 function renderTiles(){
-  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button>`+TILES.map(t=>`<button class="tile" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
+  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button><button class="tile wu" onclick="openWu()"><div class="ic" style="background:#ffe4e6">🤸</div><b>${T('s4')}</b></button>`+TILES.map(t=>`<button class="tile" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
 }
 
 /* ---------- library ---------- */
