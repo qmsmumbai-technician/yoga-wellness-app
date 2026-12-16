@@ -124,6 +124,20 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .ring{width:92px;height:92px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--indigo)}
+.mutabs{display:flex;gap:8px;padding:10px 16px 0}.mutabs button{flex:1;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}.mutabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.mucard{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid var(--line);font-size:15.5px;line-height:1.55}.mucard p{margin:4px 0 10px}.mucard ul{margin:4px 0 0;padding-left:20px}.mucard small{display:block;margin-top:8px;color:#64748b}
+.muwarn{font-size:14.5px;font-weight:600}.mukey{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mubdg{font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px;display:inline-block}
+.mulink{font-size:12.5px;border-radius:8px;padding:2px 8px;background:#fce7f3;color:#9d174d;font-weight:700;margin-left:4px}
+.muam{align-items:flex-start}.muam .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.muam .loc{white-space:normal;font-size:14px;line-height:1.45}
+.muth{width:66px;height:74px;object-fit:cover;border-radius:12px;flex:none;background:#fff7ed}
+.munoimg{display:grid;place-items:center;font-size:30px;background:#fff7ed;color:#9a3412;text-align:center;line-height:1}.munoimg small{font-size:11px;display:block}
+.mupic{margin:12px 16px 0;text-align:center}.mubig{width:100%;max-width:340px;aspect-ratio:1;object-fit:contain;border-radius:20px;background:#fff7ed;border:1px solid var(--line)}
+div.mubig{display:grid;place-items:center;margin:auto;font-size:80px}div.mubig small{font-size:16px}
+.lsnb{display:block;margin:12px auto 0;background:#4f46e5;color:#fff;border-radius:14px;padding:11px 26px;font-weight:700;font-size:16px}
+.muol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}.munote{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:14.5px;font-weight:600}
+.muuse{margin-top:8px;font-size:14.5px}.muchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.muchips button{padding:7px 12px;border-radius:10px;background:#eef2ff;color:var(--indigo);font-weight:600}.muchips button.on{background:var(--leaf);color:#fff}
+.mutimer{display:flex;align-items:center;gap:16px}.mutv{font-size:34px;font-weight:800;min-width:96px;color:#15803d}
 .tbtns{display:flex;gap:8px;flex-wrap:wrap}
 .tbtns button{background:var(--leaf);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600}
 .tbtns button.sec{background:#eef2ff;color:var(--indigo)}
@@ -369,6 +383,23 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 </section>
 
 <!-- 6. ASANA DETAIL -->
+<!-- YOG MUDRA -->
+<section id="mudra" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="go('home')">‹</button>
+    <h2 style="flex:1">योग मुद्रा</h2>
+  </div></div>
+  <div class="mutabs" id="mutabs"></div>
+  <div class="list" id="mulist"></div>
+</section>
+<section id="mudrad" class="screen">
+  <div class="top"><div class="row">
+    <button class="back" onclick="muStop();go('mudra')">‹</button>
+    <div style="flex:1;min-width:0"><h2 id="muname"></h2><div id="musub" style="opacity:.85;font-size:14px"></div></div>
+  </div></div>
+  <div id="mubody"></div>
+</section>
+
 <section id="detail" class="screen">
   <div class="top"><div class="row">
     <button class="back" onclick="go(dback)">‹</button>
@@ -575,6 +606,7 @@ explore:{en:'Explore',hi:'देखें',gu:'જુઓ',mr:'पाहा',pa:'
 s1:{en:'Yoga Asanas',hi:'योगासन',gu:'યોગાસન',mr:'योगासने',pa:'ਯੋਗ ਆਸਣ'},
 s2:{en:'Pranayama',hi:'प्राणायाम',gu:'પ્રાણાયામ',mr:'प्राणायाम',pa:'ਪ੍ਰਾਣਾਯਾਮ'},
 s3:{en:'Meditation',hi:'ध्यान',gu:'ધ્યાન',mr:'ध्यान',pa:'ਧਿਆਨ'},
+s11:{en:'Yog Mudra',hi:'योग मुद्रा',gu:'યોગ મુદ્રા',mr:'योग मुद्रा',pa:'ਯੋਗ ਮੁਦਰਾ'},
 s4:{en:'Warm-up',hi:'वार्म-अप',gu:'વોર્મ-અપ',mr:'वॉर्म-अप',pa:'ਵਾਰਮ-ਅੱਪ'},
 s5:{en:'Surya Namaskar',hi:'सूर्य नमस्कार',gu:'સૂર્ય નમસ્કાર',mr:'सूर्यनमस्कार',pa:'ਸੂਰਜ ਨਮਸਕਾਰ'},
 s6:{en:'Yoga for Seniors',hi:'बुज़ुर्गों के लिए योग',gu:'વડીલો માટે યોગ',mr:'ज्येष्ठांसाठी योग',pa:'ਬਜ਼ੁਰਗਾਂ ਲਈ ਯੋਗ'},
@@ -614,6 +646,7 @@ const TILES=[
  {k:'s1',ic:'🧘',bg:'#e0e7ff',to:'library'},
  {k:'s2',ic:'🌬️',bg:'#dcfce7',fn:'openPr()'},
  {k:'s3',ic:'🕉️',bg:'#fef3c7',fn:'openMed()'},
+ {k:'s11',ic:'✋',bg:'#fce7f3',fn:'openMudra()'},
  {k:'s4',ic:'🤸',bg:'#ffe4e6'},
  {k:'s5',ic:'☀️',bg:'#ffedd5'},
  {k:'s6',ic:'🪑',bg:'#e0f2fe'},
@@ -950,9 +983,10 @@ function applyText(){try{renderDclOk()}catch(e){}
 }
 
 /* ---------- navigation ---------- */
-const NAVSCREENS=['home','library','prana','selt','progress','favs','settings','detail','morning','picker','mdone','help','body','problem'];
+const NAVSCREENS=['home','library','prana','selt','progress','favs','settings','detail','morning','picker','mdone','help','body','problem','mudra','mudrad'];
 function go(id){
   if(typeof stopListen==='function'&&speaking)stopListen();
+  if(typeof muStop==='function'&&muSpk)muStop();if(typeof muTReset==='function'&&id!=='mudrad'&&muT.id)muTReset();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
@@ -1561,6 +1595,8 @@ const HELP=[
  {en:'Tap "Yoga Asanas" or the Asanas tab below. Search by name, or tap any asana to see its full picture, how to do it, breathing, safety points and a practice timer.',hi:'"योगासन" या नीचे "आसन" टैब दबाएँ। नाम से खोजें, या किसी भी आसन को दबाकर उसका पूरा चित्र, करने का तरीका, साँस, सावधानियाँ और अभ्यास टाइमर देखें।',gu:'"યોગાસન" અથવા નીચે "આસન" ટેબ દબાવો. નામથી શોધો, અથવા કોઈપણ આસન દબાવીને તેનું પૂરું ચિત્ર, કરવાની રીત, શ્વાસ, સાવચેતી અને અભ્યાસ ટાઈમર જુઓ.',mr:'"योगासने" किंवा खालील "आसने" टॅब दाबा. नावाने शोधा, किंवा कोणतेही आसन दाबून त्याचे पूर्ण चित्र, करण्याची पद्धत, श्वास, खबरदारी आणि सराव टायमर पाहा.',pa:'"ਯੋਗ ਆਸਣ" ਜਾਂ ਹੇਠਾਂ "ਆਸਣ" ਟੈਬ ਦਬਾਓ। ਨਾਮ ਨਾਲ ਲੱਭੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਆਸਣ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਪੂਰੀ ਤਸਵੀਰ, ਕਰਨ ਦਾ ਤਰੀਕਾ, ਸਾਹ, ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਅਭਿਆਸ ਟਾਈਮਰ ਵੇਖੋ।'}],
 ['🌬️',{en:'Pranayama (breathing)',hi:'प्राणायाम (श्वास अभ्यास)',gu:'પ્રાણાયામ (શ્વાસ અભ્યાસ)',mr:'प्राणायाम (श्वसन सराव)'},
  {en:'Tap "Pranayama" on the home screen. Tap any breathing practice to see its picture, Beginner, Intermediate and Advanced levels, Listen and a timer.',hi:'होम स्क्रीन पर "प्राणायाम" दबाएँ। किसी भी श्वास अभ्यास को दबाकर उसका चित्र, शुरुआती, मध्यम और उन्नत स्तर, सुनें और टाइमर देखें।',gu:'હોમ સ્ક્રીન પર "પ્રાણાયામ" દબાવો. કોઈપણ શ્વાસ અભ્યાસ દબાવી તેનું ચિત્ર, શરૂઆત, મધ્યમ અને ઉન્નત સ્તર, સાંભળો અને ટાઈમર જુઓ.',mr:'होम स्क्रीनवर "प्राणायाम" दाबा. कोणताही श्वसन सराव दाबून त्याचे चित्र, नवशिके, मध्यम आणि प्रगत स्तर, ऐका आणि टायमर पाहा.'}],
+['✋',{en:'Yog Mudra',hi:'योग मुद्रा',gu:'યોગ મુદ્રા',mr:'योग मुद्रा',pa:'ਯੋਗ ਮੁਦਰਾ'},
+ {en:'Tap "Yog Mudra" on the home screen. See 17 hand mudras with picture, method, benefits, Listen and a timer. The "आसन में हाथ" tab shows how to keep your hands in each asana. This section is in Hindi.',hi:'होम स्क्रीन पर "योग मुद्रा" दबाएँ। 17 हस्त मुद्राएँ चित्र, विधि, लाभ, सुनें और टाइमर के साथ देखें। "आसन में हाथ" टैब में हर आसन में हाथ रखने का तरीका है। यह भाग हिंदी में है।',gu:'હોમ સ્ક્રીન પર "યોગ મુદ્રા" દબાવો. 17 હસ્ત મુદ્રાઓ ચિત્ર, વિધિ, લાભ, સાંભળો અને ટાઈમર સાથે જુઓ. "आसन में हाथ" ટેબમાં દરેક આસનમાં હાથ રાખવાની રીત છે. આ ભાગ હિન્દીમાં છે.',mr:'होम स्क्रीनवर "योग मुद्रा" दाबा. 17 हस्त मुद्रा चित्र, विधी, फायदे, ऐका आणि टायमरसह पाहा. "आसन में हाथ" टॅबमध्ये प्रत्येक आसनात हात कसे ठेवायचे ते आहे. हा भाग हिंदीत आहे.'}],
 ['📋',{en:'Select & Practise',hi:'चुनें और अभ्यास करें',gu:'પસંદ કરો અને અભ્યાસ કરો',mr:'निवडा आणि सराव करा'},
  {en:'Tap "Select & Practise" on the home screen. Tap the circle next to each asana or pranayama you want; the number shows the order. Choose the level, check the time, then tap "Start" to practise them one after another. "+ Morning" adds them to your Morning Yoga.',hi:'होम स्क्रीन पर "चुनें और अभ्यास करें" दबाएँ। जो आसन या प्राणायाम चाहिए उसके पास का गोला दबाएँ; संख्या क्रम बताती है। स्तर चुनें, समय देखें, फिर एक के बाद एक अभ्यास के लिए "शुरू" दबाएँ। "+ सुबह" उन्हें सुबह के योग में जोड़ता है।',gu:'હોમ સ્ક્રીન પર "પસંદ કરો અને અભ્યાસ કરો" દબાવો. જોઈતા આસન કે પ્રાણાયામ પાસેનું વર્તુળ દબાવો; નંબર ક્રમ બતાવે છે. સ્તર પસંદ કરો, સમય જુઓ, પછી એક પછી એક અભ્યાસ માટે "શરૂ" દબાવો. "+ સવાર" તેમને સવારના યોગમાં ઉમેરે છે.',mr:'होम स्क्रीनवर "निवडा आणि सराव करा" दाबा. हव्या असलेल्या आसन किंवा प्राणायामाजवळचे वर्तुळ दाबा; क्रमांक क्रम दाखवतो. स्तर निवडा, वेळ पाहा, मग एकामागून एक सरावासाठी "सुरू" दाबा. "+ सकाळ" त्यांना सकाळच्या योगात जोडते.'}],
 ['🛡️',{en:'Disclaimer & Safety',hi:'अस्वीकरण और सुरक्षा',gu:'અસ્વીકરણ અને સુરક્ષા',mr:'अस्वीकरण आणि सुरक्षा'},
@@ -1587,6 +1623,90 @@ const HELP=[
 function renderHelp(){
   $('helplist').innerHTML=HELP.map(([ic,t,b],i)=>`<div class="hcard ${ic==='⚠️'?'warn':''}"><div class="hi">${ic}</div><div><div class="hnum">${i+1} / ${HELP.length}</div><h3>${t[L]||t.en}</h3><p>${b[L]||b.en}</p></div></div>`).join('');
 }
+
+/* ---------- Yog Mudra (Hindi only) ---------- */
+const MU=[
+{id:'mu01',n:'ज्ञान मुद्रा',s:'Gyan Mudra',how:['अंगूठे और तर्जनी के सिरों को हल्के से मिलाएँ।','बाकी तीन उंगलियाँ सीधी और ढीली रखें।','हथेलियाँ ऊपर की ओर करके घुटनों पर रखें।'],ben:['एकाग्रता बढ़ाने में सहायक।','मन को शांत करने में मदद करती है।','ध्यान और प्राणायाम के लिए उपयुक्त।'],t:'10 – 30 मिनट, दिन में 1 – 2 बार',m:15,note:'चिन मुद्रा: उंगलियाँ ऐसी ही रखें, पर हथेलियाँ नीचे की ओर करके घुटनों पर रखें।',use:'पद्मासन, सुखासन, वज्रासन, नाड़ी शोधन (बायाँ हाथ)'},
+{id:'mu02',n:'प्राण मुद्रा',s:'Prana Mudra',how:['अंगूठे के सिरे को अनामिका और कनिष्ठा (छोटी उंगली) के सिरों से मिलाएँ।','तर्जनी और मध्यमा सीधी रखें।'],ben:['ताज़गी और स्फूर्ति का अहसास देती है।','थकान महसूस होने पर आराम देने में सहायक।','मन को स्थिर करने में मदद करती है।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10},
+{id:'mu03',n:'अपान मुद्रा',s:'Apana Mudra',how:['अंगूठे के सिरे को मध्यमा और अनामिका के सिरों से मिलाएँ।','तर्जनी और कनिष्ठा सीधी रखें।'],ben:['योग परंपरा में इसे पाचन के लिए सहायक माना जाता है।','पेट में हल्कापन महसूस करने में मदद कर सकती है।','शरीर और मन को शांत करने में सहायक।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10},
+{id:'mu04',n:'वायु मुद्रा',s:'Vayu Mudra',how:['तर्जनी को मोड़कर अंगूठे के मूल पर रखें।','अंगूठे से तर्जनी पर हल्का दबाव दें।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['योग परंपरा में इसे शरीर में वायु (गैस) के संतुलन के लिए किया जाता है।','जकड़न और बेचैनी में आराम का अहसास दे सकती है।','मन को शांत करने में सहायक।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10,note:'आराम महसूस होने पर मुद्रा छोड़ दें। बहुत लंबे समय तक लगातार न करें।'},
+{id:'mu05',n:'अग्नि मुद्रा (सूर्य मुद्रा)',s:'Agni / Surya Mudra',how:['अनामिका को मोड़कर अंगूठे के मूल पर रखें।','अंगूठे से अनामिका को हल्का दबाएँ।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['योग परंपरा में इसे पाचन अग्नि से जोड़ा जाता है।','शरीर में गर्माहट और ऊर्जा का अहसास देती है।','सक्रिय और सजग महसूस करने में सहायक।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10,note:'गर्मी के मौसम में या शरीर में अधिक गर्मी लगे तो कम समय तक करें।'},
+{id:'mu06',n:'वरुण मुद्रा (जल मुद्रा)',s:'Varun Mudra',how:['कनिष्ठा (छोटी उंगली) के सिरे को अंगूठे के सिरे से मिलाएँ।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['योग परंपरा में इसे जल तत्व के संतुलन से जोड़ा जाता है।','ताज़गी और शीतलता का अहसास देती है।','मन को शांत करने में सहायक।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10,note:'मुद्रा पानी पीने की जगह नहीं ले सकती। दिन भर पर्याप्त पानी पिएँ।'},
+{id:'mu07',n:'पृथ्वी मुद्रा',s:'Prithvi Mudra',how:['अनामिका के सिरे को अंगूठे के सिरे से मिलाएँ।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['स्थिरता और संतुलन का अहसास देती है।','थकान में आराम का अहसास दे सकती है।','मन को केंद्रित रखने में सहायक।'],t:'15 – 30 मिनट, दिन में 1 – 2 बार',m:15},
+{id:'mu08',n:'आकाश मुद्रा',s:'Akash Mudra',how:['मध्यमा के सिरे को अंगूठे के सिरे से मिलाएँ।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['मन को हल्का और खुला महसूस करने में सहायक।','शांति और विश्राम का अहसास देती है।','ध्यान के समय उपयोगी।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10},
+{id:'mu09',n:'शून्य मुद्रा',s:'Shunya Mudra',how:['मध्यमा को मोड़कर अंगूठे के मूल पर रखें।','अंगूठे से मध्यमा पर हल्का दबाव दें।','बाकी तीन उंगलियाँ सीधी रखें।'],ben:['योग परंपरा में इसे कानों और संतुलन से जोड़ा जाता है।','मन को स्थिर करने में सहायक।','शांति का अहसास देती है।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10,note:'कान में दर्द, सुनने में कमी या चक्कर आने पर डॉक्टर से जाँच ज़रूर करवाएँ।'},
+{id:'mu10',n:'हृदय मुद्रा (अपान वायु मुद्रा)',s:'Hridaya Mudra',noimg:1,how:['तर्जनी को मोड़कर उसका सिरा अंगूठे के मूल पर रखें।','मध्यमा और अनामिका के सिरों को अंगूठे के सिरे से मिलाएँ।','कनिष्ठा (छोटी उंगली) सीधी रखें।'],ben:['मन को शांत करने और घबराहट कम महसूस करने में सहायक।','धीमी, गहरी श्वास के साथ विश्राम का अहसास देती है।','भावनात्मक संतुलन में मदद करती है।'],t:'5 – 15 मिनट, दिन में 2 बार',m:10,note:'सीने में दर्द, भारीपन या साँस फूलने पर मुद्रा पर निर्भर न रहें। तुरंत डॉक्टर से संपर्क करें।'},
+{id:'mu11',n:'ध्यान मुद्रा',s:'Dhyana Mudra',how:['दोनों हथेलियाँ ऊपर की ओर करके गोद में रखें।','दायाँ हाथ बाएँ हाथ के ऊपर रखें।','दोनों अंगूठों के सिरों को हल्के से मिलाएँ।'],ben:['गहरे ध्यान में सहायक।','मन को स्थिर और शांत करती है।','एकाग्रता और जागरूकता बढ़ाने में मदद करती है।'],t:'15 – 30 मिनट, ध्यान के समय',m:15},
+{id:'mu12',n:'अंजलि मुद्रा',s:'Anjali Mudra',how:['दोनों हथेलियों को छाती के सामने मिलाएँ, उंगलियाँ ऊपर की ओर।','रीढ़ सीधी रखें और आँखें बंद करें।'],ben:['मन में शांति और कृतज्ञता का भाव लाती है।','अभ्यास की शुरुआत और अंत के लिए उपयुक्त।','ध्यान और प्रार्थना के लिए उत्तम।'],t:'1 – 5 मिनट, आवश्यकता अनुसार',m:5,use:'ताड़ासन, वृक्षासन, अंजनेयासन, पर्वतासन'},
+{id:'mu13',n:'लिंग मुद्रा',s:'Linga Mudra',how:['दोनों हाथों की उंगलियों को आपस में फँसाएँ।','बाएँ अंगूठे को ऊपर की ओर सीधा रखें।','दाएँ अंगूठे और तर्जनी से बाएँ अंगूठे को घेर लें।'],ben:['योग परंपरा में इसे शरीर में गर्माहट से जोड़ा जाता है।','ठंड के मौसम में गर्माहट का अहसास देती है।','ऊर्जा और सजगता का अहसास देती है।'],t:'5 – 10 मिनट, दिन में 1 – 2 बार',m:5,note:'गर्मी के मौसम में, बुखार में या शरीर में अधिक गर्मी हो तो यह मुद्रा न करें।'},
+{id:'mu14',n:'शंख मुद्रा',s:'Shankh Mudra',how:['बाएँ हाथ के अंगूठे को दाएँ हाथ की मुट्ठी में पकड़ें।','बाएँ हाथ की उंगलियों को दाएँ हाथ की मुट्ठी के ऊपर रखें।','दाएँ अंगूठे को बाएँ हाथ की मध्यमा के सिरे से मिलाएँ। हाथ शंख के आकार जैसे दिखेंगे।'],ben:['योग परंपरा में इसे गले और आवाज़ से जोड़ा जाता है।','मन को शांत करने में सहायक।','जप या प्रार्थना के समय उपयोगी।'],t:'5 – 10 मिनट, दिन में 2 बार',m:5},
+{id:'mu15',n:'मुकुल मुद्रा',s:'Mukula Mudra',how:['चारों उंगलियों और अंगूठे के सिरों को एक बिंदु पर मिलाएँ, जैसे फूल की कली।','हाथ और कलाई ढीले रखें।'],ben:['मन को एक बिंदु पर केंद्रित करने में सहायक।','तनाव और बेचैनी कम महसूस करने में मदद करती है।','शांति का अहसास देती है।'],t:'10 – 15 मिनट, दिन में 2 बार',m:10},
+{id:'mu16',n:'अभय मुद्रा',s:'Abhaya Mudra',how:['दायाँ हाथ कंधे की ऊँचाई तक उठाएँ, हथेली सामने की ओर।','उंगलियाँ ऊपर की ओर, सीधी और खुली रखें।','बायाँ हाथ घुटने पर ज्ञान मुद्रा में या गोद में रखें।'],ben:['भय और चिंता के भाव को कम करने में सहायक।','आत्मविश्वास और साहस का भाव देती है।','मन को शांत करती है।'],t:'5 – 10 मिनट, ध्यान या प्रार्थना के समय',m:5},
+{id:'mu17',n:'विष्णु मुद्रा',s:'Vishnu Mudra',how:['दाएँ हाथ की तर्जनी और मध्यमा को हथेली की ओर मोड़ें।','अंगूठा, अनामिका और कनिष्ठा सीधी रखें।','अंगूठे से दायाँ नथुना और अनामिका से बायाँ नथुना हल्के से बंद करें।'],ben:['नाड़ी शोधन और अनुलोम विलोम की मुख्य मुद्रा।','श्वास को नियमित और संतुलित रखने में सहायक।','मन को शांत करती है।'],t:'प्राणायाम के समय, 5 – 10 मिनट',m:5,use:'नाड़ी शोधन, अनुलोम विलोम'}];
+// asana hand positions: [asana id, hand position, mudra type r=required o=optional n=none, mudra ids]
+const AM=[
+['a01','हाथ जांघों के पास सीधे रखें। चाहें तो छाती के सामने हथेलियाँ जोड़ें।','o',['mu12']],
+['a02','हथेलियाँ छाती के सामने या सिर के ऊपर जोड़ें।','r',['mu12']],
+['a03','एक हाथ पैर, पिंडली या फर्श पर और दूसरा ऊपर की ओर सीधा।','n',[]],
+['a04','दोनों हथेलियाँ कंधों के नीचे फर्श पर।','n',[]],
+['a05','दोनों हथेलियाँ फर्श पर, उंगलियाँ फैली हुई।','n',[]],
+['a06','हाथ शरीर के पास, हथेलियाँ नीचे की ओर।','n',[]],
+['a07','दोनों हाथों से पैरों के पंजे या टखने पकड़ें।','n',[]],
+['a08','हाथ घुटनों पर, ज्ञान मुद्रा या चिन मुद्रा में।','o',['mu01']],
+['a09','दोनों हाथ ऊपर की ओर सीधे, हथेलियाँ आमने-सामने।','n',[]],
+['a10','हाथ शरीर से थोड़ा दूर, हथेलियाँ ऊपर की ओर, पूरी तरह ढीले।','n',[]],
+['a11','हाथ घुटनों पर, ज्ञान मुद्रा या चिन मुद्रा में।','o',['mu01']],
+['a12','हथेलियाँ जांघों पर। चाहें तो ज्ञान मुद्रा में रखें।','o',['mu01']],
+['a13','हाथ आगे की ओर फैलाएँ या शरीर के पास रखें।','n',[]],
+['a14','दोनों हथेलियाँ कंधों के नीचे फर्श पर।','n',[]],
+['a15','दोनों हाथों से घुटनों को सीने की ओर पकड़ें।','n',[]],
+['a16','एक हाथ घुटने पर और दूसरा हाथ पीछे फर्श पर।','n',[]],
+['a17','दोनों हाथों से पैरों के पंजे पकड़ें।','n',[]],
+['a18','दोनों हाथ ऊपर की ओर सीधे। चाहें तो हथेलियाँ जोड़ें।','o',['mu12']],
+['a19','दोनों हथेलियाँ सिर के ऊपर जुड़ी हुई।','r',['mu12']],
+['a20','दायाँ हाथ विष्णु मुद्रा में, बायाँ हाथ घुटने पर ज्ञान मुद्रा में।','r',['mu17','mu01']]];
+const MUB={r:['आवश्यक मुद्रा','#15803d','#dcfce7'],o:['वैकल्पिक मुद्रा','#a16207','#fef9c3'],n:['कोई मुद्रा नहीं','#475569','#f1f5f9']};
+const MU_SAFE='मुद्राएँ सामान्य स्वास्थ्य और मन की शांति के लिए एक पारंपरिक योग अभ्यास हैं। ये किसी बीमारी का इलाज नहीं हैं और दवा या डॉक्टर की सलाह की जगह नहीं लेतीं।';
+let muCur=null,muTab='list',muSpk=false,muT={tot:600,left:600,id:null};
+function muImg(m,cls){return m.noimg?`<div class="${cls} munoimg">✋<small>चित्र जल्द</small></div>`:`<img class="${cls}" src="img/${m.id}.jpg" alt="" loading="lazy">`}
+function openMudra(){muTab='list';renderMudra();go('mudra')}
+function muSetTab(t){muTab=t;renderMudra();window.scrollTo(0,0)}
+function renderMudra(){
+  $('mutabs').innerHTML=`<button class="${muTab==='list'?'on':''}" onclick="muSetTab('list')">मुद्राएँ (${MU.length})</button><button class="${muTab==='asana'?'on':''}" onclick="muSetTab('asana')">आसन में हाथ</button>`;
+  if(muTab==='asana'){
+    $('mulist').innerHTML=`<div class="mucard"><b>हर आसन में हाथ कैसे रखें</b><div class="mukey">${Object.values(MUB).map(b=>`<span class="mubdg" style="color:${b[1]};background:${b[2]}">${b[0]}</span>`).join('')}</div><small>आसन या मुद्रा का नाम दबाकर उसकी पूरी जानकारी देखें।</small></div>`+
+    AM.map(([aid,txt,ty,ms])=>{const a=AA.find(x=>x[0]===aid),b=MUB[ty];
+      return `<div class="item muam"><img src="img/${aid}.jpg" alt="" loading="lazy" onclick="openAsana('${aid}',false,'b');dback='mudra'"><div class="t"><b onclick="openAsana('${aid}',false,'b');dback='mudra'">${a?a[3]:aid}</b><div class="loc">${txt}</div><div class="meta"><span class="mubdg" style="color:${b[1]};background:${b[2]}">${b[0]}</span>${ms.map(id=>{const m=MU.find(x=>x.id===id);return `<button class="mulink" onclick="openMu('${id}')">✋ ${m.n}</button>`}).join('')}</div></div></div>`}).join('');return}
+  $('mulist').innerHTML=`<div class="mucard"><b>हस्त मुद्रा क्या है?</b><p>हाथों की उंगलियों की विशेष स्थिति को हस्त मुद्रा कहते हैं। योग परंपरा में मुद्राओं का उपयोग ध्यान, प्राणायाम और आसनों के साथ मन को शांत और एकाग्र करने के लिए किया जाता है।</p>
+    <b>सामान्य निर्देश</b><ul><li>शांत जगह पर सीधे बैठें (पद्मासन, सुखासन या कुर्सी पर)।</li><li>रीढ़ सीधी रखें, शरीर ढीला छोड़ें, आँखें बंद करके सामान्य श्वास लें।</li><li>उंगलियों को हल्के से मिलाएँ, ज़ोर से न दबाएँ। जब तक अलग न बताया गया हो, दोनों हाथों से करें।</li><li>एक मुद्रा 10 – 15 मिनट, दिन में 1 – 3 बार कर सकते हैं।</li><li>भोजन के तुरंत बाद न करें। असुविधा हो तो मुद्रा छोड़ दें।</li></ul></div>
+    <div class="prwarn muwarn"><b>⚠️</b><div>${MU_SAFE}</div></div>`+
+    MU.map(m=>`<button class="item" onclick="openMu('${m.id}')">${muImg(m,'muth')}<div class="t"><b>${m.n}</b><div class="loc">${m.s}</div><div class="meta"><span class="tagx">⏱ ${m.t.split(',')[0]}</span></div></div><span class="num">›</span></button>`).join('')}
+function openMu(id){muStop();const m=MU.find(x=>x.id===id);muCur=m;
+  $('muname').textContent=m.n;$('musub').textContent=m.s;
+  $('mubody').innerHTML=`<div class="mupic">${muImg(m,'mubig')}</div>
+    <button class="lsnb" id="mulsn" onclick="muListen()"></button>
+    <div class="card"><h3>✋ विधि</h3><ol class="muol">${m.how.map(x=>`<li>${x}</li>`).join('')}</ol>${m.note?`<div class="munote">${m.note}</div>`:''}</div>
+    <div class="card"><h3>🌿 लाभ</h3><ul class="muol">${m.ben.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="card"><h3>🕒 अभ्यास</h3><div>${m.t}</div>${m.use?`<div class="muuse"><b>किन आसनों में:</b> ${m.use}</div>`:''}</div>
+    <div class="card"><h3>⏱ टाइमर</h3><div class="muchips">${[5,10,15,20,30].map(n=>`<button class="${n===m.m?'on':''}" onclick="muSetMin(${n},this)">${n} मिनट</button>`).join('')}</div>
+      <div class="mutimer"><div class="mutv" id="mutv"></div><div class="tbtns"><button id="mutst" onclick="muTStart()">शुरू करें</button><button class="sec" onclick="muTReset()">रीसेट</button></div></div></div>
+    <div class="prwarn muwarn"><b>⚠️</b><div>${MU_SAFE}</div></div>`;
+  muT.tot=m.m*60;muTReset();muRL();go('mudrad');window.scrollTo(0,0)}
+function muFmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function muSetMin(n,b){document.querySelectorAll('.muchips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');muT.tot=n*60;muTReset()}
+function muTReset(){clearInterval(muT.id);muT.id=null;muT.left=muT.tot;if($('mutv'))$('mutv').textContent=muFmt(muT.left);if($('mutst'))$('mutst').textContent='शुरू करें'}
+function muTStart(){if(muT.id){clearInterval(muT.id);muT.id=null;$('mutst').textContent='शुरू करें';return}
+  if(muT.left<=0)muT.left=muT.tot;$('mutst').textContent='रोकें';
+  muT.id=setInterval(()=>{muT.left--;$('mutv').textContent=muFmt(muT.left);if(muT.left<=0){clearInterval(muT.id);muT.id=null;$('mutst').textContent='शुरू करें';toast('बहुत बढ़िया! 🌿');try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},1000)}
+function muRL(){const b=$('mulsn');if(b)b.innerHTML=muSpk?'⏹ रोकें':'🔊 सुनें'}
+function muStop(){if(muSpk){muSpk=false;try{speechSynthesis.cancel()}catch(e){}}muRL()}
+function muListen(){if(muSpk){muStop();return}const m=muCur;if(!m)return;
+  const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const v=vs.find(x=>/^hi/i.test(x.lang));
+  if(!v&&vs.length)toast(T('noVoice'));
+  const ln=[m.n+'।','विधि।',...m.how,...(m.note?[m.note]:[]),'लाभ।',...m.ben,'अभ्यास: '+m.t.replace(/–/g,'से')+'।'];
+  try{speechSynthesis.cancel()}catch(e){}muSpk=true;muRL();let i=0;
+  const next=()=>{if(!muSpk)return;if(i>=ln.length){muSpk=false;muRL();return}
+    const u=new SpeechSynthesisUtterance(ln[i++]);u.lang='hi-IN';if(v)u.voice=v;u.rate=.88;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()}
 
 /* ---------- timer ---------- */
 let tTotal=30,tLeft=30,tId=null;
