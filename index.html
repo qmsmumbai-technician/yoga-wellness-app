@@ -85,6 +85,35 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tile b{font-size:15.5px;line-height:1.25;margin-top:10px}
 .tile.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:12px;min-height:0}
 .tile.wide b{margin:0}
+.tile.pic{padding:0;border:0;background:#fff center/100% 100% no-repeat;aspect-ratio:392/188;min-height:0;position:relative;border-radius:18px;box-shadow:0 6px 14px -8px rgba(76,29,149,.35);overflow:hidden;display:block}
+.tile.pic .tl{position:absolute;right:4%;top:8%;bottom:26%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+.tile.pic .tl b{margin:0;color:#151a4b;font-weight:800;font-size:clamp(14px,4.2vw,18px);line-height:1.12;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 8px rgba(255,255,255,.9)}
+.tile.pic .tsoon{position:absolute;left:6%;bottom:7%;font-size:10.5px;font-weight:700;color:#fff;background:rgba(88,28,135,.72);border-radius:8px;padding:2px 7px;line-height:1.3}
+.tile.wupic{grid-column:1/-1;padding:0;border:0;background:none;box-shadow:none;min-height:0;position:relative;display:block;margin:-6px 0 2px}
+.tile.wupic img{width:100%;display:block;filter:drop-shadow(0 8px 12px rgba(234,88,12,.25))}
+.tile.wupic .wul{position:absolute;left:33%;right:24%;top:52%;bottom:6%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(22px,7.4vw,32px);line-height:1;text-shadow:0 2px 0 #c2410c,0 3px 6px rgba(0,0,0,.25);letter-spacing:.3px;text-align:center}
+
+.tile .tsub,.tile .tbig{display:none}
+/* V1 gradient */
+#tiles.v1 .tile:not(.body){background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff;box-shadow:0 8px 18px -8px var(--g1);position:relative;overflow:hidden}
+#tiles.v1 .tile:not(.body) .ic{background:rgba(255,255,255,.25)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#tiles.v1 .tile:not(.body) b{color:#fff}
+#tiles.v1 .tile:not(.body)::after{content:'';position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+#tiles.v1 .tile:not(.body) .tsub{display:block;font-size:12.5px;opacity:.92;margin-top:2px;font-weight:500}
+/* V2 pastel accent */
+#tiles.v2 .tile:not(.body){background:linear-gradient(160deg,#fff 40%,var(--lt));border:1px solid var(--lt);border-top:5px solid var(--g1);box-shadow:0 6px 16px -10px var(--g1)}
+#tiles.v2 .tile:not(.body) .ic{background:linear-gradient(135deg,var(--g1),var(--g2))!important;width:52px;height:52px;border-radius:16px;font-size:28px;box-shadow:0 6px 12px -6px var(--g1)}
+#tiles.v2 .tile:not(.body) b{color:var(--g1)}
+#tiles.v2 .tile:not(.body) .tsub{display:block;font-size:12.5px;color:#64748b;margin-top:2px;font-weight:500}
+/* V3 big emoji */
+#tiles.v3 .tile:not(.body){background:linear-gradient(150deg,var(--g1),var(--g2));border:0;color:#fff;position:relative;overflow:hidden;min-height:128px;justify-content:flex-start;box-shadow:0 10px 20px -10px var(--g2);border-radius:22px}
+#tiles.v3 .tile:not(.body) .ic{display:none}
+#tiles.v3 .tile:not(.body) b{color:#fff;font-size:17px;margin-top:0;position:relative;z-index:1}
+#tiles.v3 .tile:not(.body) .tsub{display:block;font-size:12.5px;opacity:.95;margin-top:4px;position:relative;z-index:1;font-weight:500;max-width:85%}
+#tiles.v3 .tile:not(.body) .tbig{display:block;position:absolute;right:-6px;bottom:-12px;font-size:64px;font-style:normal;transform:rotate(-12deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+#tiles.v3 .tile.wu{min-height:110px}
+#tiles.v3 .tile.wu b,#tiles.v3 .tile.wu .tsub{text-align:left;align-self:flex-start}
+
 .tile.wu{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);align-items:center;text-align:center}.tile.wu b{margin-top:8px}
 
 /* bottom nav */
@@ -1026,7 +1055,7 @@ $('langgo').onclick=()=>{
 
 /* ---------- home ---------- */
 function renderTiles(){
-  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button><button class="tile wu" onclick="openWu()"><div class="ic" style="background:#ffe4e6">🤸</div><b>${T('s4')}</b></button>`+TILES.map(t=>`<button class="tile" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><div class="ic" style="background:${t.bg}">${t.ic}</div><b>${T(t.k)}</b></button>`).join('');
+  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button><button class="tile wupic" onclick="openWu()"><img src="img/t_s4.png" alt=""><span class="wul">${T('s4')}</span></button>`+TILES.map(t=>`<button class="tile pic" style="background-image:url(img/t_${t.k}.jpg)" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><span class="tl" style="left:${TX[t.k]||46}%"><b>${T(t.k)}</b></span>${!t.fn&&!t.to?`<small class="tsoon">${T('soonTag')}</small>`:''}</button>`).join('');
 }
 
 /* ---------- library ---------- */
@@ -1762,6 +1791,17 @@ function renderMudChip(id){const e=$('dmud');if(!e)return;const x=PMU[id];if(!x)
 function probMud(n){const ms=PRMU[n];if(!ms)return '';
   return `<div class="sect">${T('supMud')}</div><div class="muchipw" style="padding:0 16px">${ms.map(muChip).join('')}</div><div class="munote2" style="margin:8px 16px 0">${T('supMudNote')}</div>`}
 
+
+/* ---------- colourful tiles ---------- */
+const TCOL={s4:['#fb923c','#f43f5e','#fff1f2'],s1:['#4f46e5','#7c3aed','#eef2ff'],s2:['#10b981','#06b6d4','#ecfeff'],s3:['#7c3aed','#c026d3','#faf5ff'],s11:['#db2777','#f43f5e','#fdf2f8'],
+ s5:['#f59e0b','#ea580c','#fff7ed'],s6:['#0284c7','#2563eb','#eff6ff'],s7:['#1e3a8a','#6d28d9','#eef2ff'],s8:['#65a30d','#16a34a','#f7fee7'],s9:['#0891b2','#4f46e5','#ecfeff'],s10:['#0f766e','#14b8a6','#f0fdfa']};
+const TX={s1:47,s2:45,s3:45,s11:46,s5:40,s6:45,s7:42,s8:50,s9:41,s10:45};
+const tvars=k=>{const c=TCOL[k]||['#4f46e5','#7c3aed','#eef2ff'];return `--g1:${c[0]};--g2:${c[1]};--lt:${c[2]}`};
+const TSUB={s4:{en:'Start here before yoga',hi:'योग से पहले यहाँ से शुरू करें',gu:'યોગ પહેલાં અહીંથી શરૂ કરો',mr:'योगापूर्वी इथून सुरुवात करा'},
+ s1:{en:'20 poses · 3 levels',hi:'20 आसन · 3 स्तर',gu:'20 આસન · 3 સ્તર',mr:'20 आसने · 3 स्तर'},s2:{en:'19 breathing practices',hi:'19 श्वास अभ्यास',gu:'19 શ્વાસ અભ્યાસ',mr:'19 श्वसन सराव'},
+ s3:{en:'10 guided meditations',hi:'10 निर्देशित ध्यान',gu:'10 માર્ગદર્શિત ધ્યાન',mr:'10 मार्गदर्शित ध्यान'},s11:{en:'20 hand mudras',hi:'20 हस्त मुद्राएँ',gu:'20 હસ્ત મુદ્રાઓ',mr:'20 हस्त मुद्रा'},
+ s10:{en:'Your practice record',hi:'आपका अभ्यास रिकॉर्ड',gu:'તમારો અભ્યાસ રેકોર્ડ',mr:'तुमचा सराव रेकॉर्ड'}};
+const tsub=k=>{const x=TSUB[k];if(x)return x[L]||x.hi||x.en;const t=TILES.find(y=>y.k===k);return t&&!t.fn&&!t.to?T('soonTag'):''};
 /* ---------- timer ---------- */
 let tTotal=30,tLeft=30,tId=null;
 function tDraw(){$('tval').textContent=tLeft;$('arc').style.strokeDashoffset=251.3*(1-tLeft/tTotal)}
