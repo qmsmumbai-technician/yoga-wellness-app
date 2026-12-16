@@ -85,6 +85,13 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tile b{font-size:15.5px;line-height:1.25;margin-top:10px}
 .tile.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:12px;min-height:0}
 .tile.wide b{margin:0}
+.hban{position:relative;line-height:0}.hban img{width:100%;display:block}
+.hban .pill{position:absolute;top:7px;background:rgba(255,255,255,.9);color:#1e1b4b;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);line-height:1.2;font-size:12.5px;padding:5px 10px}
+.hban .pill.help{background:rgba(251,191,36,.95)}
+.hban .hp1{left:10px}.hban .hp2{right:10px}
+.hban .hsub{position:absolute;left:4%;right:4%;top:57%;transform:translateY(-50%);text-align:center;color:#1e1b4b;font-weight:800;font-size:clamp(10px,3vw,13px);line-height:1.2;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;white-space:nowrap}
+#home .today{margin-top:10px}
+.hban .hnam{position:absolute;left:4%;top:76%;color:#fff;font-weight:800;font-size:clamp(12px,3.6vw,15px);line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 8px rgba(0,0,0,.35)}
 .tile.pic{padding:0;border:0;background:#fff center/100% 100% no-repeat;aspect-ratio:392/188;min-height:0;position:relative;border-radius:18px;box-shadow:0 6px 14px -8px rgba(76,29,149,.35);overflow:hidden;display:block}
 .tile.pic .tl{position:absolute;right:4%;top:8%;bottom:26%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
 .tile.pic .tl b{margin:0;color:#151a4b;font-weight:800;font-size:clamp(14px,4.2vw,18px);line-height:1.12;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 8px rgba(255,255,255,.9)}
@@ -357,12 +364,11 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 
 <!-- 4. HOME -->
 <section id="home" class="screen">
-  <div class="top">
-    <div class="row">
-      <div><div style="opacity:.8;font-size:14px" data-t="namaste"></div><h2 data-t="app"></h2></div>
-      <div class="tpills"><button class="pill" onclick="go('language')">🌐 <span id="langbadge"></span></button>
-      <button class="pill help" onclick="go('help')">❓ <span data-t="helpBtn"></span></button></div>
-    </div>
+  <div class="hban"><img src="img/hbanner.jpg" alt="Yoga &amp; Wellness">
+    <button class="pill hp1" onclick="go('language')">🌐 <span id="langbadge"></span></button>
+    <button class="pill help hp2" onclick="go('help')">❓ <span data-t="helpBtn"></span></button>
+    <div class="hsub" data-t="hsub"></div>
+    <div class="hnam" data-t="namaste"></div>
   </div>
   <button class="dclok" id="dclok" onclick="openDisc(false)"></button>
   <div class="today" id="todaycard"></div>
@@ -643,6 +649,7 @@ s3:{en:'Meditation',hi:'ध्यान',gu:'ધ્યાન',mr:'ध्या�
 handPos:{en:'Hand position (Mudra)',hi:'हाथ की स्थिति (मुद्रा)',gu:'હાથની સ્થિતિ (મુદ્રા)',mr:'हाताची स्थिती (मुद्रा)',pa:'ਹੱਥ ਦੀ ਸਥਿਤੀ (ਮੁਦਰਾ)'},
 supMud:{en:'Helpful mudras (traditional)',hi:'सहायक मुद्राएँ (पारंपरिक)',gu:'સહાયક મુદ્રાઓ (પરંપરાગત)',mr:'सहायक मुद्रा (पारंपरिक)',pa:'ਸਹਾਇਕ ਮੁਦਰਾਵਾਂ (ਪਰੰਪਰਾਗਤ)'},
 supMudNote:{en:'Traditional hand mudras that may help you relax. They are not a treatment.',hi:'पारंपरिक हस्त मुद्राएँ, जो विश्राम में सहायक हो सकती हैं। ये इलाज नहीं हैं।',gu:'પરંપરાગત હસ્ત મુદ્રાઓ, જે આરામમાં સહાયક થઈ શકે. આ ઇલાજ નથી.',mr:'पारंपरिक हस्त मुद्रा, ज्या विश्रांतीस मदत करू शकतात. हे उपचार नाहीत.',pa:'ਪਰੰਪਰਾਗਤ ਹੱਥ ਮੁਦਰਾਵਾਂ, ਜੋ ਆਰਾਮ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀਆਂ ਹਨ। ਇਹ ਇਲਾਜ ਨਹੀਂ ਹਨ।'},
+hsub:{en:'Yoga • Pranayama • Meditation • Healthy Living',hi:'योग • प्राणायाम • ध्यान • स्वस्थ जीवन',gu:'યોગ • પ્રાણાયામ • ધ્યાન • સ્વસ્થ જીવન',mr:'योग • प्राणायाम • ध्यान • निरोगी जीवन',pa:'ਯੋਗ • ਪ੍ਰਾਣਾਯਾਮ • ਧਿਆਨ • ਸਿਹਤਮੰਦ ਜੀਵਨ'},
 s11:{en:'Yog Mudra',hi:'योग मुद्रा',gu:'યોગ મુદ્રા',mr:'योग मुद्रा',pa:'ਯੋਗ ਮੁਦਰਾ'},
 s4:{en:'Warm-up',hi:'वार्म-अप',gu:'વોર્મ-અપ',mr:'वॉर्म-अप',pa:'ਵਾਰਮ-ਅੱਪ'},
 s5:{en:'Surya Namaskar',hi:'सूर्य नमस्कार',gu:'સૂર્ય નમસ્કાર',mr:'सूर्यनमस्कार',pa:'ਸੂਰਜ ਨਮਸਕਾਰ'},
