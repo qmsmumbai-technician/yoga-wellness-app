@@ -596,6 +596,7 @@ rel:{en:'Relaxation',hi:'विश्राम',gu:'આરામ',mr:'विश�
 easy:{en:'Easy',hi:'आसान',gu:'સરળ',mr:'सोपे',pa:'ਆਸਾਨ'},
 moderate:{en:'Moderate',hi:'मध्यम',gu:'મધ્યમ',mr:'मध्यम',pa:'ਦਰਮਿਆਨਾ'},
 intro:{en:'About this pose',hi:'इस आसन के बारे में',gu:'આ આસન વિશે',mr:'या आसनाबद्दल',pa:'ਇਸ ਆਸਣ ਬਾਰੇ'},
+introP:{en:'About this practice',hi:'इस अभ्यास के बारे में',gu:'આ અભ્યાસ વિશે',mr:'या सरावाबद्दल',pa:'ਇਸ ਅਭਿਆਸ ਬਾਰੇ'},
 breath:{en:'Breathing',hi:'साँस',gu:'શ્વાસ',mr:'श्वास',pa:'ਸਾਹ'},
 safety:{en:'Safety',hi:'सावधानी',gu:'સાવચેતી',mr:'खबरदारी',pa:'ਸਾਵਧਾਨੀ'},
 practiceTimer:{en:'Practice timer',hi:'अभ्यास टाइमर',gu:'અભ્યાસ ટાઈમર',mr:'सराव टायमर',pa:'ਅਭਿਆਸ ਟਾਈਮਰ'},
@@ -1096,7 +1097,7 @@ function openAsana(id,stay,lv){
     const src=f.img[L]||f.img.en;
     $('dimg').innerHTML=`<img src="${src}" alt="${a[1]}">`;
     $('dtext').innerHTML=`
-      <div class="card"><h3>🧘 ${T('intro')}</h3><div>${f.intro[L]||f.intro.en}</div></div>${BEST[id]?`<div class="card"><h3>🕒 ${T('bestT')}</h3><div>${BEST[id][L]||BEST[id].en}</div></div>`:''}
+      <div class="card"><h3>🧘 ${T(/^[pm]/.test(id)||PLIST.includes(id)?'introP':'intro')}</h3><div>${f.intro[L]||f.intro.en}</div></div>${BEST[id]?`<div class="card"><h3>🕒 ${T('bestT')}</h3><div>${BEST[id][L]||BEST[id].en}</div></div>`:''}
       <div class="card"><h3>🌬️ ${T('breath')}</h3><div>${f.breath[L]||f.breath.en}</div></div>
       <div class="card warn"><h3>⚠️ ${T('safety')}</h3><div>${f.safety[L]||f.safety.en}</div></div>`;
   }else{
@@ -1559,7 +1560,7 @@ const HELP=[
 ['🧘',{en:'Learn the asanas',hi:'आसन सीखें',gu:'આસન શીખો',mr:'आसने शिका',pa:'ਆਸਣ ਸਿੱਖੋ'},
  {en:'Tap "Yoga Asanas" or the Asanas tab below. Search by name, or tap any asana to see its full picture, how to do it, breathing, safety points and a practice timer.',hi:'"योगासन" या नीचे "आसन" टैब दबाएँ। नाम से खोजें, या किसी भी आसन को दबाकर उसका पूरा चित्र, करने का तरीका, साँस, सावधानियाँ और अभ्यास टाइमर देखें।',gu:'"યોગાસન" અથવા નીચે "આસન" ટેબ દબાવો. નામથી શોધો, અથવા કોઈપણ આસન દબાવીને તેનું પૂરું ચિત્ર, કરવાની રીત, શ્વાસ, સાવચેતી અને અભ્યાસ ટાઈમર જુઓ.',mr:'"योगासने" किंवा खालील "आसने" टॅब दाबा. नावाने शोधा, किंवा कोणतेही आसन दाबून त्याचे पूर्ण चित्र, करण्याची पद्धत, श्वास, खबरदारी आणि सराव टायमर पाहा.',pa:'"ਯੋਗ ਆਸਣ" ਜਾਂ ਹੇਠਾਂ "ਆਸਣ" ਟੈਬ ਦਬਾਓ। ਨਾਮ ਨਾਲ ਲੱਭੋ, ਜਾਂ ਕਿਸੇ ਵੀ ਆਸਣ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਪੂਰੀ ਤਸਵੀਰ, ਕਰਨ ਦਾ ਤਰੀਕਾ, ਸਾਹ, ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਅਭਿਆਸ ਟਾਈਮਰ ਵੇਖੋ।'}],
 ['🌬️',{en:'Pranayama (breathing)',hi:'प्राणायाम (श्वास अभ्यास)',gu:'પ્રાણાયામ (શ્વાસ અભ્યાસ)',mr:'प्राणायाम (श्वसन सराव)'},
- {en:'Tap "Pranayama" on the home screen. Tap any breathing practice to see its picture, Beginner, Intermediate and Advanced levels, Listen and a timer. More practices are coming soon.',hi:'होम स्क्रीन पर "प्राणायाम" दबाएँ। किसी भी श्वास अभ्यास को दबाकर उसका चित्र, शुरुआती, मध्यम और उन्नत स्तर, सुनें और टाइमर देखें। और अभ्यास जल्द आ रहे हैं।',gu:'હોમ સ્ક્રીન પર "પ્રાણાયામ" દબાવો. કોઈપણ શ્વાસ અભ્યાસ દબાવી તેનું ચિત્ર, શરૂઆત, મધ્યમ અને ઉન્નત સ્તર, સાંભળો અને ટાઈમર જુઓ. વધુ અભ્યાસ જલ્દી આવશે.',mr:'होम स्क्रीनवर "प्राणायाम" दाबा. कोणताही श्वसन सराव दाबून त्याचे चित्र, नवशिके, मध्यम आणि प्रगत स्तर, ऐका आणि टायमर पाहा. आणखी सराव लवकरच येत आहेत.'}],
+ {en:'Tap "Pranayama" on the home screen. Tap any breathing practice to see its picture, Beginner, Intermediate and Advanced levels, Listen and a timer.',hi:'होम स्क्रीन पर "प्राणायाम" दबाएँ। किसी भी श्वास अभ्यास को दबाकर उसका चित्र, शुरुआती, मध्यम और उन्नत स्तर, सुनें और टाइमर देखें।',gu:'હોમ સ્ક્રીન પર "પ્રાણાયામ" દબાવો. કોઈપણ શ્વાસ અભ્યાસ દબાવી તેનું ચિત્ર, શરૂઆત, મધ્યમ અને ઉન્નત સ્તર, સાંભળો અને ટાઈમર જુઓ.',mr:'होम स्क्रीनवर "प्राणायाम" दाबा. कोणताही श्वसन सराव दाबून त्याचे चित्र, नवशिके, मध्यम आणि प्रगत स्तर, ऐका आणि टायमर पाहा.'}],
 ['📋',{en:'Select & Practise',hi:'चुनें और अभ्यास करें',gu:'પસંદ કરો અને અભ્યાસ કરો',mr:'निवडा आणि सराव करा'},
  {en:'Tap "Select & Practise" on the home screen. Tap the circle next to each asana or pranayama you want; the number shows the order. Choose the level, check the time, then tap "Start" to practise them one after another. "+ Morning" adds them to your Morning Yoga.',hi:'होम स्क्रीन पर "चुनें और अभ्यास करें" दबाएँ। जो आसन या प्राणायाम चाहिए उसके पास का गोला दबाएँ; संख्या क्रम बताती है। स्तर चुनें, समय देखें, फिर एक के बाद एक अभ्यास के लिए "शुरू" दबाएँ। "+ सुबह" उन्हें सुबह के योग में जोड़ता है।',gu:'હોમ સ્ક્રીન પર "પસંદ કરો અને અભ્યાસ કરો" દબાવો. જોઈતા આસન કે પ્રાણાયામ પાસેનું વર્તુળ દબાવો; નંબર ક્રમ બતાવે છે. સ્તર પસંદ કરો, સમય જુઓ, પછી એક પછી એક અભ્યાસ માટે "શરૂ" દબાવો. "+ સવાર" તેમને સવારના યોગમાં ઉમેરે છે.',mr:'होम स्क्रीनवर "निवडा आणि सराव करा" दाबा. हव्या असलेल्या आसन किंवा प्राणायामाजवळचे वर्तुळ दाबा; क्रमांक क्रम दाखवतो. स्तर निवडा, वेळ पाहा, मग एकामागून एक सरावासाठी "सुरू" दाबा. "+ सकाळ" त्यांना सकाळच्या योगात जोडते.'}],
 ['🛡️',{en:'Disclaimer & Safety',hi:'अस्वीकरण और सुरक्षा',gu:'અસ્વીકરણ અને સુરક્ષા',mr:'अस्वीकरण आणि सुरक्षा'},
