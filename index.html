@@ -124,6 +124,8 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .ring{width:92px;height:92px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--indigo)}
+.muchipw{display:flex;flex-wrap:wrap;gap:8px}.muchip{display:flex;align-items:center;gap:8px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:5px 10px 5px 5px;font-weight:700;color:#9a3412;font-size:15px}.muchip img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#fff}
+.munote2{margin-top:8px;font-size:14px;color:#64748b;line-height:1.45}
 .mutabs{display:flex;gap:8px;padding:10px 16px 0}.mutabs button{flex:1;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px}.mutabs button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 .mucard{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid var(--line);font-size:15.5px;line-height:1.55}.mucard p{margin:4px 0 10px}.mucard ul{margin:4px 0 0;padding-left:20px}.mucard small{display:block;margin-top:8px;color:#64748b}
 .muwarn{font-size:14.5px;font-weight:600}.mukey{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -394,7 +396,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 </section>
 <section id="mudrad" class="screen">
   <div class="top"><div class="row">
-    <button class="back" onclick="muStop();go('mudra')">‹</button>
+    <button class="back" onclick="muStop();go(muFrom)">‹</button>
     <div style="flex:1;min-width:0"><h2 id="muname"></h2><div id="musub" style="opacity:.85;font-size:14px"></div></div>
   </div></div>
   <div id="mubody"></div>
@@ -411,6 +413,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
   <div id="lsn"></div>
   <div class="dimg" id="dimg"></div>
   <div class="gfor" id="gfor"></div>
+  <div id="dmud"></div>
   <button class="addm" id="addmbtn" onclick="toggleMorning()"></button>
   <div id="dtext"></div>
   <div class="card">
@@ -606,6 +609,9 @@ explore:{en:'Explore',hi:'देखें',gu:'જુઓ',mr:'पाहा',pa:'
 s1:{en:'Yoga Asanas',hi:'योगासन',gu:'યોગાસન',mr:'योगासने',pa:'ਯੋਗ ਆਸਣ'},
 s2:{en:'Pranayama',hi:'प्राणायाम',gu:'પ્રાણાયામ',mr:'प्राणायाम',pa:'ਪ੍ਰਾਣਾਯਾਮ'},
 s3:{en:'Meditation',hi:'ध्यान',gu:'ધ્યાન',mr:'ध्यान',pa:'ਧਿਆਨ'},
+handPos:{en:'Hand position (Mudra)',hi:'हाथ की स्थिति (मुद्रा)',gu:'હાથની સ્થિતિ (મુદ્રા)',mr:'हाताची स्थिती (मुद्रा)',pa:'ਹੱਥ ਦੀ ਸਥਿਤੀ (ਮੁਦਰਾ)'},
+supMud:{en:'Helpful mudras (traditional)',hi:'सहायक मुद्राएँ (पारंपरिक)',gu:'સહાયક મુદ્રાઓ (પરંપરાગત)',mr:'सहायक मुद्रा (पारंपरिक)',pa:'ਸਹਾਇਕ ਮੁਦਰਾਵਾਂ (ਪਰੰਪਰਾਗਤ)'},
+supMudNote:{en:'Traditional hand mudras that may help you relax. They are not a treatment.',hi:'पारंपरिक हस्त मुद्राएँ, जो विश्राम में सहायक हो सकती हैं। ये इलाज नहीं हैं।',gu:'પરંપરાગત હસ્ત મુદ્રાઓ, જે આરામમાં સહાયક થઈ શકે. આ ઇલાજ નથી.',mr:'पारंपरिक हस्त मुद्रा, ज्या विश्रांतीस मदत करू शकतात. हे उपचार नाहीत.',pa:'ਪਰੰਪਰਾਗਤ ਹੱਥ ਮੁਦਰਾਵਾਂ, ਜੋ ਆਰਾਮ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀਆਂ ਹਨ। ਇਹ ਇਲਾਜ ਨਹੀਂ ਹਨ।'},
 s11:{en:'Yog Mudra',hi:'योग मुद्रा',gu:'યોગ મુદ્રા',mr:'योग मुद्रा',pa:'ਯੋਗ ਮੁਦਰਾ'},
 s4:{en:'Warm-up',hi:'वार्म-अप',gu:'વોર્મ-અપ',mr:'वॉर्म-अप',pa:'ਵਾਰਮ-ਅੱਪ'},
 s5:{en:'Surya Namaskar',hi:'सूर्य नमस्कार',gu:'સૂર્ય નમસ્કાર',mr:'सूर्यनमस्कार',pa:'ਸੂਰਜ ਨਮਸਕਾਰ'},
@@ -1138,7 +1144,7 @@ function openAsana(id,stay,lv){
     $('dimg').innerHTML=`<div class="thumbbig"><img src="img/${id}.jpg" alt=""><div class="soon">${T('fullSoon')}</div></div>`;
     $('dtext').innerHTML=`<div class="card"><h3>⏱ ${dur(a[6])}</h3><span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span></div>`;
   }
-  tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();renderMv();stopListen();renderListen();
+  tTotal=f?f.secs:30;renderAddBtn();renderGoodFor();renderMudChip(id);renderMv();stopListen();renderListen();
   if(stay)tReset();
   if(!stay){tReset();go('detail')}
 }
@@ -1325,6 +1331,7 @@ function openProb(n,stay){
   h+=as.map(a=>{if(a.id){const r=asn(a.id);return `<button class="ritem" onclick="openAsana('${a.id}')"><img src="${thumb(a.id)}" alt=""><div class="t" style="flex:1"><b>${a.label}</b><div class="loc">${L==='en'?r[2]:locName(r)} · ${dur(r[6])}</div></div>›</button>`}
     return `<div class="ritem off"><div class="ph2">🧘</div><div style="flex:1"><b>${a.label}</b><span class="soon">${T('soonTag')}</span></div></div>`}).join('');
   if(as.some(a=>a.id))h+=`<button class="big" style="width:calc(100% - 32px);margin:14px 16px 0" onclick="addAllProb(${n})">${T('addAll')}</button>`;
+  h+=probMud(n);
   h+=`<div class="bsafe" style="margin-top:16px"><b>⚠️ ${T('safetyNote')}</b>${T('bodySafe')}</div>`;
   $('prbody').innerHTML=h;if(!stay)go('problem');
 }
@@ -1676,11 +1683,11 @@ function renderMudra(){
   if(muTab==='asana'){
     $('mulist').innerHTML=`<div class="mucard"><b>हर आसन में हाथ कैसे रखें</b><div class="mukey">${Object.values(MUB).map(b=>`<span class="mubdg" style="color:${b[1]};background:${b[2]}">${b[0]}</span>`).join('')}</div><small>आसन या मुद्रा का नाम दबाकर उसकी पूरी जानकारी देखें।</small></div>`+
     AM.map(([aid,txt,ty,ms])=>{const a=AA.find(x=>x[0]===aid),b=MUB[ty];
-      return `<div class="item muam"><img src="img/${aid}.jpg" alt="" loading="lazy" onclick="openAsana('${aid}',false,'b');dback='mudra'"><div class="t"><b onclick="openAsana('${aid}',false,'b');dback='mudra'">${a?a[3]:aid}</b><div class="loc">${txt}</div><div class="meta"><span class="mubdg" style="color:${b[1]};background:${b[2]}">${b[0]}</span>${ms.map(id=>{const m=MU.find(x=>x.id===id);return `<button class="mulink" onclick="openMu('${id}')">✋ ${m.n}</button>`}).join('')}</div></div></div>`}).join('');return}
+      return `<div class="item muam"><img src="img/${aid}.jpg" alt="" loading="lazy" onclick="openAsana('${aid}',false,'b');dback='mudra'"><div class="t"><b onclick="openAsana('${aid}',false,'b');dback='mudra'">${a?a[3]:aid}</b><div class="loc">${txt}</div><div class="meta"><span class="mubdg" style="color:${b[1]};background:${b[2]}">${b[0]}</span>${ms.map(id=>{const m=MU.find(x=>x.id===id);return `<button class="mulink" onclick="muFrom='mudra';openMu('${id}')">✋ ${m.n}</button>`}).join('')}</div></div></div>`}).join('');return}
   $('mulist').innerHTML=`<div class="mucard"><b>हस्त मुद्रा क्या है?</b><p>हाथों की उंगलियों की विशेष स्थिति को हस्त मुद्रा कहते हैं। योग परंपरा में मुद्राओं का उपयोग ध्यान, प्राणायाम और आसनों के साथ मन को शांत और एकाग्र करने के लिए किया जाता है।</p>
     <b>सामान्य निर्देश</b><ul><li>शांत जगह पर सीधे बैठें (पद्मासन, सुखासन या कुर्सी पर)।</li><li>रीढ़ सीधी रखें, शरीर ढीला छोड़ें, आँखें बंद करके सामान्य श्वास लें।</li><li>उंगलियों को हल्के से मिलाएँ, ज़ोर से न दबाएँ। जब तक अलग न बताया गया हो, दोनों हाथों से करें।</li><li>एक मुद्रा 10 – 15 मिनट, दिन में 1 – 3 बार कर सकते हैं।</li><li>भोजन के तुरंत बाद न करें। असुविधा हो तो मुद्रा छोड़ दें।</li></ul></div>
     <div class="prwarn muwarn"><b>⚠️</b><div>${MU_SAFE}</div></div>`+
-    MU.map(m=>`<button class="item" onclick="openMu('${m.id}')">${muImg(m,'muth')}<div class="t"><b>${m.n}</b><div class="loc">${m.s}</div><div class="meta"><span class="tagx">⏱ ${m.t.split(',')[0]}</span></div></div><span class="num">›</span></button>`).join('')}
+    MU.map(m=>`<button class="item" onclick="muFrom='mudra';openMu('${m.id}')">${muImg(m,'muth')}<div class="t"><b>${m.n}</b><div class="loc">${m.s}</div><div class="meta"><span class="tagx">⏱ ${m.t.split(',')[0]}</span></div></div><span class="num">›</span></button>`).join('')}
 function openMu(id){muStop();const m=MU.find(x=>x.id===id);muCur=m;
   $('muname').textContent=m.n;$('musub').textContent=m.s;
   $('mubody').innerHTML=`<div class="mupic">${muImg(m,'mubig')}</div>
@@ -1707,6 +1714,30 @@ function muListen(){if(muSpk){muStop();return}const m=muCur;if(!m)return;
   try{speechSynthesis.cancel()}catch(e){}muSpk=true;muRL();let i=0;
   const next=()=>{if(!muSpk)return;if(i>=ln.length){muSpk=false;muRL();return}
     const u=new SpeechSynthesisUtterance(ln[i++]);u.lang='hi-IN';if(v)u.voice=v;u.rate=.88;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()}
+
+
+/* mudra links on practice screens */
+const MUN={mu01:['Gyan Mudra','ज्ञान मुद्रा','જ્ઞાન મુદ્રા','ज्ञान मुद्रा'],mu02:['Prana Mudra','प्राण मुद्रा','પ્રાણ મુદ્રા','प्राण मुद्रा'],mu03:['Apana Mudra','अपान मुद्रा','અપાન મુદ્રા','अपान मुद्रा'],mu04:['Vayu Mudra','वायु मुद्रा','વાયુ મુદ્રા','वायु मुद्रा'],mu05:['Agni Mudra','अग्नि मुद्रा','અગ્નિ મુદ્રા','अग्नी मुद्रा'],mu06:['Varun Mudra','वरुण मुद्रा','વરુણ મુદ્રા','वरुण मुद्रा'],mu07:['Prithvi Mudra','पृथ्वी मुद्रा','પૃથ્વી મુદ્રા','पृथ्वी मुद्रा'],mu08:['Akash Mudra','आकाश मुद्रा','આકાશ મુદ્રા','आकाश मुद्रा'],mu09:['Shunya Mudra','शून्य मुद्रा','શૂન્ય મુદ્રા','शून्य मुद्रा'],mu10:['Hridaya Mudra','हृदय मुद्रा','હૃદય મુદ્રા','हृदय मुद्रा'],mu11:['Dhyana Mudra','ध्यान मुद्रा','ધ્યાન મુદ્રા','ध्यान मुद्रा'],mu12:['Anjali Mudra','अंजलि मुद्रा','અંજલિ મુદ્રા','अंजली मुद्रा'],mu13:['Linga Mudra','लिंग मुद्रा','લિંગ મુદ્રા','लिंग मुद्रा'],mu14:['Shankh Mudra','शंख मुद्रा','શંખ મુદ્રા','शंख मुद्रा'],mu15:['Mukula Mudra','मुकुल मुद्रा','મુકુલ મુદ્રા','मुकुल मुद्रा'],mu16:['Abhaya Mudra','अभय मुद्रा','અભય મુદ્રા','अभय मुद्रा'],mu17:['Vishnu Mudra','विष्णु मुद्रा','વિષ્ણુ મુદ્રા','विष्णु मुद्रा']};
+const muNm=id=>{const x=MUN[id];return x[{en:0,hi:1,gu:2,mr:3}[L]??1]||x[0]};
+const MUNOTE={
+vg:{en:'Right hand in Vishnu Mudra to close the nostrils; left hand in Gyan Mudra on the knee.',hi:'दायाँ हाथ नथुने बंद करने के लिए विष्णु मुद्रा में; बायाँ हाथ घुटने पर ज्ञान मुद्रा में।',gu:'જમણો હાથ નસકોરાં બંધ કરવા વિષ્ણુ મુદ્રામાં; ડાબો હાથ ઘૂંટણ પર જ્ઞાન મુદ્રામાં.',mr:'उजवा हात नाकपुड्या बंद करण्यासाठी विष्णु मुद्रेत; डावा हात गुडघ्यावर ज्ञान मुद्रेत.'},
+gc:{en:'Hands on the knees in Gyan Mudra (palms up) or Chin Mudra (palms down).',hi:'हाथ घुटनों पर, ज्ञान मुद्रा (हथेली ऊपर) या चिन मुद्रा (हथेली नीचे) में।',gu:'હાથ ઘૂંટણ પર, જ્ઞાન મુદ્રા (હથેળી ઉપર) કે ચિન મુદ્રા (હથેળી નીચે)માં.',mr:'हात गुडघ्यांवर, ज्ञान मुद्रा (तळहात वर) किंवा चिन मुद्रा (तळहात खाली) मध्ये.'},
+any:{en:'Use any one of these, whichever feels comfortable.',hi:'इनमें से कोई एक, जो आरामदायक लगे।',gu:'આમાંથી કોઈ એક, જે આરામદાયક લાગે.',mr:'यांपैकी कोणतीही एक, जी आरामदायक वाटेल.'},
+metta:{en:'Hridaya Mudra during the practice; Anjali Mudra at the end.',hi:'अभ्यास के दौरान हृदय मुद्रा; अंत में अंजलि मुद्रा।',gu:'અભ્યાસ દરમિયાન હૃદય મુદ્રા; અંતે અંજલિ મુદ્રા.',mr:'सरावादरम्यान हृदय मुद्रा; शेवटी अंजली मुद्रा.'},
+opt:{en:'Optional – use it if it feels comfortable.',hi:'वैकल्पिक – आरामदायक लगे तो करें।',gu:'વૈકલ્પિક – આરામદાયક લાગે તો કરો.',mr:'ऐच्छिक – आरामदायक वाटल्यास करा.'},
+req:{en:'This hand position is part of the pose.',hi:'यह हाथ की स्थिति इस आसन का हिस्सा है।',gu:'હાથની આ સ્થિતિ આ આસનનો ભાગ છે.',mr:'हाताची ही स्थिती या आसनाचा भाग आहे.'}};
+const PMU={p01:[['mu17','mu01'],'vg'],p08:[['mu17','mu01'],'vg'],p09:[['mu17','mu01'],'vg'],p17:[['mu17','mu01'],'vg'],p18:[['mu17','mu01'],'vg'],a20:[['mu17','mu01'],'vg'],
+p03:[['mu01'],'gc'],p04:[['mu01'],'gc'],p05:[['mu01'],'gc'],p06:[['mu01'],'gc'],p07:[['mu01'],'gc'],p10:[['mu01'],'gc'],p11:[['mu01'],'gc'],p13:[['mu01'],'gc'],p15:[['mu01'],'gc'],p16:[['mu01'],'gc'],
+p12:[['mu01','mu11'],'any'],p14:[['mu01','mu14'],'any'],p19:[['mu01','mu14'],'any'],
+m01:[['mu01','mu11'],'any'],m02:[['mu01','mu11'],'any'],m05:[['mu10','mu12'],'metta'],m06:[['mu01','mu14'],'any'],m07:[['mu11'],''],m08:[['mu15','mu01'],'any'],m09:[['mu11','mu08'],'any'],
+a01:[['mu12'],'opt'],a02:[['mu12'],'req'],a08:[['mu01'],'gc'],a11:[['mu01'],'gc'],a12:[['mu01'],'opt'],a18:[['mu12'],'opt'],a19:[['mu12'],'req']};
+const PRMU={11:['mu03','mu05','mu04'],12:['mu03'],13:['mu01','mu10','mu11'],14:['mu16','mu10','mu15'],15:['mu01','mu11'],16:['mu09','mu07'],18:['mu04'],20:['mu02','mu08','mu06']};
+let muFrom='mudra';
+const muChip=id=>`<button class="muchip" onclick="muFrom=document.querySelector('.screen.on').id;openMu('${id}')"><img src="img/${id}.jpg" alt=""><span>${muNm(id)}</span>›</button>`;
+function renderMudChip(id){const e=$('dmud');if(!e)return;const x=PMU[id];if(!x){e.innerHTML='';return}
+  e.innerHTML=`<div class="card"><h3>✋ ${T('handPos')}</h3><div class="muchipw">${x[0].map(muChip).join('')}</div>${x[1]?`<div class="munote2">${MUNOTE[x[1]][L]||MUNOTE[x[1]].en}</div>`:''}</div>`}
+function probMud(n){const ms=PRMU[n];if(!ms)return '';
+  return `<div class="sect">${T('supMud')}</div><div class="muchipw" style="padding:0 16px">${ms.map(muChip).join('')}</div><div class="munote2" style="margin:8px 16px 0">${T('supMudNote')}</div>`}
 
 /* ---------- timer ---------- */
 let tTotal=30,tLeft=30,tId=null;
