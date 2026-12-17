@@ -1103,7 +1103,7 @@ function dclStop(){try{speechSynthesis.cancel()}catch(e){}dclOn=false;const b=$(
 function dclSpeak(){if(dclOn){dclStop();return}if(!window.speechSynthesis)return;const ln=dclLines(),v=pickVoice();
   const nv=(speechSynthesis.getVoices()||[]).length;if(!v&&nv&&L!=='en')toast(T('noVoice'));
   try{speechSynthesis.cancel()}catch(e){}dclOn=true;const b=$('dclspk');if(b){b.className='on';b.innerHTML='⏹ '+T('stopL')}
-  ln.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=VLANG[L];if(v)u.voice=v;u.rate=.9;if(i===ln.length-1){u.onend=dclStop;u.onerror=dclStop}speechSynthesis.speak(u)})}
+  ln.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(sayFix(t));u.lang=VLANG[L];if(v)u.voice=v;u.rate=.9;if(i===ln.length-1){u.onend=dclStop;u.onerror=dclStop}speechSynthesis.speak(u)})}
 function dclLang(id){dclStop();L=id;pick=id;try{localStorage.setItem('yw_lang',L)}catch(e){}applyText();renderDisc()}
 function renderDisc(){const d=DCL[L]||DCL.en;$('dcltitle').textContent=d.title;$('dclback').style.display=dclMode==='accept'?'none':'';
   $('dclbody').innerHTML=(dclMode==='accept'?`<div class="dcll">${LANGS.filter(x=>DCL[x.id]).map(x=>`<button class="${x.id===L?'act':''}" onclick="dclLang('${x.id}')">${x.name}</button>`).join('')}</div>`:'')+
@@ -1607,6 +1607,8 @@ function renderListen(){
   const ln=speechLines();
   $('lsn').innerHTML=ln&&window.speechSynthesis?`<div class="lsn"><button id="lsnbtn" class="${speaking?'on':''}" onclick="toggleListen()">${speaking?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'';
 }
+// fix English words some phone voices mispronounce
+const sayFix=t=>L==='en'?t.replace(/\b([Bb])eginner(s?)\b/g,(m,b,pl)=>(b==='B'?'Bee':'bee')+'-ginner'+pl):t;
 let lsT=null;
 function stopListen(){clearTimeout(lsT);try{speechSynthesis.cancel()}catch(e){}speaking=false;if($('lsnbtn'))renderListen()}
 function toggleListen(){
@@ -1618,7 +1620,7 @@ function toggleListen(){
   speaking=true;renderListen();
   let i=0;const next=()=>{if(!speaking)return;if(i>=ln.length){speaking=false;renderListen();return}
     const t=ln[i++],m=/^~(\d+)$/.exec(t);if(m){lsT=setTimeout(next,m[1]*1000);return}
-    const u=new SpeechSynthesisUtterance(t.replace(/^(\d)\.\s/,'$1. '));u.lang=VLANG[L];if(v)u.voice=v;u.rate=cur[0]==='m'?.82:.9;
+    const u=new SpeechSynthesisUtterance(sayFix(t.replace(/^(\d)\.\s/,'$1. ')));u.lang=VLANG[L];if(v)u.voice=v;u.rate=cur[0]==='m'?.82:.9;
     u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
   next();
 }
