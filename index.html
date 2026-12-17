@@ -314,6 +314,19 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 #langgo.dim{opacity:.45}
 #langgo.shake{animation:lshake .35s}
 @keyframes lshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.trialbar{display:none;margin:0 16px 8px;padding:6px 12px;border-radius:10px;background:#fff7e0;border:1px solid #fcd34d;color:#92400e;font-size:12.5px;font-weight:700;text-align:center;cursor:pointer}
+.licov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;background:linear-gradient(160deg,#1e2a78,#3b4bb8 60%,#6d28d9)}
+.licbox{background:#fff;color:#1e1b4b;border-radius:24px;padding:18px 18px 20px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.licchips{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.licchips button{border:1px solid #c7d2fe;background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:12.5px;color:#3730a3}.licchips button.on{background:#3730a3;color:#fff;border-color:#3730a3}
+.licico{font-size:44px;line-height:1.1}.licbox h2{margin:6px 0 6px;font-size:21px;color:#1e2a78}.licdays{display:inline-block;background:#fff7e0;color:#92400e;border-radius:10px;padding:4px 12px;font-weight:800;font-size:14px;margin-bottom:4px}
+.licbox p{margin:6px 4px 12px;font-size:15px;line-height:1.45;font-weight:600}
+.licbtns{display:flex;gap:10px}.licbtns a{flex:1;display:block;padding:12px 6px;border-radius:14px;color:#fff;font-weight:800;font-size:16px;text-decoration:none}.lcall{background:linear-gradient(135deg,#1e2a78,#3442a8)}.lwa{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.licbuy{display:block;margin:0 0 10px;padding:13px 6px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.licdev,.licin{margin-top:14px;text-align:left}.licdev small,.licin small{display:block;font-size:12.5px;color:#64748b;font-weight:700;margin-bottom:4px}
+.licid{display:flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:12px;padding:8px 10px}.licid b{flex:1;font-size:20px;letter-spacing:2px;font-family:monospace}.licid button,.licrow button{border:0;border-radius:10px;background:#3730a3;color:#fff;font-weight:700;padding:9px 14px;font-size:14px}
+.licrow{display:flex;gap:8px}.licrow input{flex:1;min-width:0;border:2px solid #c7d2fe;border-radius:12px;padding:10px 10px;font-size:16px;font-family:monospace;text-transform:uppercase;letter-spacing:1px}
+.licmsg{min-height:20px;margin-top:6px;font-size:13.5px;font-weight:700}.licmsg.bad{color:#b91c1c}.licmsg.ok{color:#15803d}
+.licx{margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;background:#eef2ff;color:#3730a3;font-weight:800;font-size:16px}
 </style>
 </head>
 <body>
@@ -380,6 +393,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
     <div class="hnam" data-t="namaste"></div>
   </div>
   <button class="dclok" id="dclok" onclick="openDisc(false)"></button>
+  <div class="trialbar" id="trialbar" onclick="licOpen()"></div>
   <div class="today" id="todaycard"></div>
   <div class="grid" id="tiles" style="margin-top:14px"></div>
   <div class="disc" data-t="disclaimer"></div>
@@ -551,7 +565,8 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 <section id="favs" class="screen"><div class="top"><h2 data-t="nav4"></h2></div><div class="list" id="favlist"></div></section>
 <section id="settings" class="screen"><div class="top"><h2 data-t="nav5"></h2></div>
   <div class="list"><button class="item" onclick="pick=L;renderLangs();go('language')"><span style="font-size:26px;padding:8px">🌐</span><div class="t"><b data-t="langLbl"></b><div class="loc" id="setlang"></div></div>›</button>
-  <button class="item" onclick="openDisc(false)"><span style="font-size:26px;padding:8px">🛡️</span><div class="t"><b data-t="dclSet"></b><div class="loc" data-t="dclSetSub"></div></div>›</button></div>
+  <button class="item" onclick="openDisc(false)"><span style="font-size:26px;padding:8px">🛡️</span><div class="t"><b data-t="dclSet"></b><div class="loc" data-t="dclSetSub"></div></div>›</button>
+  <button class="item" id="setdevbtn" style="display:none" onclick="licOpen()"><span style="font-size:26px;padding:8px">🔑</span><div class="t"><b data-t="licSetT"></b><div class="loc" id="setdev"></div></div>›</button></div>
   <div class="copy" style="padding-top:18px">© 2026 Abode Digital Technology - All rights reserved.</div>
 </section>
 
@@ -1080,7 +1095,7 @@ const $=id=>document.getElementById(id);
 const UNITS={hi:[['each side','हर तरफ़'],['sec','सेकंड'],['min','मिनट'],['rounds','राउंड']],gu:[['each side','દરેક બાજુ'],['sec','સેકન્ડ'],['min','મિનિટ'],['rounds','રાઉન્ડ']],mr:[['each side','प्रत्येक बाजू'],['sec','सेकंद'],['min','मिनिटे'],['rounds','फेऱ्या']],pa:[['each side','ਹਰ ਪਾਸੇ'],['sec','ਸਕਿੰਟ'],['min','ਮਿੰਟ'],['rounds','ਗੇੜ']]};
 const dur=d=>(UNITS[L]||[]).reduce((t,[a,b])=>t.replace(a,b),d);
 
-function applyText(){try{renderDclOk()}catch(e){}
+function applyText(){try{renderDclOk();licBanner()}catch(e){}
   document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
   $('q').placeholder=T('search');
@@ -1094,13 +1109,14 @@ function applyText(){try{renderDclOk()}catch(e){}
 /* ---------- navigation ---------- */
 const NAVSCREENS=['home','library','prana','selt','progress','favs','settings','detail','morning','picker','mdone','help','body','problem','mudra','mudrad'];
 function go(id){
+  licGate();licBanner();
   if(typeof stopListen==='function'&&speaking)stopListen();
   if(typeof muStop==='function'&&muSpk)muStop();if(typeof muTReset==='function'&&id!=='mudrad'&&muT.id)muTReset();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
-  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='home')renderDclOk();if(id==='discl')renderDisc();else if(dclOn)dclStop();
+  if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='home'){renderDclOk();licBanner()}if(id==='discl')renderDisc();else if(dclOn)dclStop();
   if(id==='progress')renderStats();
   window.scrollTo(0,0);
 }
@@ -1922,6 +1938,113 @@ function tReset(){clearInterval(tId);tId=null;tLeft=tTotal;tDraw();const b=$('ts
 
 /* ---------- toast ---------- */
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+
+const LIC={ON:false,DAYS:7,PHONE:'9860046593',SECRET:'1ac33265ec953d93fc0b991b',K:'yw_lic',AL:'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'};
+function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}
+var mp=Math.pow,mw=mp(2,32),i,j,res='',words=[],al=ascii.length*8,hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,ic={};
+for(var c=2;pc<64;c++)if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}
+ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return;words[i>>2]|=j<<((3-i)%4)*8}
+words[words.length]=((al/mw)|0);words[words.length]=(al);
+for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+var t1=hash[7]+(r(e,6)^r(e,11)^r(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+var t2=(r(a,2)^r(a,13)^r(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+function licSig(id,P){const n=parseInt(sha256(LIC.SECRET+'|'+id+'|'+P).slice(0,10),16);let s='';for(let i=0;i<8;i++)s+=LIC.AL[Math.floor(n/Math.pow(32,7-i))%32];return s}
+/* ---------- free trial & licence ---------- */
+Object.assign(UI,{
+licOverTitle:{en:'Your free trial is over',hi:'आपका फ्री ट्रायल समाप्त हो गया है',gu:'તમારો ફ્રી ટ્રાયલ પૂરો થઈ ગયો છે',mr:'तुमचा मोफत ट्रायल संपला आहे'},
+licOverMsg:{en:'Call / WhatsApp 9860046593 for continuation.',hi:'जारी रखने के लिए कॉल / व्हाट्सऐप करें 9860046593',gu:'ચાલુ રાખવા માટે કૉલ / વોટ્સએપ કરો 9860046593',mr:'पुढे सुरू ठेवण्यासाठी कॉल / व्हॉट्सॲप करा 9860046593'},
+licActTitle:{en:'Free trial',hi:'फ्री ट्रायल',gu:'ફ્રી ટ્રાયલ',mr:'मोफत ट्रायल'},
+licActMsg:{en:'To continue after the free trial, Call / WhatsApp 9860046593.',hi:'फ्री ट्रायल के बाद जारी रखने के लिए कॉल / व्हाट्सऐप करें 9860046593',gu:'ફ્રી ટ્રાયલ પછી ચાલુ રાખવા કૉલ / વોટ્સએપ કરો 9860046593',mr:'मोफत ट्रायलनंतर सुरू ठेवण्यासाठी कॉल / व्हॉट्सॲप करा 9860046593'},
+licDl:{en:'Free trial: {n} days left',hi:'फ्री ट्रायल: {n} दिन बाकी',gu:'ફ્રી ટ્રાયલ: {n} દિવસ બાકી',mr:'मोफत ट्रायल: {n} दिवस बाकी'},
+licDl1:{en:'Last day of your free trial',hi:'आपके फ्री ट्रायल का आखिरी दिन',gu:'તમારા ફ્રી ટ્રાયલનો છેલ્લો દિવસ',mr:'तुमच्या मोफत ट्रायलचा शेवटचा दिवस'},
+licCall:{en:'Call',hi:'कॉल करें',gu:'કૉલ કરો',mr:'कॉल करा'},
+licWa:{en:'WhatsApp',hi:'व्हाट्सऐप',gu:'વોટ્સએપ',mr:'व्हॉट्सॲप'},
+licDev:{en:'Your Device ID',hi:'आपका डिवाइस आईडी',gu:'તમારો ડિવાઇસ આઈડી',mr:'तुमचा डिव्हाइस आयडी'},
+licCopy:{en:'Copy',hi:'कॉपी',gu:'કૉપિ',mr:'कॉपी'},
+licCopied:{en:'Copied ✓',hi:'कॉपी हो गया ✓',gu:'કૉપિ થઈ ગયું ✓',mr:'कॉपी झाले ✓'},
+licHave:{en:'Have an unlock code?',hi:'अनलॉक कोड है?',gu:'અનલૉક કોડ છે?',mr:'अनलॉक कोड आहे का?'},
+licUnlock:{en:'Unlock',hi:'अनलॉक करें',gu:'અનલૉક કરો',mr:'अनलॉक करा'},
+licBad:{en:'This code is not valid for this phone.',hi:'यह कोड इस फ़ोन के लिए सही नहीं है।',gu:'આ કોડ આ ફોન માટે માન્ય નથી.',mr:'हा कोड या फोनसाठी योग्य नाही.'},
+licUsed:{en:'This code has already been used.',hi:'यह कोड पहले ही इस्तेमाल हो चुका है।',gu:'આ કોડ પહેલેથી વપરાઈ ગયો છે.',mr:'हा कोड आधीच वापरला गेला आहे.'},
+licOkL:{en:'✅ Unlocked for lifetime. Thank you!',hi:'✅ हमेशा के लिए अनलॉक हो गया। धन्यवाद!',gu:'✅ કાયમ માટે અનલૉક થયું. આભાર!',mr:'✅ कायमचे अनलॉक झाले. धन्यवाद!'},
+licOkE:{en:'✅ Trial extended by {n} days. Thank you!',hi:'✅ ट्रायल {n} दिन बढ़ गया। धन्यवाद!',gu:'✅ ટ્રાયલ {n} દિવસ વધ્યો. આભાર!',mr:'✅ ट्रायल {n} दिवसांनी वाढला. धन्यवाद!'},
+licSetT:{en:'My Device ID',hi:'मेरा डिवाइस आईडी',gu:'મારો ડિવાઇસ આઈડી',mr:'माझा डिव्हाइस आयडी'},
+licUnT:{en:'Unlocked for lifetime',hi:'हमेशा के लिए अनलॉक',gu:'કાયમ માટે અનલૉક',mr:'कायमचे अनलॉक'},
+licBuy:{en:'Buy now',hi:'अभी खरीदें',gu:'હમણાં ખરીદો',mr:'आत्ताच खरेदी करा'},
+licPlayMsg:{en:'Please contact support.',hi:'कृपया सहायता से संपर्क करें।',gu:'કૃપા કરીને સપોર્ટનો સંપર્ક કરો.',mr:'कृपया सपोर्टशी संपर्क साधा.'},
+licSupport:{en:'Contact support on WhatsApp',hi:'WhatsApp पर सहायता से संपर्क करें',gu:'WhatsApp પર સપોર્ટનો સંપર્ક કરો',mr:'WhatsApp वर सपोर्टशी संपर्क साधा'},
+licHaveP:{en:'Have an access code?',hi:'एक्सेस कोड है?',gu:'એક્સેસ કોડ છે?',mr:'ॲक्सेस कोड आहे का?'},
+licActivate:{en:'Activate',hi:'सक्रिय करें',gu:'સક્રિય કરો',mr:'सक्रिय करा'},
+licClose:{en:'Continue',hi:'जारी रखें',gu:'ચાલુ રાખો',mr:'चालू ठेवा'}
+});
+const LICDAY=864e5;
+function licNewId(){let s='';try{const a=new Uint8Array(8);crypto.getRandomValues(a);for(const x of a)s+=LIC.AL[x%32]}catch(e){for(let i=0;i<8;i++)s+=LIC.AL[Math.floor(Math.random()*32)]}return s}
+function licFmt(id){return id.slice(0,4)+'-'+id.slice(4)}
+function licRead(){const r=[];try{r.push(JSON.parse(localStorage.getItem(LIC.K)))}catch(e){}
+  try{const m=document.cookie.match(/(?:^|; )yw_lic=([^;]*)/);if(m)r.push(JSON.parse(atob(decodeURIComponent(m[1]))))}catch(e){}return r}
+function licMerge(list){const o={t0:0,last:0,id:'',unl:0,ucode:'',extEnd:0,used:[]};
+  list.filter(Boolean).forEach(x=>{if(x.t0&&(!o.t0||x.t0<o.t0)){o.t0=x.t0;if(x.id)o.id=x.id}
+    if(!o.id&&x.id)o.id=x.id;o.last=Math.max(o.last,x.last||0);if(x.unl){o.unl=1;o.ucode=x.ucode||o.ucode}
+    o.extEnd=Math.max(o.extEnd,x.extEnd||0);(x.used||[]).forEach(u=>{if(o.used.indexOf(u)<0)o.used.push(u)})});return o}
+function idbOpen(){return new Promise((res,rej)=>{try{const q=indexedDB.open('ywlic',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej()}catch(e){rej()}})}
+function idbPut(s){idbOpen().then(d=>{d.transaction('k','readwrite').objectStore('k').put(s,'lic')}).catch(()=>{})}
+function idbGet(){return idbOpen().then(d=>new Promise(r=>{const q=d.transaction('k').objectStore('k').get('lic');q.onsuccess=()=>{try{r(JSON.parse(q.result))}catch(e){r(null)}};q.onerror=()=>r(null)})).catch(()=>null)}
+let LS=licMerge(licRead()),licSaved=0;
+function licSave(){licSaved=Date.now();const s=JSON.stringify(LS);try{localStorage.setItem(LIC.K,s)}catch(e){}
+  try{document.cookie='yw_lic='+encodeURIComponent(btoa(s))+';max-age=34560000;path=/;SameSite=Lax'}catch(e){}idbPut(s)}
+function licInit(){const n=Date.now(),fresh=!LS.t0;if(!LS.t0)LS.t0=n;if(!LS.id)LS.id=licNewId();LS.last=Math.max(LS.last,n);if(fresh)licSaved=n;else licSave()}
+function licNow(){const e=Math.max(Date.now(),LS.last);if(e-LS.last>0){LS.last=e;if(e-licSaved>60000)licSave()}return e}
+function licUnlocked(){return !!(LS.unl&&LS.ucode&&LS.ucode.slice(0,1)==='L'&&licSig(LS.id,'L')===LS.ucode.slice(1))}
+function licState(){const now=licNow(),end=Math.max(LS.t0+LIC.DAYS*LICDAY,LS.extEnd),un=licUnlocked();
+  return{unlocked:un,end:end,expired:!un&&now>=end,days:Math.max(0,Math.ceil((end-now)/LICDAY))}}
+function licRedeem(raw){const up=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const m=up.match(/^(L|E\d{2}[A-Z2-9]{2})([A-Z2-9]{8})$/);if(!m)return{ok:0,err:'licBad'};
+  const P=m[1];if(licSig(LS.id,P)!==m[2])return{ok:0,err:'licBad'};
+  if(P==='L'){LS.unl=1;LS.ucode=up;licSave();return{ok:1,msg:T('licOkL')}}
+  if(LS.used.indexOf(up)>=0)return{ok:0,err:'licUsed'};
+  const n=parseInt(P.slice(1,3),10),now=licNow(),st=licState();
+  LS.extEnd=Math.max(st.end,now)+n*LICDAY;LS.used.push(up);licSave();return{ok:1,msg:T('licOkE').replace('{n}',n)}}
+function licBanner(){const sb=$('setdevbtn'),tb=$('trialbar');if(!LIC.ON){if(sb)sb.style.display='none';if(tb)tb.style.display='none';return}if(sb)sb.style.display='';const s=licState(),sd=$('setdev');if(sd)sd.textContent=licFmt(LS.id)+' · '+(s.unlocked?T('licUnT'):s.expired?T('licOverTitle'):(s.days<=1?T('licDl1'):T('licDl').replace('{n}',s.days)));const b=$('trialbar');if(!b)return;
+  if(s.unlocked||s.expired){b.style.display='none';return}
+  b.style.display='block';b.textContent='🎁 '+(s.days<=1?T('licDl1'):T('licDl').replace('{n}',s.days))+' ›'}
+const LICPLAY=(()=>{try{const q=location.search;if(/[?&]mode=web\b/.test(q))localStorage.removeItem('yw_play');
+  if(/[?&]mode=play\b/.test(q))localStorage.setItem('yw_play','1');
+  const r=document.referrer||'';if(/^android-app:\/\//.test(r)&&!/webapk|com\.android\.chrome/.test(r))localStorage.setItem('yw_play','1');
+  return localStorage.getItem('yw_play')==='1'}catch(e){return false}})();
+function licShow(closable){let o=$('lic');if(!o){o=document.createElement('div');o.id='lic';o.className='licov';document.body.appendChild(o)}
+  const s=licState(),dev=licFmt(LS.id),ph=LIC.PHONE;
+  const P=LICPLAY,txt=P?'Hello, I need support with My Yoga - At Home. My Device ID: '+dev+'.':'Hello, my Yoga & Wellness free trial'+(s.expired?' is over':'')+'. My Device ID: '+dev+'. Please help me continue.';
+  const chips=[['en','EN'],['hi','हिं'],['gu','ગુ'],['mr','मरा']].map(c=>`<button class="${L===c[0]?'on':''}" onclick="licLang('${c[0]}')">${c[1]}</button>`).join('');
+  o.dataset.k=closable?'info':'lock';
+  o.innerHTML=`<div class="licbox"><div class="licchips">${chips}</div><div class="licico">${s.unlocked?'✅':closable?'🎁':'🔒'}</div>
+  <h2>${T(s.unlocked?'licUnT':closable?'licActTitle':'licOverTitle')}</h2>${closable&&!s.unlocked?`<div class="licdays">${s.days<=1?T('licDl1'):T('licDl').replace('{n}',s.days)}</div>`:''}
+  <p style="${s.unlocked||(P&&closable)?'display:none':''}">${P?T('licPlayMsg'):T(closable?'licActMsg':'licOverMsg')}</p>
+  ${closable&&!s.unlocked&&!P?`<a class="licbuy" target="_blank" rel="noopener" href="https://wa.me/91${ph}?text=${encodeURIComponent('Hello, I want to buy Yoga & Wellness (lifetime). My Device ID: '+dev+'. Please share the payment details.')}">🛒 ${T('licBuy')}</a>`:''}
+  <div class="licbtns" style="${s.unlocked?'display:none':''}">${P?'':`<a class="lcall" href="tel:+91${ph}">📞 ${T('licCall')}</a>`}<a class="lwa" target="_blank" rel="noopener" href="https://wa.me/91${ph}?text=${encodeURIComponent(txt)}">💬 ${P?T('licSupport'):T('licWa')}</a></div>
+  <div class="licdev"><small>${T('licDev')}</small><div class="licid"><b id="licid">${dev}</b><button onclick="licCopy()" id="liccopy">${T('licCopy')}</button></div></div>
+  <div class="licin" style="${s.unlocked?'display:none':''}"><small>${T(P?'licHaveP':'licHave')}</small><div class="licrow"><input id="liccode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="L-XXXX-XXXX"><button onclick="licTry()">${T(P?'licActivate':'licUnlock')}</button></div><div id="licmsg" class="licmsg"></div></div>
+  ${closable?`<button class="licx" onclick="licHide()">${T('licClose')}</button>`:''}</div>`;
+  o.style.display='flex'}
+function licHide(){const o=$('lic');if(o)o.style.display='none'}
+function licLang(id){L=id;try{localStorage.setItem('yw_lang',id)}catch(e){}const o=$('lic');licShow(o&&o.dataset.k==='info');try{applyText()}catch(e){}}
+function licCopy(){const t=$('licid').textContent;const done=()=>{const b=$('liccopy');b.textContent=T('licCopied');setTimeout(()=>{b.textContent=T('licCopy')},1500)};
+  try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}}
+function licTry(){const r=licRedeem($('liccode').value),m=$('licmsg');
+  if(r.ok){m.className='licmsg ok';m.textContent=r.msg;licBanner();setTimeout(()=>{licHide();licGate()},1400)}
+  else{m.className='licmsg bad';m.textContent=T(r.err)}}
+function licOpen(){if(LIC.ON)licShow(true)}
+function licGate(){if(!LIC.ON)return;const s=licState(),o=$('lic');
+  if(s.unlocked){if(o&&o.dataset.k==='lock')o.style.display='none';return}
+  if(s.expired&&(!o||o.style.display==='none'||o.dataset.k!=='lock'))licShow(false)}
+if(LIC.ON)licInit();
+if(LIC.ON)idbGet().then(x=>{if(x){LS=licMerge([LS,x]);if(!LS.id)LS.id=licNewId()}licSave();licGate();licBanner()});
+if(LIC.ON)setInterval(licGate,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){licGate();licBanner()}});
+licGate();
 
 /* ---------- start ---------- */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
