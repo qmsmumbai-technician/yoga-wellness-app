@@ -1608,7 +1608,7 @@ function renderListen(){
   $('lsn').innerHTML=ln&&window.speechSynthesis?`<div class="lsn"><button id="lsnbtn" class="${speaking?'on':''}" onclick="toggleListen()">${speaking?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'';
 }
 // fix English words some phone voices mispronounce
-const sayFix=t=>L==='en'?t.replace(/\b([Bb])eginner(s?)\b/g,(m,b,pl)=>(b==='B'?'Bee':'bee')+'-ginner'+pl):t;
+const sayFix=t=>L!=='en'?t:t.replace(/\.\s*Beginner level\./g,'. Level one.').replace(/\b[Tt]he Beginner level\b/g,'Level one').replace(/\bBeginner level\b/g,'Level one').replace(/\bthe basic \(beginner\) level\b/g,'the basic first level').replace(/\bBeginners\b/g,'New learners').replace(/\bbeginners\b/g,'new learners').replace(/\ba beginner\b/g,'new to yoga').replace(/\b[Bb]eginner\b/g,'first level');
 let lsT=null;
 function stopListen(){clearTimeout(lsT);try{speechSynthesis.cancel()}catch(e){}speaking=false;if($('lsnbtn'))renderListen()}
 function toggleListen(){
