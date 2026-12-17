@@ -1925,7 +1925,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker
 // reuse splash logo on language screen
 document.querySelector('.langhead .logo').outerHTML=document.querySelector('#splash .logo').outerHTML.replace('id="sun"','id="sun2"').replace('url(#sun)','url(#sun2)');
 pick=L;renderLangs();applyText();
-setTimeout(()=>{let saved=null;try{saved=localStorage.getItem('yw_lang')}catch(e){}if(!saved)go('language');else if(dclOK())go('home');else openDisc(true,'home')},3000);
+setTimeout(()=>{pick=L;renderLangs();go('language')},3000);
 </script>
 </body>
 </html>
