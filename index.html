@@ -333,6 +333,10 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .licrow{display:flex;gap:8px}.licrow input{flex:1;min-width:0;border:2px solid #c7d2fe;border-radius:12px;padding:10px 10px;font-size:16px;font-family:monospace;text-transform:uppercase;letter-spacing:1px}
 .licmsg{min-height:20px;margin-top:6px;font-size:13.5px;font-weight:700}.licmsg.bad{color:#b91c1c}.licmsg.ok{color:#15803d}
 .licx{margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;background:#eef2ff;color:#3730a3;font-weight:800;font-size:16px}
+.sgrp{border:2px solid #bfdbfe;border-radius:18px;overflow:hidden;margin:10px 0;background:#fff}
+.sgh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;background:#eff6ff;border:0;text-align:left;font:inherit;cursor:pointer}
+.sgi{font-size:26px}.sgt{flex:1;display:flex;flex-direction:column}.sgt b{font-size:16px;color:#1d4ed8}.sgt small{font-size:12px;color:#64748b;font-weight:600}
+.sgc{color:#1d4ed8;font-size:14px}.sgb{padding:2px 8px 8px}.sgs{font-size:12px;font-weight:800;color:#64748b;padding:10px 6px 4px;text-transform:none}
 </style>
 </head>
 <body>
@@ -1293,9 +1297,19 @@ const prSoon=(nm,sub)=>`<button class="item" style="opacity:.6" onclick="toast(T
       <div class="t"><b>${nm}</b>${sub?`<div class="loc">${sub}</div>`:''}<span class="soon">${T('soonTag')}</span></div></button>`;
 function medRoutine(){const R=T('medRt').split('|');return `<div class="card mroute"><h3>${R[0]}</h3>${R.slice(1).map(x=>`<div class="mr">${x}</div>`).join('')}</div>`}
 function snNote(){return `<div class="card snote"><div class="sn1"><b>${T('snGoalH')}</b><div>${T('snGoal')}</div></div><div class="sn2"><b>${T('snImpH')}</b><div>${T('snImp')}</div></div><div class="sn3"><b>${T('snStartH')}</b><div>${T('snStart')}</div></div></div>`}
+const SGRP={en:{t:'Seated / Chair Yoga',c:'exercises, all on a chair',w:'Warm-up',u:'Upper body and spine'},
+hi:{t:'बैठकर / कुर्सी योग',c:'अभ्यास, सभी कुर्सी पर',w:'वार्म-अप',u:'ऊपरी शरीर और रीढ़'},
+gu:{t:'બેસીને / ખુરશી યોગ',c:'કસરતો, બધી ખુરશી પર',w:'વોર્મ-અપ',u:'ઉપલું શરીર અને કરોડરજ્જુ'},
+mr:{t:'बसून / खुर्ची योग',c:'व्यायाम, सर्व खुर्चीवर',w:'वॉर्म-अप',u:'वरचे शरीर आणि मणका'}};
+let sgOpen=true;
+function sgToggle(){sgOpen=!sgOpen;renderPrana()}
+function sGroupHtml(){const g=SGRP[L]||SGRP.en,n=SLIST.filter(x=>typeof x==='string').length;
+  const row=x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🪑');
+  return `<div class="sgrp"><button class="sgh" onclick="sgToggle()" aria-expanded="${sgOpen}"><span class="sgi">🪑</span><span class="sgt"><b>${g.t}</b><small>${n} ${g.c}</small></span><span class="sgc">${sgOpen?'▲':'▼'}</span></button>`+
+   (sgOpen?`<div class="sgb"><div class="sgs">${g.w}</div>${SLIST.slice(0,3).map(row).join('')}<div class="sgs">${g.u}</div>${SLIST.slice(3).map(row).join('')}</div>`:'')+`</div>`}
 function renderPrana(){
   if(prSec==='s'){$('prtitle').textContent=T('s6');$('prcount').textContent=SLIST.filter(x=>typeof x==='string').length;
-    $('prlist').innerHTML=snNote()+(SLIST.length?SLIST.map(x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🪑')).join(''):`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
+    $('prlist').innerHTML=snNote()+(SLIST.length?sGroupHtml():`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
   if(prSec==='w'){$('prtitle').textContent=T('s4');$('prcount').textContent=WLIST.filter(x=>typeof x==='string').length;
     $('prlist').innerHTML=WLIST.map(x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🤸')).join('');return}
   if(prSec==='m'){$('prtitle').textContent=T('s3');$('prcount').textContent=MLIST.filter(x=>typeof x==='string').length;
