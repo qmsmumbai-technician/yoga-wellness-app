@@ -308,7 +308,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .mvcard small{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .mvcard b{font-size:14.5px;color:var(--indigo);line-height:1.3;display:block;margin-top:2px}
 .mvcard div.ba b{color:#047857}
-.langcard{margin:10px auto 2px;max-width:250px;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(40,30,10,.12);background:#fff}
+.langcard{margin:10px auto 2px;max-width:250px;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(40,30,10,.12);background:#fff;border-radius:6px}
 .langcard img{display:block;width:100%;height:auto}
 .langquote{max-width:420px;margin:8px auto 6px;padding:0 10px;text-align:center;font-style:italic;font-size:13px;line-height:1.4;color:#3b3f6b;font-weight:600}
 .langquote b{display:block;margin-top:3px;font-style:normal;font-size:13px;color:var(--indigo)}
@@ -1119,12 +1119,16 @@ function applyText(){try{renderDclOk();licBanner()}catch(e){}
 
 /* ---------- navigation ---------- */
 const NAVSCREENS=['home','library','prana','selt','progress','favs','settings','detail','morning','picker','mdone','help','body','problem','mudra','mudrad'];
+function fitLang(){const w=document.querySelector('#language .langwrap');if(!w||!$('language').classList.contains('on'))return;
+  w.style.zoom=1;const h=w.getBoundingClientRect().height+16,H=window.innerHeight;w.style.zoom=Math.max(.8,Math.min(1.35,(H-4)/h)).toFixed(3)}
+window.addEventListener('resize',fitLang);
 function go(id){
   licGate();licBanner();
   if(typeof stopListen==='function'&&speaking)stopListen();
   if(typeof muStop==='function'&&muSpk)muStop();if(typeof muTReset==='function'&&id!=='mudrad'&&muT.id)muTReset();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
+  if(id==='language')requestAnimationFrame(fitLang);
   $('nav').classList.toggle('on',NAVSCREENS.includes(id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id||(id==='detail'&&b.dataset.go==='library')));
   if(id!=='detail')tReset();if(id==='home')prMode=null;if(id==='selt')renderSel();if(id==='home'){renderDclOk();licBanner()}if(id==='discl')renderDisc();else if(dclOn)dclStop();
