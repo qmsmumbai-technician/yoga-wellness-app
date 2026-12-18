@@ -1297,6 +1297,10 @@ const prSoon=(nm,sub)=>`<button class="item" style="opacity:.6" onclick="toast(T
       <div class="t"><b>${nm}</b>${sub?`<div class="loc">${sub}</div>`:''}<span class="soon">${T('soonTag')}</span></div></button>`;
 function medRoutine(){const R=T('medRt').split('|');return `<div class="card mroute"><h3>${R[0]}</h3>${R.slice(1).map(x=>`<div class="mr">${x}</div>`).join('')}</div>`}
 function snNote(){return `<div class="card snote"><div class="sn1"><b>${T('snGoalH')}</b><div>${T('snGoal')}</div></div><div class="sn2"><b>${T('snImpH')}</b><div>${T('snImp')}</div></div><div class="sn3"><b>${T('snStartH')}</b><div>${T('snStart')}</div></div></div>`}
+const STLIST=[];
+const SSTG={en:{t:'Supported Standing Yoga',c:'exercises, standing with chair support',soon:'Coming soon'},hi:{t:'सहारे के साथ खड़े होकर योग',c:'अभ्यास, कुर्सी के सहारे खड़े होकर',soon:'जल्द आ रहा है'},gu:{t:'ટેકા સાથે ઊભા રહીને યોગ',c:'કસરતો, ખુરશીના ટેકા સાથે ઊભા રહીને',soon:'ટૂંક સમયમાં આવી રહ્યું છે'},mr:{t:'आधारासह उभे राहून योग',c:'व्यायाम, खुर्चीच्या आधाराने उभे राहून',soon:'लवकरच येत आहे'}};
+let stOpen=true;
+function stToggle(){stOpen=!stOpen;renderPrana()}
 const SGRP={en:{t:'Seated / Chair Yoga',c:'exercises, all on a chair',w:'Warm-up',u:'Upper body and spine'},
 hi:{t:'बैठकर / कुर्सी योग',c:'अभ्यास, सभी कुर्सी पर',w:'वार्म-अप',u:'ऊपरी शरीर और रीढ़'},
 gu:{t:'બેસીને / ખુરશી યોગ',c:'કસરતો, બધી ખુરશી પર',w:'વોર્મ-અપ',u:'ઉપલું શરીર અને કરોડરજ્જુ'},
@@ -1307,9 +1311,12 @@ function sGroupHtml(){const g=SGRP[L]||SGRP.en,n=SLIST.filter(x=>typeof x==='str
   const row=x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🪑');
   return `<div class="sgrp"><button class="sgh" onclick="sgToggle()" aria-expanded="${sgOpen}"><span class="sgi">🪑</span><span class="sgt"><b>${g.t}</b><small>${n} ${g.c}</small></span><span class="sgc">${sgOpen?'▲':'▼'}</span></button>`+
    (sgOpen?`<div class="sgb"><div class="sgs">${g.w}</div>${SLIST.slice(0,3).map(row).join('')}<div class="sgs">${g.u}</div>${SLIST.slice(3).map(row).join('')}</div>`:'')+`</div>`}
+function stGroupHtml(){const g=SSTG[L]||SSTG.en,n=STLIST.length;
+  if(!n)return `<div class="sgrp" style="border-style:dashed;border-color:#cbd5e1"><div class="sgh" style="background:#f8fafc;cursor:default"><span class="sgi">🧍</span><span class="sgt"><b style="color:#64748b">${g.t}</b><small>${g.soon}</small></span></div></div>`;
+  return `<div class="sgrp"><button class="sgh" onclick="stToggle()" aria-expanded="${stOpen}"><span class="sgi">🧍</span><span class="sgt"><b>${g.t}</b><small>${n} ${g.c}</small></span><span class="sgc">${stOpen?'▲':'▼'}</span></button>`+(stOpen?`<div class="sgb">${STLIST.map(prItem).join('')}</div>`:'')+`</div>`}
 function renderPrana(){
-  if(prSec==='s'){$('prtitle').textContent=T('s6');$('prcount').textContent=SLIST.filter(x=>typeof x==='string').length;
-    $('prlist').innerHTML=snNote()+(SLIST.length?sGroupHtml():`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
+  if(prSec==='s'){$('prtitle').textContent=T('s6');$('prcount').textContent=SLIST.filter(x=>typeof x==='string').length+STLIST.length;
+    $('prlist').innerHTML=snNote()+(SLIST.length?sGroupHtml()+stGroupHtml():`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
   if(prSec==='w'){$('prtitle').textContent=T('s4');$('prcount').textContent=WLIST.filter(x=>typeof x==='string').length;
     $('prlist').innerHTML=WLIST.map(x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🤸')).join('');return}
   if(prSec==='m'){$('prtitle').textContent=T('s3');$('prcount').textContent=MLIST.filter(x=>typeof x==='string').length;
