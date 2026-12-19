@@ -1346,9 +1346,16 @@ function sGroupHtml(){const g=SGRP[L]||SGRP.en,n=SLIST.filter(x=>typeof x==='str
 function stGroupHtml(){const g=SSTG[L]||SSTG.en,n=STLIST.length;
   if(!n)return `<div class="sgrp" style="border-style:dashed;border-color:#cbd5e1"><div class="sgh" style="background:#f8fafc;cursor:default"><span class="sgi">🧍</span><span class="sgt"><b style="color:#64748b">${g.t}</b><small>${g.soon}</small></span></div></div>`;
   return `<div class="sgrp"><button class="sgh" onclick="stToggle()" aria-expanded="${stOpen}"><span class="sgi">🧍</span><span class="sgt"><b>${g.t}</b><small>${n} ${g.c}</small></span><span class="sgc">${stOpen?'▲':'▼'}</span></button>`+(stOpen?`<div class="sgb">${STLIST.map(prItem).join('')}</div>`:'')+`</div>`}
+const BLIST=[];
+const SBRG={en:{t:'Balancing, Breathing & Relaxation',c:'exercises, balance, breathing and relaxation',soon:'Coming soon'},hi:{t:'संतुलन, श्वास और विश्राम',c:'अभ्यास, संतुलन, श्वास और विश्राम',soon:'जल्द आ रहा है'},gu:{t:'સંતુલન, શ્વાસ અને આરામ',c:'કસરતો, સંતુલન, શ્વાસ અને આરામ',soon:'ટૂંક સમયમાં આવી રહ્યું છે'},mr:{t:'संतुलन, श्वास आणि विश्रांती',c:'व्यायाम, संतुलन, श्वास आणि विश्रांती',soon:'लवकरच येत आहे'}};
+let bbOpen=true;
+function bbToggle(){bbOpen=!bbOpen;renderPrana()}
+function bGroupHtml(){const g=SBRG[L]||SBRG.en,n=BLIST.length;
+  if(!n)return `<div class="sgrp" style="border-style:dashed;border-color:#cbd5e1"><div class="sgh" style="background:#f8fafc;cursor:default"><span class="sgi">🧘</span><span class="sgt"><b style="color:#64748b">${g.t}</b><small>${g.soon}</small></span></div></div>`;
+  return `<div class="sgrp"><button class="sgh" onclick="bbToggle()" aria-expanded="${bbOpen}"><span class="sgi">🧘</span><span class="sgt"><b>${g.t}</b><small>${n} ${g.c}</small></span><span class="sgc">${bbOpen?'▲':'▼'}</span></button>`+(bbOpen?`<div class="sgb">${BLIST.map(prItem).join('')}</div>`:'')+`</div>`}
 function renderPrana(){
-  if(prSec==='s'){$('prtitle').textContent=T('s6');$('prcount').textContent=SLIST.filter(x=>typeof x==='string').length+STLIST.length;
-    $('prlist').innerHTML=snNote()+(SLIST.length?sGroupHtml()+stGroupHtml():`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
+  if(prSec==='s'){$('prtitle').textContent=T('s6');$('prcount').textContent=SLIST.filter(x=>typeof x==='string').length+STLIST.length+BLIST.length;
+    $('prlist').innerHTML=snNote()+(SLIST.length?sGroupHtml()+stGroupHtml()+bGroupHtml():`<div class="card" style="text-align:center;color:#64748b;font-weight:700">🪑 ${T('snSoon')}</div>`);return}
   if(prSec==='w'){$('prtitle').textContent=T('s4');$('prcount').textContent=WLIST.filter(x=>typeof x==='string').length;
     $('prlist').innerHTML=WLIST.map(x=>typeof x==='string'?prItem(x):prSoon(x[0],L==='en'?x[1]:(L==='gu'?x[3]:x[2])).replace('🌬️','🤸')).join('');return}
   if(prSec==='m'){$('prtitle').textContent=T('s3');$('prcount').textContent=MLIST.filter(x=>typeof x==='string').length;
