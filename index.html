@@ -307,6 +307,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .lsn button:active{transform:translateY(2px);box-shadow:0 2px 0 #141c55}
 .lsn button,.dcls button,#mulsn{position:relative;overflow:hidden;isolation:isolate}
 .lsn button::before,.dcls button::before,#mulsn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:rgba(255,255,255,.32);z-index:-1;transition:width .25s linear;pointer-events:none}
+.plbar{margin:8px 16px 0;padding:10px 12px 8px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px}.dcls+.plbar,#mulsn+.plbar{margin:0 0 12px}.plbar input[type=range]{width:100%;height:30px;accent-color:#3442a8;margin:0;touch-action:pan-y}.plt{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#334155}.plt button{background:#fee2e2;color:#991b1b;border-radius:10px;padding:6px 14px;font-weight:700;font-size:13px;border:0}
 .lsn button::after,.dcls button::after,#mulsn::after{content:'';position:absolute;left:0;bottom:0;height:5px;width:var(--p,0%);background:#fde047;z-index:-1;transition:width .25s linear;pointer-events:none}
 .mvcard{display:flex;gap:10px;margin:12px 16px 0}
 .mvcard div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
@@ -679,6 +680,8 @@ morning:{en:'Morning Yoga',hi:'सुबह का योग',gu:'સવાર�
 morningSub:{en:'15 min · Beginner',hi:'15 मिनट · शुरुआती',gu:'15 મિનિટ · શરૂઆત',mr:'15 मिनिटे · नवशिके',pa:'15 ਮਿੰਟ · ਸ਼ੁਰੂਆਤੀ'},
 startBtn:{en:'Start',hi:'शुरू',gu:'શરૂ',mr:'सुरू',pa:'ਸ਼ੁਰੂ'},
 pause:{en:'Pause',hi:'रोकें',gu:'થોભો',mr:'थांबा',pa:'ਰੋਕੋ'},
+resumeL:{en:'Resume',hi:'जारी रखें',gu:'ચાલુ રાખો',mr:'सुरू ठेवा',pa:'ਜਾਰੀ ਰੱਖੋ'},
+plPaused:{en:'Paused. Tap Resume to continue.',hi:'रुका हुआ है। जारी रखने के लिए ‘जारी रखें’ दबाएँ।',gu:'થોભાવ્યું છે. ચાલુ રાખવા ‘ચાલુ રાખો’ દબાવો.',mr:'थांबवले आहे. पुढे चालू करण्यासाठी ‘सुरू ठेवा’ दाबा.',pa:'ਰੁਕਿਆ ਹੋਇਆ ਹੈ।'},
 reset:{en:'Reset',hi:'फिर से',gu:'ફરીથી',mr:'पुन्हा',pa:'ਮੁੜ'},
 explore:{en:'Explore',hi:'देखें',gu:'જુઓ',mr:'पाहा',pa:'ਵੇਖੋ'},
 s1:{en:'Yoga Asanas',hi:'योगासन',gu:'યોગાસન',mr:'योगासने',pa:'ਯੋਗ ਆਸਣ'},
@@ -1313,16 +1316,14 @@ const DCL={"en": {"title": "Before You Begin", "h": "🙏 Before You Begin — P
 let dclMode='read',dclNext='home',dclOn=false;
 const dclOK=()=>{try{return localStorage.getItem('yw_disc')==='1'}catch(e){return false}};
 function dclLines(){const d=DCL[L]||DCL.en;return [d.h.replace('🙏 ',''),d.intro,d.agree].concat(d.pts.map((p,i)=>`${i+1}. ${p[0]} ${p[1]}`)).concat([d.risk])}
-function dclStop(){lpStop();try{speechSynthesis.cancel()}catch(e){}dclOn=false;const b=$('dclspk');if(b){b.className='';b.innerHTML='🔊 '+T('listen')}}
-function dclSpeak(){if(dclOn){dclStop();return}if(!window.speechSynthesis)return;const ln=dclLines(),v=pickVoice();
+function dclStop(){plStop(true);dclOn=false;const b=$('dclspk');if(b){b.className='';b.innerHTML='🔊 '+T('listen')}}
+function dclSpeak(){if(PL.st!=='idle'&&PL.cfg&&PL.cfg.btn==='dclspk'){plToggle();return}if(!window.speechSynthesis)return;const ln=dclLines(),v=pickVoice();
   const nv=(speechSynthesis.getVoices()||[]).length;if(!v&&nv&&L!=='en')toast(T('noVoice'));
-  try{speechSynthesis.cancel()}catch(e){}dclOn=true;const b=$('dclspk');if(b){b.className='on';b.innerHTML='⏹ '+T('stopL')}
-  lpStart('dclspk',ln.reduce((a,t)=>a+t.length,0));
-  ln.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(sayFix(t));u.lang=VLANG[L];if(v)u.voice=v;u.rate=.9;u.onstart=()=>lpItem(t.length,lpEst(t,.9));u.onboundary=e=>lpBound(e,t.length);if(i===ln.length-1){u.onend=dclStop;u.onerror=dclStop}speechSynthesis.speak(u)})}
+  plStart({btn:'dclspk',lines:ln,voice:v,lang:VLANG[L],rate:.9,fix:sayFix,after:()=>{if(PL.st==='idle'){dclOn=false;const b=$('dclspk');if(b){b.className='';b.innerHTML='🔊 '+T('listen')}}}});dclOn=true}
 function dclLang(id){dclStop();L=id;pick=id;try{localStorage.setItem('yw_lang',L)}catch(e){}applyText();renderDisc()}
 function renderDisc(){const d=DCL[L]||DCL.en;$('dcltitle').textContent=d.title;$('dclback').style.display=dclMode==='accept'?'none':'';
   $('dclbody').innerHTML=(dclMode==='accept'?`<div class="dcll">${LANGS.filter(x=>DCL[x.id]).map(x=>`<button class="${x.id===L?'act':''}" onclick="dclLang('${x.id}')">${x.name}</button>`).join('')}</div>`:'')+
-   (window.speechSynthesis?`<div class="dcls"><button id="dclspk" class="${dclOn?'on':''}" onclick="dclSpeak()">${dclOn?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'')+
+   (window.speechSynthesis?`<div class="dcls"><button id="dclspk" class="${PL.st==='play'&&dclOn?'on':''}" onclick="dclSpeak()">${dclOn&&PL.st!=='idle'?plLbl():'🔊 '+T('listen')}</button></div>`:'')+
    `<h3>${d.h}</h3><div class="lead">${d.intro}</div><b>${d.agree}</b><ol>${d.pts.map(p=>`<li><b>${p[0]}</b> ${p[1]}</li>`).join('')}</ol><div class="risk">${d.risk}</div><div class="copy" style="padding-top:14px">© 2026 Abode Digital Technology - All rights reserved.</div>`;
   $('dclfoot').style.display=dclMode==='accept'?'':'none';
   if(dclMode==='accept')$('dclfoot').innerHTML=`<label><input type="checkbox" id="dclchk" onchange="$('dclgo').disabled=!this.checked"><span>${d.tick}</span></label><button class="go" id="dclgo" disabled onclick="dclAccept()">${d.btn}</button>`;
@@ -1932,7 +1933,8 @@ function speechLines(){const sp=SPEECH[cur];if(!sp)return null;const lv=sp[lvl];
   return ln}
 function renderListen(){
   const ln=speechLines();
-  $('lsn').innerHTML=ln&&window.speechSynthesis?`<div class="lsn"><button id="lsnbtn" class="${speaking?'on':''}" onclick="toggleListen()">${speaking?'⏹ '+T('stopL'):'🔊 '+T('listen')}</button></div>`:'';
+  $('lsn').innerHTML=ln&&window.speechSynthesis?`<div class="lsn"><button id="lsnbtn" class="${PL.st==='play'?'on':''}" onclick="toggleListen()">${PL.cfg&&PL.cfg.btn==='lsnbtn'&&PL.st!=='idle'?plLbl():'🔊 '+T('listen')}</button></div>`:'';
+  if(PL.st!=='idle'&&PL.cfg&&PL.cfg.btn==='lsnbtn')plMount();
 }
 /* listen progress bar (fills the Listen button while speaking) */
 let LP={on:false,btn:'',tot:1,done:0,cw:0,t0:0,cd:1,bf:0,id:null};
@@ -1945,22 +1947,61 @@ function lpStop(){clearInterval(LP.id);LP.id=null;if(LP.on){LP.on=false;lpDraw(0
 const lpEst=(t,r)=>t.length*1000/(13*(r||.9));
 // fix English words some phone voices mispronounce
 const sayFix=t=>L!=='en'?t:t.replace(/\.\s*Beginner level\./g,'. Level one.').replace(/\b[Tt]he Beginner level\b/g,'Level one').replace(/\bBeginner level\b/g,'Level one').replace(/\bthe basic \(beginner\) level\b/g,'the basic first level').replace(/\bBeginners\b/g,'New learners').replace(/\bbeginners\b/g,'new learners').replace(/\ba beginner\b/g,'new to yoga').replace(/\b[Bb]eginner\b/g,'first level');
+/* ---------- voice player: pause / resume / drag-to-seek, auto-pause on call, SMS or app switch ---------- */
+const PL={st:'idle',ch:[],cum:[],tot:1,idx:0,tok:0,lt:null,t0:0,cfg:null,drag:false,iv:null};
+function plBuild(ln,rate){const out=[];
+  const add=(t,ms,pz)=>out.push({t,ms,pz});
+  ln.forEach(x=>{const q=/^~(\d+)$/.exec(x);if(q){add(null,q[1]*1000,true);return}
+    let parts=String(x).split(/(?<!\d\.)(?<=[.।!?])\s+/).filter(Boolean),m=[];
+    parts.forEach(t=>{if(m.length&&m[m.length-1].length<28)m[m.length-1]+=' '+t;else m.push(t)});
+    if(m.length>1&&m[m.length-1].length<28){const l=m.pop();m[m.length-1]+=' '+l}
+    m.forEach(t=>add(t,Math.max(700,t.length*1000/(13*rate)),false))});
+  return out}
+const plFmt=ms=>{const t=Math.max(0,Math.round(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function plPos(){if(!PL.ch.length)return 0;const c=PL.ch[Math.min(PL.idx,PL.ch.length-1)];const el=PL.st==='play'?Math.min(Date.now()-PL.t0,c.ms):0;return PL.cum[Math.min(PL.idx,PL.ch.length-1)]+el}
+function plLbl(){const c=PL.cfg||{};const lb=c.labels||{idle:'🔊 '+T('listen'),play:'⏸ '+T('pause'),pause:'▶ '+T('resumeL')};return lb[PL.st]||lb.idle}
+function plBtn(){const c=PL.cfg;if(!c)return;const b=$(c.btn);if(!b)return;b.innerHTML=plLbl();b.className=PL.st==='play'?'on':''}
+function plMount(){const old=$('plbar');if(old)old.remove();if(PL.st==='idle'||!PL.cfg)return;const b=$(PL.cfg.btn);if(!b)return;
+  const host=(b.parentNode&&b.parentNode.id!=='lsn'&&/lsn|dcls/.test(b.parentNode.className))?b.parentNode:b;
+  host.insertAdjacentHTML('afterend',`<div class="plbar" id="plbar"><input type="range" id="plrng" min="0" max="1000" step="1" value="0" aria-label="Progress"><div class="plt"><span id="plcur">0:00</span><button onclick="plStopBtn()">⏹ ${T('stopL')}</button><span id="pltot">${plFmt(PL.tot)}</span></div></div>`);
+  const r=$('plrng');r.addEventListener('pointerdown',()=>{PL.drag=true});r.addEventListener('touchstart',()=>{PL.drag=true},{passive:true});
+  r.addEventListener('input',()=>{PL.drag=true;$('plcur').textContent=plFmt(r.value/1000*PL.tot)});
+  r.addEventListener('change',()=>{plSeek(r.value/1000);PL.drag=false});plTick()}
+function plTick(){if(PL.st==='idle')return;const r=$('plrng');if(r&&!PL.drag){const pos=plPos();r.value=Math.round(Math.min(1,pos/PL.tot)*1000);const c=$('plcur');if(c)c.textContent=plFmt(pos)}
+  const t=$('pltot');if(t)t.textContent=plFmt(PL.tot)}
+function plRun(){if(PL.st!=='play')return;const tok=++PL.tok;clearTimeout(PL.lt);
+  if(PL.idx>=PL.ch.length){plStop(true);return}
+  const c=PL.ch[PL.idx];PL.t0=Date.now();
+  if(c.pz){PL.lt=setTimeout(()=>{if(tok!==PL.tok)return;PL.idx++;plRun()},c.ms);return}
+  const cf=PL.cfg,u=new SpeechSynthesisUtterance(cf.fix?cf.fix(c.t):c.t);u.lang=cf.lang;if(cf.voice)u.voice=cf.voice;u.rate=cf.rate;
+  u.onend=()=>{if(tok!==PL.tok)return;if(Date.now()-PL.t0<c.ms*.2&&c.t.length>30){plPause(true);return}PL.idx++;plRun()};
+  u.onerror=e=>{if(tok!==PL.tok)return;const er=e&&e.error;if(er==='canceled'||er==='interrupted'){plPause(true);return}PL.idx++;plRun()};
+  try{speechSynthesis.speak(u)}catch(e){plPause(true)}}
+function plStart(cfg){plStop(true);PL.cfg=cfg;PL.ch=plBuild(cfg.lines,cfg.rate);let a=0;PL.cum=PL.ch.map(c=>{const x=a;a+=c.ms;return x});PL.tot=Math.max(1,a);PL.idx=0;PL.st='play';
+  try{speechSynthesis.cancel()}catch(e){}
+  plBtn();plMount();clearInterval(PL.iv);PL.iv=setInterval(plWatch,500);setTimeout(plRun,60)}
+function plWatch(){if(PL.st==='idle'){clearInterval(PL.iv);return}plTick();
+  if(PL.st==='play'){const c=PL.ch[PL.idx];if(c&&!c.pz&&Date.now()-PL.t0>2500&&!speechSynthesis.speaking&&!speechSynthesis.pending&&Date.now()-PL.t0>c.ms+2500)plPause(true)}}
+function plPause(auto){if(PL.st!=='play')return;PL.st='pause';PL.tok++;clearTimeout(PL.lt);try{speechSynthesis.cancel()}catch(e){}plBtn();plTick();if(auto)toast(T('plPaused'))}
+function plResume(){if(PL.st!=='pause')return;PL.st='play';plBtn();setTimeout(plRun,80)}
+function plToggle(){if(PL.st==='play')plPause(false);else if(PL.st==='pause')plResume()}
+function plSeek(f){if(PL.st==='idle')return;const target=Math.max(0,Math.min(.999,f))*PL.tot;let i=0;while(i<PL.ch.length-1&&PL.cum[i+1]<=target)i++;
+  while(i<PL.ch.length-1&&PL.ch[i].pz)i++;PL.idx=i;PL.tok++;clearTimeout(PL.lt);try{speechSynthesis.cancel()}catch(e){}
+  if(PL.st==='play'){PL.t0=Date.now();setTimeout(plRun,150)}plTick()}
+function plStop(quiet){const was=PL.st!=='idle';PL.st='idle';PL.tok++;clearTimeout(PL.lt);clearInterval(PL.iv);try{speechSynthesis.cancel()}catch(e){}
+  const old=$('plbar');if(old)old.remove();const c=PL.cfg;if(c){plBtn();if(c.after)c.after()}PL.drag=false;return was}
+function plStopBtn(){plStop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)plPause(true)});
+window.addEventListener('pagehide',()=>plPause(true));
 let lsT=null;
-function stopListen(){lpStop();clearTimeout(lsT);try{speechSynthesis.cancel()}catch(e){}speaking=false;if($('lsnbtn'))renderListen()}
+function stopListen(){plStop(true);speaking=false;if($('lsnbtn'))renderListen()}
 function toggleListen(){
-  if(speaking){stopListen();return}
+  if(PL.st!=='idle'){plToggle();return}
   const ln=speechLines();if(!ln)return;
   const v=pickVoice();
   const nv=(speechSynthesis.getVoices()||[]).length;if(!v&&nv&&L!=='en')toast(T('noVoice'));
-  try{speechSynthesis.cancel()}catch(e){}
-  speaking=true;renderListen();
-  lpStart('lsnbtn',ln.reduce((a,t)=>{const q=/^~(\d+)$/.exec(t);return a+(q?q[1]*13:t.length)},0));
-  let i=0;const next=()=>{if(!speaking)return;if(i>=ln.length){lpStop();speaking=false;renderListen();return}
-    const t=ln[i++],m=/^~(\d+)$/.exec(t);if(m){lpItem(m[1]*13,m[1]*1000);lsT=setTimeout(next,m[1]*1000);return}
-    const u=new SpeechSynthesisUtterance(sayFix(t.replace(/^(\d)\.\s/,'$1. ')));u.lang=VLANG[L];if(v)u.voice=v;u.rate=cur[0]==='m'?.82:.9;
-    lpItem(t.length,lpEst(t,u.rate));u.onboundary=e=>lpBound(e,t.length);
-    u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
-  next();
+  plStart({btn:'lsnbtn',lines:ln,voice:v,lang:VLANG[L],rate:cur[0]==='m'?.82:.9,fix:t=>sayFix(t.replace(/^(\d)\.\s/,'$1. ')),after:()=>{if(PL.st==='idle'){speaking=false;if($('lsnbtn'))renderListen()}}});
+  speaking=true;
 }
 try{speechSynthesis.onvoiceschanged=()=>{}; speechSynthesis.getVoices()}catch(e){}
 
@@ -2122,15 +2163,14 @@ function muTReset(){clearInterval(muT.id);muT.id=null;muT.left=muT.tot;if($('mut
 function muTStart(){if(muT.id){clearInterval(muT.id);muT.id=null;$('mutst').textContent='शुरू करें';return}
   if(muT.left<=0)muT.left=muT.tot;$('mutst').textContent='रोकें';
   muT.id=setInterval(()=>{muT.left--;$('mutv').textContent=muFmt(muT.left);if(muT.left<=0){clearInterval(muT.id);muT.id=null;$('mutst').textContent='शुरू करें';toast('बहुत बढ़िया! 🌿');try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},1000)}
-function muRL(){const b=$('mulsn');if(b)b.innerHTML=muSpk?'⏹ रोकें':'🔊 सुनें'}
-function muStop(){lpStop();if(muSpk){muSpk=false;try{speechSynthesis.cancel()}catch(e){}}muRL()}
-function muListen(){if(muSpk){muStop();return}const m=muCur;if(!m)return;
+const MULB={idle:'🔊 सुनें',play:'⏸ विराम',pause:'▶ जारी रखें'};
+function muRL(){const b=$('mulsn');if(b)b.innerHTML=MULB[PL.cfg&&PL.cfg.btn==='mulsn'?PL.st:'idle']}
+function muStop(){if(PL.cfg&&PL.cfg.btn==='mulsn')plStop(true);muSpk=false;muRL()}
+function muListen(){if(PL.st!=='idle'&&PL.cfg&&PL.cfg.btn==='mulsn'){plToggle();return}const m=muCur;if(!m)return;
   const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const v=vs.find(x=>/^hi/i.test(x.lang));
   if(!v&&vs.length)toast(T('noVoice'));
   const ln=[m.n+'।','विधि।',...m.how,...(m.note?[m.note]:[]),'लाभ।',...m.ben,'अभ्यास: '+m.t.replace(/–/g,'से')+'।'];
-  try{speechSynthesis.cancel()}catch(e){}muSpk=true;muRL();lpStart('mulsn',ln.reduce((a,t)=>a+t.length,0));let i=0;
-  const next=()=>{if(!muSpk)return;if(i>=ln.length){lpStop();muSpk=false;muRL();return}
-    const t=ln[i++],u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';if(v)u.voice=v;u.rate=.88;lpItem(t.length,lpEst(t,.88));u.onboundary=e=>lpBound(e,t.length);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()}
+  plStart({btn:'mulsn',lines:ln,voice:v,lang:'hi-IN',rate:.88,labels:MULB,after:()=>{if(PL.st==='idle'){muSpk=false;muRL()}else muRL()}});muSpk=true;muRL()}
 
 
 /* mudra links on practice screens */
