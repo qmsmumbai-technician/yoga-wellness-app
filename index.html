@@ -30,6 +30,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 #splash .bylogo{margin-top:10px;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}#splash .bylogo img{display:block;width:190px}
 .copy{font-size:12px;text-align:center;padding:6px 16px 14px;color:var(--muted)}#splash .copy{color:#fff;opacity:.7;padding:0;margin-top:14px}
 .mroute h3{margin:0 0 8px}.mroute .mr{padding:6px 0;border-top:1px dashed #d6d3d1;font-size:15.5px}.mroute .mr:first-of-type{border-top:0}
+.snban{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .snote{padding:14px;display:grid;gap:10px;background:#f0f9ff;border:1.5px solid #bae6fd}.snote b{display:block;font-size:15px;margin-bottom:3px}.snote div div{font-size:14.5px;line-height:1.5}.sn2{background:#fff7ed;border-radius:12px;padding:10px 12px;border:1.5px solid #fdba74}.sn3{background:#f0fdf4;border-radius:12px;padding:10px 12px;border:1.5px solid #86efac}
 .prwarn{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:#fef2f2;border:2px solid #dc2626;color:#b91c1c;font-size:16.5px;font-weight:800;line-height:1.45}.prwarn b{font-size:26px;line-height:1}
 .cocard{text-align:center;padding:16px 16px 4px}.cocard .by{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
@@ -1376,7 +1377,7 @@ function prItem(x){const a=AA.find(y=>y[0]===x);
 const prSoon=(nm,sub)=>`<button class="item" style="opacity:.6" onclick="toast(T('soonMsg'))"><div style="width:66px;height:74px;border-radius:12px;flex:none;background:#dcfce7;display:grid;place-items:center;font-size:28px">🌬️</div>
       <div class="t"><b>${nm}</b>${sub?`<div class="loc">${sub}</div>`:''}<span class="soon">${T('soonTag')}</span></div></button>`;
 function medRoutine(){const R=T('medRt').split('|');return `<div class="card mroute"><h3>${R[0]}</h3>${R.slice(1).map(x=>`<div class="mr">${x}</div>`).join('')}</div>`}
-function snNote(){return `<div class="card snote"><div class="sn1"><b>${T('snGoalH')}</b><div>${T('snGoal')}</div></div><div class="sn2"><b>${T('snImpH')}</b><div>${T('snImp')}</div></div><div class="sn3"><b>${T('snStartH')}</b><div>${T('snStart')}</div></div></div>`}
+function snNote(){return `<img class="snban" src="img/seniors_banner.jpg" alt="" width="1000" height="563" loading="lazy"><div class="card snote"><div class="sn1"><b>${T('snGoalH')}</b><div>${T('snGoal')}</div></div><div class="sn2"><b>${T('snImpH')}</b><div>${T('snImp')}</div></div><div class="sn3"><b>${T('snStartH')}</b><div>${T('snStart')}</div></div></div>`}
 const SULIST=['sn00','sn01','sn02','sn03','sn04','sn05','sn06','sn07','sn08','sn09','sn10','sn11','sn12'];
 const STLIST=['s13','s14','s15','s16','s17','s18','s19','s20'];
 const SSTG={en:{t:'Supported Standing Yoga',c:'exercises, standing with chair support',soon:'Coming soon'},hi:{t:'सहारे के साथ खड़े होकर योग',c:'अभ्यास, कुर्सी के सहारे खड़े होकर',soon:'जल्द आ रहा है'},gu:{t:'ટેકા સાથે ઊભા રહીને યોગ',c:'કસરતો, ખુરશીના ટેકા સાથે ઊભા રહીને',soon:'ટૂંક સમયમાં આવી રહ્યું છે'},mr:{t:'आधारासह उभे राहून योग',c:'व्यायाम, खुर्चीच्या आधाराने उभे राहून',soon:'लवकरच येत आहे'}};
