@@ -1,7 +1,7 @@
 {
   "name": "My Yoga – At Home",
   "short_name": "My Yoga",
-  "description": "Learn Yoga. Breathe Better. Meditate. Stay Healthy.",
+  "description": "Learn Yoga. Breathe Mindfully. Meditate. Relax.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
