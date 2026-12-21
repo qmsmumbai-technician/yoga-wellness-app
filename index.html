@@ -344,6 +344,8 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 .sgh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;background:#eff6ff;border:0;text-align:left;font:inherit;cursor:pointer}
 .sgi{font-size:26px}.sgt{flex:1;display:flex;flex-direction:column}.sgt b{font-size:16px;color:#1d4ed8}.sgt small{font-size:12px;color:#64748b;font-weight:600}
 .sgc{color:#1d4ed8;font-size:14px}.sgb{padding:2px 8px 8px}.sgs{font-size:12px;font-weight:800;color:#64748b;padding:10px 6px 4px;text-transform:none}
+.applogo{width:150px;height:150px;border-radius:32px;filter:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.applogo2{width:84px;height:84px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.2);margin:0 auto 6px}
 </style>
 </head>
 <body>
@@ -351,18 +353,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 
 <!-- 1. SPLASH -->
 <section id="splash" class="screen on">
-  <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
-    <defs><radialGradient id="sun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>
-    <circle cx="60" cy="60" r="56" fill="url(#sun)"/>
-    <g fill="#1e2a78">
-      <circle cx="60" cy="33" r="8.5"/>
-      <path d="M49 45q11-5 22 0l4 26q-15 6-30 0z"/>
-      <path d="M50 49q-12 10-20 24l5 3q9-11 17-17z"/>
-      <path d="M70 49q12 10 20 24l-5 3q-9-11-17-17z"/>
-      <path d="M26 82q34-16 68 0q-4 9-34 9t-34-9z"/>
-    </g>
-    <g fill="#16a34a"><path d="M60 92q-9 6-20 5q8-9 20-5z"/><path d="M60 92q9 6 20 5q-8-9-20-5z"/></g>
-  </svg>
+  <img class="logo applogo" src="icons/icon-512.png" alt="My Yoga – At Home">
   <h1 data-t="app"></h1>
   <p data-t="tagline"></p>
   <div class="dots"><i></i><i></i><i></i></div>
@@ -375,7 +366,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 <section id="language" class="screen">
   <div class="langwrap">
     <div class="langhead">
-      <svg class="logo" viewBox="0 0 120 120"><use href="#none"/></svg>
+      <img class="logo applogo2" src="icons/icon-512.png" alt="">
       <h2>Choose your language</h2>
       <p>भाषा चुनें · ભાષા પસંદ કરો · भाषा निवडा</p>
     </div>
