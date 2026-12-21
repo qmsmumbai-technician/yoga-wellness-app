@@ -1,5 +1,5 @@
 // Yoga & Wellness service worker – network first, cache as fallback (works offline after first visit)
-const CACHE = 'yw-v8';
+const CACHE = 'yw-v9';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
