@@ -323,6 +323,8 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 #language .lang b{font-size:20px}
 #language .langhead{margin-bottom:8px}
 #language .langhead .logo{width:52px;height:52px}
+.langban{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 6px;border-radius:16px;box-shadow:0 4px 14px rgba(30,58,138,.18)}
+@media (max-height:700px){.langban{max-width:300px}}
 #language{padding-bottom:16px}
 #langgo.dim{opacity:.45}
 #langgo.shake{animation:lshake .35s}
@@ -366,7 +368,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 <section id="language" class="screen">
   <div class="langwrap">
     <div class="langhead">
-      <img class="logo applogo2" src="icons/icon-512.png" alt="">
+      <img class="langban" src="img/lang-banner.jpg" alt="My Yoga – At Home" width="1000" height="563">
       <h2>Choose your language</h2>
       <p>भाषा चुनें · ભાષા પસંદ કરો · भाषा निवडा</p>
     </div>
@@ -2169,7 +2171,7 @@ licGate();
 /* ---------- start ---------- */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
 // reuse splash logo on language screen
-document.querySelector('.langhead .logo').outerHTML=document.querySelector('#splash .logo').outerHTML.replace('id="sun"','id="sun2"').replace('url(#sun)','url(#sun2)');
+
 pick=L;renderLangs();applyText();
 setTimeout(()=>{pick=null;renderLangs();go('language')},3000);
 </script>
