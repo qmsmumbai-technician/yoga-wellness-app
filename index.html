@@ -1540,7 +1540,7 @@ function toggleFav(){
 }
 function renderFavs(){
   const rows=AA.filter(a=>favs.includes(a[0]));
-  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}')"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div>♥</button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
+  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}'${A.includes(a)?'':",false,'b'"})"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div>♥</button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
 }
 
 
