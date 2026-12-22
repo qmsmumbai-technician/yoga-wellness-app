@@ -534,7 +534,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
     <div class="pl-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="10" fill="none"/><circle id="plarc" cx="60" cy="60" r="52" stroke="#f59e0b" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><span id="plval"></span></div>
     <button onclick="plStep(1)">⏭</button>
   </div>
-  <div class="pl-mid" style="margin-top:0"><button class="pp" id="plpp" onclick="plPause()">⏸</button></div>
+  <div class="pl-mid" style="margin-top:0"><button class="pp" id="plpp" onclick="wkPause()">⏸</button></div>
 </section>
 
 <!-- MORNING YOGA DONE -->
@@ -1397,7 +1397,7 @@ function selToggle(id){const i=SEL.findIndex(x=>x.id===id);if(i>=0)SEL.splice(i,
 function selLv(id,v){const x=SEL.find(x=>x.id===id);if(x){x.lv=v;saveSEL()}renderSel(id,v)}
 function selClear(){SEL=[];saveSEL();renderSel()}
 const selSecs=()=>SEL.reduce((t,x)=>t+defSecs(x.id,x.lv),0)+Math.max(0,SEL.length-1)*10;
-function selStart(){if(!SEL.length)return;plStart(SEL.map(x=>({id:x.id,lv:x.lv,secs:defSecs(x.id,x.lv)})))}
+function selStart(){if(!SEL.length)return;wkStart(SEL.map(x=>({id:x.id,lv:x.lv,secs:defSecs(x.id,x.lv)})))}
 function selToMorning(){let c=0;SEL.forEach(x=>{if(!MY.find(m=>m.id===x.id&&myL(m)===x.lv)){MY.push({id:x.id,secs:defSecs(x.id,x.lv),lv:x.lv});c++}});saveMY();renderToday();renderMorning();toast(`${c} ${T('addedN')}`)}
 let selTmp={};
 function renderSel(kid,kv){
@@ -1563,7 +1563,7 @@ function renderToday(){
     c.innerHTML=`<div class="ph">🌅</div><div><small data-t="todayLbl">${T('todayLbl')}</small><b>${T('myMorning')}</b><small>${T('emptyMorning')}</small><br><button class="go" onclick="go('morning')">${T('choose')}</button></div>`;
   }else{
     const m=Math.max(1,Math.round(totalSecs()/60));
-    c.innerHTML=`<img src="${thumb(MY[0].id)}" alt=""><div><small>${T('todayLbl')}</small><b>${T('myMorning')}</b><small>${MY.length} ${T('asanasN')} · ${m} ${T('minU')}</small><br><button class="go" onclick="plStart()">▶ ${T('startBtn')}</button><button class="go2" onclick="go('morning')">✎ ${T('edit')}</button></div>`;
+    c.innerHTML=`<img src="${thumb(MY[0].id)}" alt=""><div><small>${T('todayLbl')}</small><b>${T('myMorning')}</b><small>${MY.length} ${T('asanasN')} · ${m} ${T('minU')}</small><br><button class="go" onclick="wkStart()">▶ ${T('startBtn')}</button><button class="go2" onclick="go('morning')">✎ ${T('edit')}</button></div>`;
   }
 }
 function renderMorning(){
@@ -1574,7 +1574,7 @@ function renderMorning(){
     <div class="t"><b>${i+1}. ${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}${sided(x.id)?' · '+T('eachSide')+' ½':''}${myL(x)!=='b'?` <span class="tagx ${LVK[myL(x)]}">${T(LVK[myL(x)])}</span>`:''}</div>
     <div class="stepper"><button onclick="mTime(${i},-5)">−</button><span>${fmt(x.secs)}</span><button onclick="mTime(${i},5)">+</button></div></div>
     <div class="mv"><button onclick="mMove(${i},-1)">▲</button><button onclick="mMove(${i},1)">▼</button><button class="x" onclick="mDel(${i})">✕</button></div></div>`}).join('');
-  $('mstart').innerHTML=`<button class="big" onclick="plStart()">▶ ${T('startBtn')}</button>`;
+  $('mstart').innerHTML=`<button class="big" onclick="wkStart()">▶ ${T('startBtn')}</button>`;
 }
 function mTime(i,d){MY[i].secs=Math.min(1800,Math.max(10,MY[i].secs+d));saveMY();renderMorning();renderToday()}
 function mMove(i,d){const j=i+d;if(j<0||j>=MY.length)return;[MY[i],MY[j]]=[MY[j],MY[i]];saveMY();renderMorning();renderToday()}
@@ -1606,7 +1606,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 async function wakeOn(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{wake&&wake.release();wake=null}catch(e){}}
 let SQ=[];
-function plStart(list){SQ=Array.isArray(list)?list:MY;if(!SQ.length){go('morning');return}P={i:0,left:SQ[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(plTick,1000)}
+function wkStart(list){SQ=Array.isArray(list)?list:MY;if(!SQ.length){go('morning');return}P={i:0,left:SQ[0].secs,ready:5,paused:false,half:false};beep(660,200);wakeOn();go('player');plShow();clearInterval(P.id);P.id=setInterval(wkTick,1000)}
 function plShow(){
   const x=SQ[P.i],a=asn(x.id),f=cont(x.id,myL(x));
   $('plimg').innerHTML=`<img src="${f?(f.img[L]||f.img.en):thumb(x.id)}" alt="">`;
@@ -1620,7 +1620,7 @@ function plDraw(){
   else{$('plready').textContent=P.half?T('switchSide'):'';$('plval').textContent=P.left;$('plarc').style.stroke='#f59e0b';$('plarc').style.strokeDashoffset=326.7*(1-P.left/x.secs)}
   $('plpp').textContent=P.paused?'▶':'⏸';
 }
-function plTick(){
+function wkTick(){
   if(P.paused)return;
   const x=SQ[P.i];
   if(P.ready>0){P.ready--;if(P.ready===0){beep(880,350);vib(200)}plDraw();return}
@@ -1633,7 +1633,7 @@ function plTick(){
   }
   plDraw();
 }
-function plPause(){P.paused=!P.paused;plDraw()}
+function wkPause(){P.paused=!P.paused;plDraw()}
 function plStep(d){const j=P.i+d;if(j<0)return;if(j>=SQ.length){plFinish();return}P.i=j;P.left=SQ[j].secs;P.ready=3;P.half=false;plShow()}
 function plExit(){clearInterval(P.id);wakeOff();go(SQ===MY?'morning':'selt')}
 function plFinish(){
