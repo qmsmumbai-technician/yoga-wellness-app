@@ -145,6 +145,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .item img{width:66px;height:74px;object-fit:cover;border-radius:12px;flex:none;background:#e8f5e9}
 .item .t{flex:1;min-width:0}
 .item b{font-size:16px;color:var(--indigo);display:block}
+.favrm{flex:none;align-self:center;font-size:13px;font-weight:800;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:8px 10px;max-width:96px;text-align:center;line-height:1.2}
 .item .loc{font-size:14.5px;color:var(--ink)}
 .item .meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
 .tagx{font-size:12px;border-radius:8px;padding:2px 8px;background:#eef2ff;color:var(--indigo2)}
@@ -1538,9 +1539,12 @@ function toggleFav(){
   try{localStorage.setItem('yw_favs',JSON.stringify(favs))}catch(e){}
   $('favbtn').textContent=favs.includes(cur)?'♥':'♡';renderList();renderFavs();
 }
+const FAVRM={en:'Remove Favourite',hi:'पसंदीदा हटाएँ',gu:'મનપસંદ કાઢો',mr:'आवडते काढा'};
+function rmFav(id){const i=favs.indexOf(id);if(i>=0)favs.splice(i,1);try{localStorage.setItem('yw_favs',JSON.stringify(favs))}catch(e){}
+  try{renderList()}catch(e){}renderFavs()}
 function renderFavs(){
   const rows=AA.filter(a=>favs.includes(a[0]));
-  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}'${A.includes(a)?'':",false,'b'"})"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div>♥</button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
+  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}'${A.includes(a)?'':",false,'b'"})"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div><span class="favrm" role="button" onclick="event.stopPropagation();rmFav('${a[0]}')">${FAVRM[L]||FAVRM.en}</span></button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
 }
 
 

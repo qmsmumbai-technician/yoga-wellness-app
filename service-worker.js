@@ -1,6 +1,6 @@
 // Yoga & Wellness service worker
 // App files: network first, cache as fallback. Pictures and speech files: show the saved copy at once, refresh it quietly in the background.
-const CACHE = 'yw-v50';
+const CACHE = 'yw-v51';
 const MEDIA = 'yw-media';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
