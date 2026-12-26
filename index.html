@@ -362,7 +362,7 @@ tr.on .sord{background:#2b3a8f;border-color:#2b3a8f}
 
 <!-- 1. SPLASH -->
 <section id="splash" class="screen on">
-  <img class="logo applogo" src="icons/icon-512.png" alt="My Yoga – At Home">
+  <img class="logo applogo" src="img/logo-app.webp" alt="My Yoga – At Home">
   <h1 data-t="app"></h1>
   <p data-t="tagline"></p>
   <div class="dots"><i></i><i></i><i></i></div>
@@ -1348,7 +1348,7 @@ $('langgo').onclick=()=>{
 
 /* ---------- home ---------- */
 function renderTiles(){
-  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button><button class="tile wupic" onclick="openWu()"><img src="img/t_s4.png" alt=""><span class="wul">${T('s4')}</span></button>`+TILES.map(t=>`<button class="tile pic" style="background-image:url(img/t_${t.k}.jpg)" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><span class="tl" style="left:${TX[t.k]||46}%"><b>${T(t.k)}</b></span></button>`).join('');
+  $('tiles').innerHTML=`<button class="tile body" onclick="go('body')"><div class="ic" style="background:#fff">🩺</div><div><b style="margin:0">${T('bodyTile')}</b><small>${T('bodySub')}</small></div></button><button class="tile body sel" onclick="go('selt')"><div class="ic" style="background:#fff">📋</div><div><b style="margin:0">${T('selTitle')}</b><small>${T('selSub')}</small></div></button><button class="tile wupic" onclick="openWu()"><img src="img/t_s4.webp" alt=""><span class="wul">${T('s4')}</span></button>`+TILES.map(t=>`<button class="tile pic" style="background-image:url(img/t_${t.k}.jpg)" onclick="${t.fn?t.fn:t.to?`go('${t.to}')`:`toast(T('soonMsg'))`}"><span class="tl" style="left:${TX[t.k]||46}%"><b>${T(t.k)}</b></span></button>`).join('');
 }
 
 /* ---------- library ---------- */
@@ -1364,7 +1364,7 @@ function renderList(){
   $('countpill').textContent=rows.length;
   if(!rows.length){$('list').innerHTML=`<div class="empty">🌱<br>${chip==='all'||chip==='beg'||(LV&&q)?T('notFound'):T('soonMsg')}</div>`;return}
   $('list').innerHTML=rows.map((a,i)=>`<button class="item" onclick="openAsana('${a[0]}',false,'${lm||'b'}')">
-    <img src="img/${a[0]}.jpg" alt="" loading="lazy">
+    <img src="img/${a[0]}.jpg" alt="" loading="lazy" decoding="async">
     <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
     <div class="meta"><span class="tagx">⏱ ${dur(LV?LV[a[0]].dur:a[6])}</span>${LV?`<span class="tagx ${chip}">${T(chip)}</span>`:`<span class="tagx ${a[7]==='easy'?'easy':'mod'}">${T(a[7])}</span>${INTER[a[0]]?`<span class="tagx int">+ ${T('int')}</span>`:''}${ADV[a[0]]?`<span class="tagx adv">+ ${T('adv')}</span>`:''}`}</div></div>
     <span class="num">${favs.includes(a[0])?'♥':''}</span></button>`).join('');
@@ -1453,7 +1453,7 @@ const SLIST=['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','
 function prBack(){if(prSec==='m'||prSec==='w'||prSec==='s'||prSec==='n'||prSec==='l'||prSec==='h'||prSec==='d'){go('home');return}if(prMode){prMode=null;renderPrana();window.scrollTo(0,0)}else go('home')}
 function prOpen(g){prMode=g;renderPrana();window.scrollTo(0,0)}
 function prItem(x){const a=AA.find(y=>y[0]===x);
-  return `<button class="item" onclick="openAsana('${x}',false,'b')"><img src="img/${x}.jpg" alt="" loading="lazy">
+  return `<button class="item" onclick="openAsana('${x}',false,'b')"><img src="img/${x}.jpg" alt="" loading="lazy" decoding="async">
       <div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div>
       <div class="meta"><span class="tagx">⏱ ${dur(a[6])}</span>${(SULIST.includes(x)||SLLIST.includes(x)||/^(hl|dy)/.test(x))?'':`<span class="tagx easy">${T('beg')}</span>`}${INTER[x]?`<span class="tagx int">+ ${T('int')}</span>`:''}${ADV[x]?`<span class="tagx adv">+ ${T('adv')}</span>`:''}</div></div>
       <span class="num">${favs.includes(x)?'♥':''}</span></button>`}
@@ -1551,7 +1551,7 @@ function rmFav(id){const i=favs.indexOf(id);if(i>=0)favs.splice(i,1);try{localSt
   try{renderList()}catch(e){}renderFavs()}
 function renderFavs(){
   const rows=AA.filter(a=>favs.includes(a[0]));
-  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}'${A.includes(a)?'':",false,'b'"})"><img src="img/${a[0]}.jpg" alt=""><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div><span class="favrm" role="button" onclick="event.stopPropagation();rmFav('${a[0]}')">${FAVRM[L]||FAVRM.en}</span></button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
+  $('favlist').innerHTML=rows.length?rows.map(a=>`<button class="item" onclick="openAsana('${a[0]}'${A.includes(a)?'':",false,'b'"})"><img src="img/${a[0]}.jpg" alt="" loading="lazy" decoding="async"><div class="t"><b>${a[1]}</b><div class="loc">${L==='en'?a[2]:locName(a)}</div></div><span class="favrm" role="button" onclick="event.stopPropagation();rmFav('${a[0]}')">${FAVRM[L]||FAVRM.en}</span></button>`).join(''):`<div class="empty">♡<br>${T('noFav')}</div>`;
 }
 
 
@@ -1990,7 +1990,7 @@ const AM=[
 const MUB={r:['आवश्यक मुद्रा','#15803d','#dcfce7'],o:['वैकल्पिक मुद्रा','#a16207','#fef9c3'],n:['कोई मुद्रा नहीं','#475569','#f1f5f9']};
 const MU_SAFE='मुद्राएँ सामान्य स्वास्थ्य और मन की शांति के लिए एक पारंपरिक योग अभ्यास हैं। ये किसी बीमारी का इलाज नहीं हैं और दवा या डॉक्टर की सलाह की जगह नहीं लेतीं।';
 let muCur=null,muTab='list',muSpk=false,muT={tot:600,left:600,id:null};
-function muImg(m,cls){return m.noimg?`<div class="${cls} munoimg">✋<small>चित्र जल्द</small></div>`:`<img class="${cls}" src="img/${m.id}.jpg" alt="" loading="lazy">`}
+function muImg(m,cls){return m.noimg?`<div class="${cls} munoimg">✋<small>चित्र जल्द</small></div>`:`<img class="${cls}" src="img/${m.id}.jpg" alt="" loading="lazy" decoding="async">`}
 function openMudra(){muTab='list';renderMudra();go('mudra')}
 function muSetTab(t){muTab=t;renderMudra();window.scrollTo(0,0)}
 function renderMudra(){
@@ -2047,7 +2047,7 @@ m01:[['mu01','mu11'],'any'],m02:[['mu01','mu11'],'any'],m05:[['mu10','mu12'],'me
 a01:[['mu12'],'opt'],a02:[['mu12'],'req'],a08:[['mu01'],'gc'],a11:[['mu01'],'gc'],a12:[['mu01'],'opt'],a18:[['mu12'],'opt'],a19:[['mu12'],'req']};
 const PRMU={11:['mu03','mu05','mu04'],12:['mu03'],13:['mu01','mu10','mu11'],14:['mu16','mu10','mu15'],15:['mu01','mu11'],16:['mu09','mu07'],18:['mu04'],20:['mu02','mu08','mu06']};
 let muFrom='mudra';
-const muChip=id=>`<button class="muchip" onclick="muFrom=document.querySelector('.screen.on').id;openMu('${id}')">${MU.find(x=>x.id===id).noimg?'<i class="muchi">✋</i>':`<img src="img/${id}.jpg" alt="">`}<span>${muNm(id)}</span>›</button>`;
+const muChip=id=>`<button class="muchip" onclick="muFrom=document.querySelector('.screen.on').id;openMu('${id}')">${MU.find(x=>x.id===id).noimg?'<i class="muchi">✋</i>':`<img src="img/${id}.jpg" alt="" loading="lazy" decoding="async">`}<span>${muNm(id)}</span>›</button>`;
 function renderMudChip(id){const e=$('dmud');if(!e)return;const x=PMU[id];if(!x){e.innerHTML='';return}
   e.innerHTML=`<div class="card"><h3>✋ ${T('handPos')}</h3><div class="muchipw">${x[0].map(muChip).join('')}</div>${x[1]?`<div class="munote2">${MUNOTE[x[1]][L]||MUNOTE[x[1]].en}</div>`:''}</div>`}
 function probMud(n){const ms=PRMU[n];if(!ms)return '';
